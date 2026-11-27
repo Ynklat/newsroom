@@ -3,33 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>页面不存在</title>
+<title>页面不存在 · Ynklat 的博客</title>
 <style>
-  html { color-scheme: light dark; }
+  :root {
+    color-scheme: light;
+    --bg: #f7f5f0;
+    --ink: #1b1922;
+    --muted: #6c6875;
+    --accent: #5a4bdb;
+    --accent-2: #c94b95;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0a0b10;
+      --ink: #eceaf3;
+      --muted: #9c99a8;
+      --accent: #a78bfa;
+      --accent-2: #f472b6;
+    }
+  }
+  * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
     display: grid;
     place-items: center;
-    background: #fbfaf8;
-    color: #1c1c1e;
+    padding: 2rem;
+    background:
+      radial-gradient(40rem 30rem at 85% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
+      radial-gradient(36rem 26rem at 0% 100%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 65%),
+      var(--bg);
+    color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     line-height: 1.75;
     text-align: center;
-    padding: 2rem;
   }
-  @media (prefers-color-scheme: dark) {
-    body { background: #0e1014; color: #e8e8ea; }
-    a { color: #83a6ff; }
+  .code {
+    margin: 0;
+    font-size: clamp(5rem, 18vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  h1 { font-size: 3rem; margin: 0 0 .5rem; letter-spacing: .02em; }
-  p { margin: 0 0 1.6rem; opacity: .7; }
-  a { color: #2f5fe0; text-underline-offset: 3px; }
+  p { margin: 1rem 0 2rem; color: var(--muted); }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  a:hover { opacity: 0.85; }
 </style>
 </head>
 <body>
   <div>
-    <h1>404</h1>
+    <p class="code">404</p>
     <p>这一页好像不见了，也许是链接打错了。</p>
     <a id="home" href="/">← 回到首页</a>
   </div>
