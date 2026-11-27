@@ -8,3 +8,6 @@ __pycache__/
 # 本地开发预览（不发布）
 previews/
 preview-server.rb
+
+# 只保留在本地，不在 GitHub 仓库首页展示
+README.md
