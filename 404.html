@@ -4,66 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>页面不存在 · Ynklat 的博客</title>
+<meta name="theme-color" content="#f8f5fc">
 <style>
+  @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap");
   :root {
     color-scheme: light;
-    --ink: #3a3450;
-    --muted: #665e7b;
-    --accent: #7d6bc0;
-    --lav: #f2ecff;
+    --bg: #fbf9fe;
+    --ink: #35304a;
+    --muted: #766e8d;
+    --accent: #826cc2;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     place-items: center;
     padding: 2rem;
     background:
-      radial-gradient(44rem 30rem at 12% 0%, rgba(250, 214, 230, .8), transparent 62%),
-      radial-gradient(40rem 28rem at 88% 4%, rgba(198, 225, 249, .85), transparent 62%),
-      radial-gradient(36rem 26rem at 50% 100%, rgba(220, 205, 247, .8), transparent 65%),
-      #eee8f6;
+      radial-gradient(46% 44% at 18% 20%, rgba(248, 204, 228, .58), transparent 68%),
+      radial-gradient(44% 42% at 84% 18%, rgba(196, 225, 253, .6), transparent 68%),
+      radial-gradient(48% 46% at 54% 82%, rgba(220, 204, 250, .56), transparent 70%),
+      linear-gradient(128deg, #fdf2f8 0%, #f2f7ff 50%, #f4effd 100%);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.8;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.85;
     text-align: center;
+  }
+  .card {
+    max-width: 420px;
+    width: 100%;
+    padding: 44px 32px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, .92);
+    background: rgba(255, 255, 255, .74);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 16px 40px -20px rgba(102, 82, 152, .16);
   }
   .code {
     margin: 0;
-    color: #b7a4e8;
-    font-family: "Songti SC", "STSong", Georgia, serif;
-    font-size: clamp(4.5rem, 18vw, 8rem);
+    color: #9f8cd6;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    font-size: clamp(4rem, 16vw, 6.5rem);
     font-weight: 500;
     line-height: 1;
-    letter-spacing: -.04em;
+    letter-spacing: -.03em;
   }
-  p { margin: 1rem 0 2rem; color: var(--muted); }
+  p { margin: 1.1rem 0 2rem; color: var(--muted); font-size: 14.5px; }
   a {
     display: inline-flex;
     align-items: center;
     gap: .4rem;
-    padding: .7rem 1.2rem;
-    border: 1px solid rgba(255, 255, 255, .9);
+    padding: .65rem 1.35rem;
+    border: 1px solid rgba(255, 255, 255, .94);
     border-radius: 999px;
-    background: rgba(255, 255, 255, .7);
+    background: rgba(255, 255, 255, .82);
     color: var(--accent);
     text-decoration: none;
-    font-size: .92rem;
-    font-weight: 600;
-    box-shadow: 0 16px 30px -24px rgba(70, 50, 110, .4);
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 10px 24px -14px rgba(102, 82, 152, .25);
+    transition: background .2s ease, transform .2s ease;
   }
-  a:hover { background: #fff; }
+  a:hover { background: #fff; transform: translateY(-2px); }
 </style>
 </head>
 <body>
-  <div>
+  <div class="card">
     <p class="code">404</p>
     <p>这一页好像不见了，也许是链接打错了。</p>
-    <a id="home" href="/">← 回到首页</a>
+    <a id="home" href="/">← 回到主页</a>
   </div>
   <script>
-    // 项目站点部署在 /仓库名/ 下，这里算出站点根路径
     var part = location.pathname.split("/")[1];
     if (part) document.getElementById("home").href = "/" + part + "/";
   </script>

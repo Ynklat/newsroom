@@ -371,7 +371,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="$page_title">
 <meta property="og:description" content="$description">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#eee8f6">
+<meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="$site_title" href="feed.xml">
@@ -386,7 +386,15 @@ HEAD = """<!DOCTYPE html>
       <strong>$author</strong>
     </a>
     <nav aria-label="主导航">
-      <a href="index.html"$nav_home>文章</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger$nav_all_on" aria-expanded="false" aria-haspopup="true">全部<svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <div class="nav-menu" role="menu">
+          <a href="index.html"$nav_home role="menuitem">主页</a>
+          <a href="srs.html"$nav_srs role="menuitem">SRS</a>
+          <a href="photography.html"$nav_photo role="menuitem">摄影</a>
+          <a href="posts.html"$nav_posts role="menuitem">全部文章</a>
+        </div>
+      </div>
       <a href="about.html"$nav_about>关于</a>
       <a href="feed.xml">RSS</a>
     </nav>
@@ -396,11 +404,8 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = """<footer class="site-footer">
   <div class="wrap">
-    $footer_stats
     <div class="foot-row">
       <span>© $year $author</span>
-      <span>用 Markdown 写作</span>
-      <a href="feed.xml">RSS ↗</a>
     </div>
   </div>
 </footer>
@@ -411,28 +416,38 @@ FOOT = """<footer class="site-footer">
 
 INDEX_TMPL = Template(HEAD + """<main id="main" class="wrap">
   <section class="hero">
-    <p class="kicker">Notes · Life · Soft thoughts</p>
-    <h1>把日常写成<br><span class="hl">值得回看</span>的故事。</h1>
+    <h1>把日常写成<span class="hl">值得回看</span>的故事。</h1>
     <p class="lead">$hero_lead</p>
+  </section>
+</main>
+""" + FOOT)
+
+POSTS_TMPL = Template(HEAD + """<main id="main" class="wrap">
+  <section class="hero">
+    <div class="hero-row">
+      <h1>全部文章</h1>
+      <div class="search-expand">
+        <button type="button" class="search-icon-btn" aria-label="搜索文章" aria-expanded="false">
+          $icon_search
+        </button>
+        <input type="search" id="search-input" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off">
+      </div>
+    </div>
+    <p class="lead">按时间整理的所有记录，也可以点击右侧图标搜索。</p>
   </section>
 
   <section class="posts-section">
-    <div class="head"><h2><span class="star">✦</span>最近写的</h2><span id="result-count">共 $post_count 篇</span></div>
-    <div class="toolbar">
-      <div class="chips" role="group" aria-label="按标签筛选">
-        <button class="chip on" type="button" data-tag="all">全部</button>
-        $tag_chips
-      </div>
-      <label class="search">
-        $icon_search
-        <input type="search" id="search-input" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off">
-      </label>
-    </div>
     <div class="grid" id="post-grid">
 $posts
     </div>
-    <p class="empty-state" id="empty-state" hidden>没有找到匹配的文章，换个关键词或标签试试。</p>
+    <p class="empty-state" id="empty-state" hidden>没有找到匹配的文章，换个关键词试试。</p>
   </section>
+
+  <div class="posts-meta-bottom">
+    <span id="result-count">共 $post_count 篇</span>
+    <span class="posts-meta-sep" aria-hidden="true">·</span>
+    <span id="word-count">共 $total_words 字</span>
+  </div>
 </main>
 """ + FOOT)
 
@@ -466,37 +481,25 @@ def count_tags(posts):
 
 
 def post_card(post, index=0):
-    tag = post["tags"][0] if post["tags"] else "文章"
     tags_plain = ",".join(post["tags"])
     search_text = " ".join([post["title"], post["summary"]] + post["tags"])
     date_text = post["date"].strftime("%Y.%m.%d")
-
-    if index == 0:
-        return (
-            '<a class="card featured" href="%s" data-tags="%s" data-search="%s">\n'
-            '  <div class="feature-art"><span class="tag">%s</span>'
-            '<span class="num">%02d</span></div>\n'
-            '  <div class="feature-body">\n'
-            '    <h3>%s</h3>\n'
-            '    <p>%s</p>\n'
-            '    <div class="footline"><span>%s · 约 %d 分钟</span>'
-            '<span class="more">阅读全文 →</span></div>\n'
-            '  </div>\n'
-            '</a>' % (
-                post["url"], esc(tags_plain), esc(search_text), esc(tag),
-                index + 1, esc(post["title"]), esc(post["summary"]),
-                date_text, post["reading"]))
+    cls = "card featured" if index == 0 else "card"
+    more_text = "阅读全文 →" if index == 0 else "阅读 →"
 
     return (
-        '<a class="card" href="%s" data-tags="%s" data-search="%s">\n'
-        '  <span class="tag">%s</span>\n'
+        '<a class="%s" href="%s" data-tags="%s" data-search="%s">\n'
+        '  <div class="card-meta-top">'
+        '<span class="card-date">%s</span>'
+        '</div>\n'
         '  <h3>%s</h3>\n'
         '  <p>%s</p>\n'
-        '  <div class="footline"><span>%s</span>'
-        '<span class="more">阅读 →</span></div>\n'
+        '  <div class="footline"><span>约 %d 分钟阅读</span>'
+        '<span class="more">%s</span></div>\n'
         '</a>' % (
-            post["url"], esc(tags_plain), esc(search_text), esc(tag),
-            esc(post["title"]), esc(post["summary"]), date_text))
+            cls, post["url"], esc(tags_plain), esc(search_text),
+            date_text, esc(post["title"]), esc(post["summary"]),
+            post["reading"], more_text))
 
 
 def base_context(cfg, active):
@@ -514,7 +517,11 @@ def base_context(cfg, active):
         "site_description": esc(cfg["description"]),
         "author": esc(author),
         "brand_avatar": brand_avatar,
+        "nav_all_on": " on" if active in ("home", "posts", "srs", "photo") else "",
         "nav_home": ' class="on" aria-current="page"' if active == "home" else "",
+        "nav_posts": ' class="on" aria-current="page"' if active == "posts" else "",
+        "nav_srs": ' class="on" aria-current="page"' if active == "srs" else "",
+        "nav_photo": ' class="on" aria-current="page"' if active == "photo" else "",
         "nav_about": ' class="on" aria-current="page"' if active == "about" else "",
         "footer_stats": "",
         "year": date.today().year,
@@ -561,46 +568,34 @@ def render_post_page(post, cfg, prev_post, next_post):
 
 
 def render_index(posts, cfg):
-    counts = count_tags(posts)
-    latest = posts[0]["date"] if posts else None
-
-    tag_chips = "".join(
-        '<button class="chip" type="button" data-tag="%s">%s</button>'
-        % (esc(t), esc(t))
-        for t, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
-
-    if posts:
-        body = "\n".join(post_card(p, i) for i, p in enumerate(posts))
-    else:
-        body = ('<p class="empty-state">还没有文章。运行 python3 site.py new '
-                '"标题" 开始写作。</p>')
-
-    total_words = "{:,}".format(sum(p["words"] for p in posts))
-    latest_text = latest.strftime("%Y.%m.%d") if latest else "—"
     hero_lead = esc(cfg["description"]).strip()
     if hero_lead and hero_lead[-1] not in "。！？.!?":
         hero_lead += "。"
     hero_lead += "写得不算勤，但每一篇都尽量诚实。"
-    footer_stats = (
-        '<dl class="stats">'
-        '<div><dt>文章</dt><dd>%d</dd></div>'
-        '<div><dt>总字数</dt><dd>%s</dd></div>'
-        '<div><dt>最近更新</dt><dd>%s</dd></div>'
-        '</dl>' % (len(posts), total_words, latest_text))
-
     ctx = base_context(cfg, "home")
     ctx.update({
         "page_title": esc(cfg["title"]),
         "description": esc(cfg["description"]),
         "og_type": "website",
-        "post_count": len(posts),
         "hero_lead": hero_lead,
-        "tag_chips": tag_chips,
-        "posts": body,
-        "footer_stats": footer_stats,
-        "icon_search": ICON_SEARCH,
     })
     return INDEX_TMPL.substitute(ctx)
+
+
+def render_posts_page(posts, cfg):
+    body = "\n".join(post_card(p, i) for i, p in enumerate(posts)) if posts else ""
+    total_words = "{:,}".format(sum(p["words"] for p in posts))
+    ctx = base_context(cfg, "posts")
+    ctx.update({
+        "page_title": "全部文章 · %s" % esc(cfg["title"]),
+        "description": esc(cfg["description"]),
+        "og_type": "website",
+        "post_count": len(posts),
+        "total_words": total_words,
+        "posts": body,
+        "icon_search": ICON_SEARCH,
+    })
+    return POSTS_TMPL.substitute(ctx)
 
 
 
@@ -669,6 +664,7 @@ def cmd_build(args):
             old.unlink()
 
     (ROOT / "index.html").write_text(render_index(posts, cfg), encoding="utf-8")
+    (ROOT / "posts.html").write_text(render_posts_page(posts, cfg), encoding="utf-8")
     (ROOT / "feed.xml").write_text(render_feed(posts, cfg), encoding="utf-8")
 
     print("已生成 %d 篇文章 → index.html / feed.xml" % len(posts))

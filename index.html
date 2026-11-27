@@ -3,28 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ynklat 的博客</title>
+<title>Ynklat&#x27;s Newsroom</title>
 <meta name="description" content="记录学习、生活与一些想法。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ynklat 的博客">
+<meta property="og:title" content="Ynklat&#x27;s Newsroom">
 <meta property="og:description" content="记录学习、生活与一些想法。">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#eee8f6">
+<meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="alternate" type="application/rss+xml" title="Ynklat 的博客" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Ynklat&#x27;s Newsroom" href="feed.xml">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="index.html" aria-label="Ynklat 的博客">
+    <a class="brand" href="index.html" aria-label="Ynklat&#x27;s Newsroom">
       <img src="assets/avatar.jpg" alt="" aria-hidden="true">
       <strong>Ynklat</strong>
     </a>
     <nav aria-label="主导航">
-      <a href="index.html" class="on" aria-current="page">文章</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger on" aria-expanded="false" aria-haspopup="true">全部<svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <div class="nav-menu" role="menu">
+          <a href="index.html" class="on" aria-current="page" role="menuitem">主页</a>
+          <a href="srs.html" role="menuitem">SRS</a>
+          <a href="photography.html" role="menuitem">摄影</a>
+          <a href="posts.html" role="menuitem">全部文章</a>
+        </div>
+      </div>
       <a href="about.html">关于</a>
       <a href="feed.xml">RSS</a>
     </nav>
@@ -32,43 +40,14 @@
 </header>
 <main id="main" class="wrap">
   <section class="hero">
-    <p class="kicker">Notes · Life · Soft thoughts</p>
-    <h1>把日常写成<br><span class="hl">值得回看</span>的故事。</h1>
+    <h1>把日常写成<span class="hl">值得回看</span>的故事。</h1>
     <p class="lead">记录学习、生活与一些想法。写得不算勤，但每一篇都尽量诚实。</p>
-  </section>
-
-  <section class="posts-section">
-    <div class="head"><h2><span class="star">✦</span>最近写的</h2><span id="result-count">共 1 篇</span></div>
-    <div class="toolbar">
-      <div class="chips" role="group" aria-label="按标签筛选">
-        <button class="chip on" type="button" data-tag="all">全部</button>
-        <button class="chip" type="button" data-tag="随笔">随笔</button>
-      </div>
-      <label class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="search-input" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off">
-      </label>
-    </div>
-    <div class="grid" id="post-grid">
-<a class="card featured" href="hello-world.html" data-tags="随笔" data-search="你好，世界 在这里开始写正文。下面是一些常用写法的示例，发布前可以删掉。 小标题 普通段落。可以加粗、斜体、写 行内代码，也可以放链接。 无序列表第一项 无序列表第二项 有序列表第一项 有序列表第二项 这是一段引用。 print(&quot;… 随笔">
-  <div class="feature-art"><span class="tag">随笔</span><span class="num">01</span></div>
-  <div class="feature-body">
-    <h3>你好，世界</h3>
-    <p>在这里开始写正文。下面是一些常用写法的示例，发布前可以删掉。 小标题 普通段落。可以加粗、斜体、写 行内代码，也可以放链接。 无序列表第一项 无序列表第二项 有序列表第一项 有序列表第二项 这是一段引用。 print(&quot;…</p>
-    <div class="footline"><span>2026.11.27 · 约 1 分钟</span><span class="more">阅读全文 →</span></div>
-  </div>
-</a>
-    </div>
-    <p class="empty-state" id="empty-state" hidden>没有找到匹配的文章，换个关键词或标签试试。</p>
   </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <dl class="stats"><div><dt>文章</dt><dd>1</dd></div><div><dt>总字数</dt><dd>108</dd></div><div><dt>最近更新</dt><dd>2026.11.27</dd></div></dl>
     <div class="foot-row">
       <span>© 2026 Ynklat</span>
-      <span>用 Markdown 写作</span>
-      <a href="feed.xml">RSS ↗</a>
     </div>
   </div>
 </footer>

@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>Ynklat 的博客</title>
+  <title>Ynklat&#x27;s Newsroom</title>
   <link>https://ynklat.github.io/newsroom/</link>
   <description>记录学习、生活与一些想法。</description>
   <language>zh_CN</language>
-  <item>
-    <title>你好，世界</title>
-    <link>https://ynklat.github.io/newsroom/hello-world.html</link>
-    <guid>https://ynklat.github.io/newsroom/hello-world.html</guid>
-    <pubDate>Fri, 27 Nov 2026 00:00:00 +0800</pubDate>
-    <description>在这里开始写正文。下面是一些常用写法的示例，发布前可以删掉。 小标题 普通段落。可以加粗、斜体、写 行内代码，也可以放链接。 无序列表第一项 无序列表第二项 有序列表第一项 有序列表第二项 这是一段引用。 print(&quot;…</description>
-  </item>
+
 </channel>
 </rss>

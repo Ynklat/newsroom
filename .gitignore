@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+
+# 本地开发预览（不发布）
+previews/
+preview-server.rb
