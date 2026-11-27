@@ -581,9 +581,11 @@ def base_context(cfg, active):
     mark = (author.strip() or cfg["title"]).strip()[:1].upper() or "Y"
     avatar = cfg.get("avatar", "").strip()
     if avatar:
+        brand_mark = ('<img src="%s" alt="" aria-hidden="true">' % esc(avatar))
         hero_avatar = ('<span class="hero-avatar"><img src="%s" alt="%s"></span>'
                        % (esc(avatar), esc(author)))
     else:
+        brand_mark = esc(mark)
         hero_avatar = ('<span class="hero-avatar" aria-hidden="true">%s</span>'
                        % esc(mark))
     github = cfg.get("github", "").strip()
@@ -597,7 +599,7 @@ def base_context(cfg, active):
         "site_title": esc(cfg["title"]),
         "site_description": esc(cfg["description"]),
         "author": esc(author),
-        "brand_mark": esc(mark),
+        "brand_mark": brand_mark,
         "hero_avatar": hero_avatar,
         "github_link": github_link,
         "icon_rss": ICON_RSS,

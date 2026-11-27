@@ -52,7 +52,7 @@
 - `title` / `author` / `description`：显示在网页上的文字。
 - `baseUrl`：写你最终的真实网址（只影响 RSS 订阅里的链接，但最好填对）。
 - `github`：页头 GitHub 图标的链接，不想显示就留空 `""`。
-- `avatar`：头像图片，例如 `assets/avatar.jpg`；留空则显示名字首字母的渐变色块。
+- `avatar`：头像图片，例如 `assets/avatar.jpg`；会同时用于首页个人卡片和左上角标志，留空则显示名字首字母的渐变色块。
 - 仓库名是 `你的用户名.github.io` 时，`baseUrl` 填 `https://你的用户名.github.io`。
 
 也可以运行交互式设置：
