@@ -1,6 +1,79 @@
-/* Ynklat 的博客 — 首页标签筛选与搜索 */
+/* Ynklat 的博客 — 顶栏栏目下拉菜单与首页搜索 */
 (function () {
   "use strict";
+
+  /* 顶栏「全部」栏目下拉菜单（全站通用） */
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll(".nav-dropdown"));
+  dropdowns.forEach(function (dd) {
+    var btn = dd.querySelector(".nav-trigger");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = dd.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    dropdowns.forEach(function (dd) {
+      if (!dd.contains(e.target) && dd.classList.contains("open")) {
+        dd.classList.remove("open");
+        var btn = dd.querySelector(".nav-trigger");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      dropdowns.forEach(function (dd) {
+        if (dd.classList.contains("open")) {
+          dd.classList.remove("open");
+          var btn = dd.querySelector(".nav-trigger");
+          if (btn) {
+            btn.setAttribute("aria-expanded", "false");
+            btn.focus();
+          }
+        }
+      });
+    }
+  });
+
+  /* 「全部文章」圆形搜索按钮展开/收起 */
+  var searchBox = document.querySelector(".search-expand");
+  if (searchBox) {
+    var searchBtn = searchBox.querySelector(".search-icon-btn");
+    var searchField = searchBox.querySelector("input");
+    if (searchBtn && searchField) {
+      searchBtn.addEventListener("click", function () {
+        if (!searchBox.classList.contains("open")) {
+          searchBox.classList.add("open");
+          searchBtn.setAttribute("aria-expanded", "true");
+          searchField.focus();
+        } else if (!searchField.value.trim()) {
+          searchBox.classList.remove("open");
+          searchBtn.setAttribute("aria-expanded", "false");
+        } else {
+          searchField.focus();
+        }
+      });
+      searchField.addEventListener("blur", function () {
+        if (!searchField.value.trim()) {
+          searchBox.classList.remove("open");
+          searchBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      searchField.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          searchField.value = "";
+          searchField.dispatchEvent(new Event("input"));
+          searchBox.classList.remove("open");
+          searchBtn.setAttribute("aria-expanded", "false");
+          searchBtn.focus();
+        }
+      });
+    }
+  }
 
   var grid = document.getElementById("post-grid");
   if (!grid) {
@@ -84,7 +157,7 @@
     }
 
     if (empty) {
-      empty.hidden = shown !== 0;
+      empty.hidden = !(shown === 0 && (query !== "" || activeTag !== "all"));
     }
 
     var url = new URL(window.location.href);
