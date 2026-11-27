@@ -38,7 +38,7 @@ DEFAULT_CONFIG = {
     "author": "你的名字",
     "description": "记录学习、生活与一些想法。",
     "lang": "zh-CN",
-    "baseUrl": "https://YOURNAME.github.io/my-blog",
+    "baseUrl": "https://YOURNAME.github.io/newsroom",
     "github": "",
     "avatar": "",
 }

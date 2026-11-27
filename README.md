@@ -5,8 +5,8 @@
 
 ## 站点已经上线
 
-- 网址：**https://ynklat.github.io/my-blog/**
-- 仓库：https://github.com/Ynklat/my-blog （Public）
+- 网址：**https://ynklat.github.io/newsroom/**
+- 仓库：https://github.com/Ynklat/newsroom （Public）
 - 以后只改内容，不用再动 GitHub 设置。
 
 ---
@@ -43,7 +43,7 @@
   "author": "Ynklat",
   "description": "记录学习、生活与一些想法。",
   "lang": "zh-CN",
-  "baseUrl": "https://ynklat.github.io/my-blog",
+  "baseUrl": "https://ynklat.github.io/newsroom",
   "github": "https://github.com/Ynklat",
   "avatar": ""
 }
@@ -165,13 +165,13 @@ python3 site.py import ~/Downloads/我的文章.md --slug my-post --date 2026-11
 
 ## 第 4 步：发布到 GitHub
 
-> ✅ 仓库已经建好并上传完成：https://github.com/Ynklat/my-blog
+> ✅ 仓库已经建好并上传完成：https://github.com/Ynklat/newsroom
 > 下面是新建仓库的通用步骤，留作以后换站点时参考。
 
 ### 先在网页上建一个仓库
 
 1. 打开 <https://github.com/new>
-2. Repository name 填 `my-blog`（或你自己的名字，比如 `blog`）
+2. Repository name 填 `newsroom`（或你自己的名字，比如 `blog`）
 3. 选 **Public**（免费账号的 Pages 只支持公开仓库）
 4. **不要**勾选 "Add a README file" 之类的初始化选项
 5. 点 **Create repository**
@@ -207,7 +207,7 @@ git config --global user.email "你的邮箱"
 git add -A
 git commit -m "发布网站"
 git branch -M main
-git remote add origin https://github.com/Ynklat/my-blog.git
+git remote add origin https://github.com/Ynklat/newsroom.git
 git push -u origin main
 ```
 
@@ -224,12 +224,12 @@ macOS 会把它存进钥匙串，之后就不用再输了。
 
 ## 第 5 步：开启 GitHub Pages（只做一次）
 
-> ✅ 已经帮你开好了：`main` 分支、`/ (root)` 目录，网址 https://ynklat.github.io/my-blog/
+> ✅ 已经帮你开好了：`main` 分支、`/ (root)` 目录，网址 https://ynklat.github.io/newsroom/
 
 1. 打开仓库 → `Settings` → 左侧 `Pages`
 2. `Source` 选 **Deploy from a branch**
 3. `Branch` 选 **main**，目录选 **/ (root)**，点 `Save`
-4. 等 1～2 分钟，刷新页面，顶部会出现网址：`https://你的用户名.github.io/my-blog/`
+4. 等 1～2 分钟，刷新页面，顶部会出现网址：`https://你的用户名.github.io/newsroom/`
 
 第一次打开如果 404，多半是还在部署，等一会儿再刷新。
 
