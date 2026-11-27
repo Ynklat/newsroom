@@ -438,6 +438,7 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = """<footer class="site-footer">
   <div class="footer-inner">
+    $footer_stats
     <p>© $year $author · 用 Markdown 写作 · 托管于 GitHub Pages</p>
     <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">文章</a>
@@ -462,12 +463,6 @@ INDEX_TMPL = Template(HEAD + """<main id="main" class="page">
         <a class="btn btn-primary" href="#posts">开始阅读 $icon_arrow</a>
         <a class="btn btn-ghost" href="about.html">关于我</a>
       </div>
-      <dl class="stats">
-        <div><dt>文章</dt><dd>$post_count</dd></div>
-        <div><dt>标签</dt><dd>$tag_count</dd></div>
-        <div><dt>总字数</dt><dd>$word_count</dd></div>
-        <div><dt>最近更新</dt><dd>$latest_date</dd></div>
-      </dl>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <span class="blob blob-a"></span>
@@ -610,6 +605,7 @@ def base_context(cfg, active):
         "icon_moon": ICON_MOON,
         "nav_home": ' class="is-active" aria-current="page"' if active == "home" else "",
         "nav_about": ' class="is-active" aria-current="page"' if active == "about" else "",
+        "footer_stats": "",
         "year": date.today().year,
     }
 
@@ -688,18 +684,25 @@ def render_index(posts, cfg):
             '<span class="read-more">去写第一篇 %s</span></div></div></a></li>'
             % ICON_ARROW)
 
+    total_words = "{:,}".format(sum(p["words"] for p in posts))
+    latest_text = latest.strftime("%Y.%m.%d") if latest else "—"
+    footer_stats = (
+        '<dl class="footer-stats">'
+        '<div><dt>文章</dt><dd>%d</dd></div>'
+        '<div><dt>总字数</dt><dd>%s</dd></div>'
+        '<div><dt>最近更新</dt><dd>%s</dd></div>'
+        '</dl>' % (len(posts), total_words, latest_text))
+
     ctx = base_context(cfg, "home")
     ctx.update({
         "page_title": esc(cfg["title"]),
         "description": esc(cfg["description"]),
         "og_type": "website",
         "post_count": len(posts),
-        "tag_count": len(counts),
-        "word_count": "{:,}".format(sum(p["words"] for p in posts)),
-        "latest_date": latest.strftime("%Y.%m.%d") if latest else "—",
         "hero_tags": hero_tags,
         "tag_chips": tag_chips,
         "posts": body,
+        "footer_stats": footer_stats,
         "icon_arrow": ICON_ARROW,
         "icon_search": ICON_SEARCH,
     })
