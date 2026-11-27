@@ -355,43 +355,6 @@ def collect_posts():
 # --------------------------------------------------------------------------
 # 模板
 # --------------------------------------------------------------------------
-ICON_RSS = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
-    'stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/>'
-    '<path d="M4 4a16 16 0 0 1 16 16"/>'
-    '<circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>')
-
-ICON_GITHUB = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 '
-    '11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34'
-    '-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 '
-    '1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 '
-    '1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 '
-    '3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 '
-    '5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>')
-
-ICON_SUN = (
-    '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" '
-    'stroke="currentColor" stroke-width="2" stroke-linecap="round">'
-    '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2'
-    'M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>')
-
-ICON_MOON = (
-    '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" '
-    'stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-    'stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 '
-    '10.5Z"/></svg>')
-
-ICON_ARROW = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
-    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M5 12h14M13 6l6 6-6 6"/></svg>')
-
-ICON_BACK = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
-    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M19 12H5M11 18l-6-6 6-6"/></svg>')
-
 ICON_SEARCH = (
     '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
     'stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/>'
@@ -408,44 +371,37 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="$page_title">
 <meta property="og:description" content="$description">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" content="#eee8f6">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="$site_title" href="feed.xml">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 <a class="skip-link" href="#main">跳到正文</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<header class="site-header" id="site-header">
-  <div class="header-inner">
+<header class="top">
+  <div class="wrap top-inner">
     <a class="brand" href="index.html" aria-label="$site_title">
-      <span class="brand-mark" aria-hidden="true">$brand_mark</span>
-      <span class="brand-text">$site_title</span>
+      $brand_avatar
+      <strong>$author</strong>
     </a>
-    <nav class="site-nav" aria-label="主导航">
+    <nav aria-label="主导航">
       <a href="index.html"$nav_home>文章</a>
       <a href="about.html"$nav_about>关于</a>
-      <a class="icon-btn" href="feed.xml" title="RSS 订阅" aria-label="RSS 订阅">$icon_rss</a>
-      $github_link
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
-        $icon_sun$icon_moon
-      </button>
+      <a href="feed.xml">RSS</a>
     </nav>
   </div>
 </header>
 """
 
 FOOT = """<footer class="site-footer">
-  <div class="footer-inner">
+  <div class="wrap">
     $footer_stats
-    <p>© $year $author · 用 Markdown 写作 · 托管于 GitHub Pages</p>
-    <nav class="footer-links" aria-label="页脚导航">
-      <a href="index.html">文章</a>
-      <a href="about.html">关于</a>
-      <a href="feed.xml">RSS</a>
-      <a href="#main">回到顶部 ↑</a>
-    </nav>
+    <div class="foot-row">
+      <span>© $year $author</span>
+      <span>用 Markdown 写作</span>
+      <a href="feed.xml">RSS ↗</a>
+    </div>
   </div>
 </footer>
 <script src="assets/app.js" defer></script>
@@ -453,63 +409,41 @@ FOOT = """<footer class="site-footer">
 </html>
 """
 
-INDEX_TMPL = Template(HEAD + """<main id="main" class="page">
+INDEX_TMPL = Template(HEAD + """<main id="main" class="wrap">
   <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Hi, I&rsquo;m $author</p>
-      <h1>把日常<br>写成 <span class="grad-text">值得回看的故事</span></h1>
-      <p class="hero-lead">$site_description</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#posts">开始阅读 $icon_arrow</a>
-        <a class="btn btn-ghost" href="about.html">关于我</a>
-      </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <span class="blob blob-a"></span>
-      <span class="blob blob-b"></span>
-      <div class="hero-card">
-        $hero_avatar
-        <p class="hero-card-name">$author</p>
-        <p class="hero-card-sub">$site_description</p>
-        <div class="hero-card-tags">$hero_tags</div>
-      </div>
-      <span class="float-chip float-1">✍️ 写作</span>
-      <span class="float-chip float-2">☕ 生活</span>
-      <span class="float-chip float-3">🌱 成长</span>
-    </div>
+    <p class="kicker">Notes · Life · Soft thoughts</p>
+    <h1>把日常写成<br><span class="hl">值得回看</span>的故事。</h1>
+    <p class="lead">$hero_lead</p>
   </section>
 
-  <section class="posts-section" id="posts">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">最新文章</h2>
-        <p class="section-sub" id="result-count">共 $post_count 篇文章</p>
+  <section class="posts-section">
+    <div class="head"><h2><span class="star">✦</span>最近写的</h2><span id="result-count">共 $post_count 篇</span></div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="按标签筛选">
+        <button class="chip on" type="button" data-tag="all">全部</button>
+        $tag_chips
       </div>
-      <label class="search-box">
+      <label class="search">
         $icon_search
-        <input type="search" id="search-input" placeholder="搜索标题、摘要…" aria-label="搜索文章" autocomplete="off">
+        <input type="search" id="search-input" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off">
       </label>
     </div>
-    <div class="tag-bar" role="group" aria-label="按标签筛选">
-      <button class="chip is-active" type="button" data-tag="all">全部</button>
-      $tag_chips
-    </div>
-    <ul class="post-grid" id="post-grid">
+    <div class="grid" id="post-grid">
 $posts
-    </ul>
+    </div>
     <p class="empty-state" id="empty-state" hidden>没有找到匹配的文章，换个关键词或标签试试。</p>
   </section>
 </main>
 """ + FOOT)
 
-POST_TMPL = Template(HEAD + """<main id="main" class="page post-page">
-  <a class="back-link" href="index.html">$icon_back 全部文章</a>
+POST_TMPL = Template(HEAD + """<main id="main" class="wrap post-page">
+  <a class="back-link" href="index.html">← 全部文章</a>
   <article class="post">
     <header class="post-header">
       <p class="post-meta">
         <time datetime="$iso">$date_text</time>
-        <span class="dot-sep" aria-hidden="true"></span>
-        <span>约 $reading 分钟读完</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 $reading 分钟</span>
       </p>
       <h1>$title</h1>
       $tags
@@ -531,82 +465,57 @@ def count_tags(posts):
     return counts
 
 
-def cover_hues(title):
-    """按标题生成稳定的渐变色相，没封面图的文章也有好看的色块。"""
-    total = sum((i + 1) * ord(ch) for i, ch in enumerate(title or "文"))
-    hue = total % 360
-    return hue, (hue + 46) % 360
-
-
-def post_card(post, index=0, featured=False):
-    hue1, hue2 = cover_hues(post["title"])
-    if post["cover"]:
-        cover = '<img src="%s" alt="" loading="lazy">' % esc(post["cover"])
-    else:
-        cover = ('<span class="cover-glyph" aria-hidden="true">%s</span>'
-                 % esc(post["title"][:1] or "文"))
+def post_card(post, index=0):
+    tag = post["tags"][0] if post["tags"] else "文章"
     tags_plain = ",".join(post["tags"])
     search_text = " ".join([post["title"], post["summary"]] + post["tags"])
-    tag_spans = "".join('<span class="tag">#%s</span>' % esc(t)
-                        for t in post["tags"])
+    date_text = post["date"].strftime("%Y.%m.%d")
+
+    if index == 0:
+        return (
+            '<a class="card featured" href="%s" data-tags="%s" data-search="%s">\n'
+            '  <div class="feature-art"><span class="tag">%s</span>'
+            '<span class="num">%02d</span></div>\n'
+            '  <div class="feature-body">\n'
+            '    <h3>%s</h3>\n'
+            '    <p>%s</p>\n'
+            '    <div class="footline"><span>%s · 约 %d 分钟</span>'
+            '<span class="more">阅读全文 →</span></div>\n'
+            '  </div>\n'
+            '</a>' % (
+                post["url"], esc(tags_plain), esc(search_text), esc(tag),
+                index + 1, esc(post["title"]), esc(post["summary"]),
+                date_text, post["reading"]))
+
     return (
-        '<li class="post-card%s" data-tags="%s" data-search="%s" '
-        'style="--i:%d;--h1:%d;--h2:%d">\n'
-        '  <a class="post-link" href="%s">\n'
-        '    <div class="post-cover" aria-hidden="true">%s'
-        '<span class="post-year">%d</span></div>\n'
-        '    <div class="post-content">\n'
-        '      <p class="post-meta"><time datetime="%s">%s</time>'
-        '<span class="dot-sep" aria-hidden="true"></span>'
-        '<span>%d 分钟阅读</span></p>\n'
-        '      <h3 class="post-title">%s</h3>\n'
-        '      <p class="post-summary">%s</p>\n'
-        '      <div class="post-foot">\n'
-        '        <div class="tags">%s</div>\n'
-        '        <span class="read-more">阅读全文 %s</span>\n'
-        '      </div>\n'
-        '    </div>\n'
-        '  </a>\n'
-        '</li>'
-    ) % (
-        " featured" if featured else "", esc(tags_plain), esc(search_text),
-        min(index, 8), hue1, hue2, post["url"], cover,
-        post["date"].year, post["date"].isoformat(), fmt_date(post["date"]),
-        post["reading"], esc(post["title"]), esc(post["summary"]),
-        tag_spans, ICON_ARROW)
+        '<a class="card" href="%s" data-tags="%s" data-search="%s">\n'
+        '  <span class="tag">%s</span>\n'
+        '  <h3>%s</h3>\n'
+        '  <p>%s</p>\n'
+        '  <div class="footline"><span>%s</span>'
+        '<span class="more">阅读 →</span></div>\n'
+        '</a>' % (
+            post["url"], esc(tags_plain), esc(search_text), esc(tag),
+            esc(post["title"]), esc(post["summary"]), date_text))
 
 
 def base_context(cfg, active):
     author = cfg.get("author", "")
-    mark = (author.strip() or cfg["title"]).strip()[:1].upper() or "Y"
     avatar = cfg.get("avatar", "").strip()
     if avatar:
-        brand_mark = ('<img src="%s" alt="" aria-hidden="true">' % esc(avatar))
-        hero_avatar = ('<span class="hero-avatar"><img src="%s" alt="%s"></span>'
-                       % (esc(avatar), esc(author)))
+        brand_avatar = '<img src="%s" alt="" aria-hidden="true">' % esc(avatar)
     else:
-        brand_mark = esc(mark)
-        hero_avatar = ('<span class="hero-avatar" aria-hidden="true">%s</span>'
-                       % esc(mark))
-    github = cfg.get("github", "").strip()
-    github_link = ""
-    if github:
-        github_link = (
-            '<a class="icon-btn hide-sm" href="%s" target="_blank" rel="me noopener" '
-            'title="GitHub" aria-label="GitHub">%s</a>' % (esc(github), ICON_GITHUB))
+        letter = (author.strip() or cfg["title"]).strip()[:1].upper() or "Y"
+        brand_avatar = ('<span class="brand-letter" aria-hidden="true">%s</span>'
+                        % esc(letter))
     return {
         "lang": cfg["lang"],
         "site_title": esc(cfg["title"]),
         "site_description": esc(cfg["description"]),
         "author": esc(author),
-        "brand_mark": brand_mark,
-        "hero_avatar": hero_avatar,
-        "github_link": github_link,
-        "icon_rss": ICON_RSS,
-        "icon_sun": ICON_SUN,
-        "icon_moon": ICON_MOON,
-        "nav_home": ' class="is-active" aria-current="page"' if active == "home" else "",
-        "nav_about": ' class="is-active" aria-current="page"' if active == "about" else "",
+        "brand_avatar": brand_avatar,
+        "nav_home": ' class="on" aria-current="page"' if active == "home" else "",
+        "nav_about": ' class="on" aria-current="page"' if active == "about" else "",
         "footer_stats": "",
         "year": date.today().year,
     }
@@ -616,7 +525,7 @@ def render_post_page(post, cfg, prev_post, next_post):
     tags = ""
     if post["tags"]:
         tags = '<p class="tags">%s</p>' % "".join(
-            '<a class="tag" href="index.html?tag=%s">#%s</a>'
+            '<a class="tag" href="index.html?tag=%s">%s</a>'
             % (urllib.parse.quote(t), esc(t)) for t in post["tags"])
 
     nav_items = []
@@ -647,7 +556,6 @@ def render_post_page(post, cfg, prev_post, next_post):
         "tags": tags,
         "content": post["html"],
         "post_nav": post_nav,
-        "icon_back": ICON_BACK,
     })
     return POST_TMPL.substitute(ctx)
 
@@ -656,40 +564,25 @@ def render_index(posts, cfg):
     counts = count_tags(posts)
     latest = posts[0]["date"] if posts else None
 
-    top_tags = [t for t, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))][:2]
-    if not top_tags:
-        top_tags = ["随笔", "记录"]
-    hero_tags = "".join("<span>#%s</span>" % esc(t) for t in top_tags)
-
     tag_chips = "".join(
-        '<button class="chip" type="button" data-tag="%s">#%s'
-        '<span class="chip-count">%d</span></button>'
-        % (esc(t), esc(t), n)
-        for t, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+        '<button class="chip" type="button" data-tag="%s">%s</button>'
+        % (esc(t), esc(t))
+        for t, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
 
     if posts:
-        # 两篇时左右并排更均衡，其余情况让第一篇做通栏精选
-        featured_first = len(posts) != 2
-        body = "\n".join(
-            post_card(p, i, featured=(i == 0 and featured_first))
-            for i, p in enumerate(posts))
+        body = "\n".join(post_card(p, i) for i, p in enumerate(posts))
     else:
-        body = (
-            '<li class="post-card featured"><a class="post-link" href="about.html">\n'
-            '  <div class="post-cover" aria-hidden="true">'
-            '<span class="cover-glyph">文</span></div>\n'
-            '  <div class="post-content"><p class="post-meta"><span>还没有文章</span></p>'
-            '<h3 class="post-title">去写第一篇吧</h3>'
-            '<p class="post-summary">运行 python3 site.py new "标题" 开始写作，'
-            '再运行 python3 site.py build 生成网页。</p>'
-            '<div class="post-foot"><div class="tags"><span class="tag">#开始</span></div>'
-            '<span class="read-more">去写第一篇 %s</span></div></div></a></li>'
-            % ICON_ARROW)
+        body = ('<p class="empty-state">还没有文章。运行 python3 site.py new '
+                '"标题" 开始写作。</p>')
 
     total_words = "{:,}".format(sum(p["words"] for p in posts))
     latest_text = latest.strftime("%Y.%m.%d") if latest else "—"
+    hero_lead = esc(cfg["description"]).strip()
+    if hero_lead and hero_lead[-1] not in "。！？.!?":
+        hero_lead += "。"
+    hero_lead += "写得不算勤，但每一篇都尽量诚实。"
     footer_stats = (
-        '<dl class="footer-stats">'
+        '<dl class="stats">'
         '<div><dt>文章</dt><dd>%d</dd></div>'
         '<div><dt>总字数</dt><dd>%s</dd></div>'
         '<div><dt>最近更新</dt><dd>%s</dd></div>'
@@ -701,14 +594,14 @@ def render_index(posts, cfg):
         "description": esc(cfg["description"]),
         "og_type": "website",
         "post_count": len(posts),
-        "hero_tags": hero_tags,
+        "hero_lead": hero_lead,
         "tag_chips": tag_chips,
         "posts": body,
         "footer_stats": footer_stats,
-        "icon_arrow": ICON_ARROW,
         "icon_search": ICON_SEARCH,
     })
     return INDEX_TMPL.substitute(ctx)
+
 
 
 def render_feed(posts, cfg):

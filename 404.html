@@ -7,21 +7,10 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f7f5f0;
-    --ink: #1b1922;
-    --muted: #6c6875;
-    --accent: #5a4bdb;
-    --accent-2: #c94b95;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #0a0b10;
-      --ink: #eceaf3;
-      --muted: #9c99a8;
-      --accent: #a78bfa;
-      --accent-2: #f472b6;
-    }
+    --ink: #3a3450;
+    --muted: #665e7b;
+    --accent: #7d6bc0;
+    --lav: #f2ecff;
   }
   * { box-sizing: border-box; }
   body {
@@ -31,39 +20,40 @@
     place-items: center;
     padding: 2rem;
     background:
-      radial-gradient(40rem 30rem at 85% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
-      radial-gradient(36rem 26rem at 0% 100%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 65%),
-      var(--bg);
+      radial-gradient(44rem 30rem at 12% 0%, rgba(250, 214, 230, .8), transparent 62%),
+      radial-gradient(40rem 28rem at 88% 4%, rgba(198, 225, 249, .85), transparent 62%),
+      radial-gradient(36rem 26rem at 50% 100%, rgba(220, 205, 247, .8), transparent 65%),
+      #eee8f6;
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.75;
+    line-height: 1.8;
     text-align: center;
   }
   .code {
     margin: 0;
-    font-size: clamp(5rem, 18vw, 9rem);
-    font-weight: 800;
+    color: #b7a4e8;
+    font-family: "Songti SC", "STSong", Georgia, serif;
+    font-size: clamp(4.5rem, 18vw, 8rem);
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: -0.04em;
-    background: linear-gradient(120deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    letter-spacing: -.04em;
   }
   p { margin: 1rem 0 2rem; color: var(--muted); }
   a {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.7rem 1.2rem;
+    gap: .4rem;
+    padding: .7rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, .9);
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--bg);
+    background: rgba(255, 255, 255, .7);
+    color: var(--accent);
     text-decoration: none;
-    font-size: 0.92rem;
+    font-size: .92rem;
     font-weight: 600;
+    box-shadow: 0 16px 30px -24px rgba(70, 50, 110, .4);
   }
-  a:hover { opacity: 0.85; }
+  a:hover { background: #fff; }
 </style>
 </head>
 <body>
