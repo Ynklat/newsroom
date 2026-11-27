@@ -439,7 +439,7 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 0;
 }
 
 .btn {
@@ -493,41 +493,6 @@ svg {
   text-decoration: none;
 }
 
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  margin: 0;
-  padding: 1.25rem 0 0;
-  border-top: 1px solid var(--line);
-}
-
-.stats > div {
-  min-width: 5.5rem;
-  margin-right: 1.5rem;
-  padding-right: 1.5rem;
-  border-right: 1px solid var(--line);
-}
-
-.stats > div:last-child {
-  margin-right: 0;
-  padding-right: 0;
-  border-right: 0;
-}
-
-.stats dt {
-  color: var(--muted);
-  font-size: 0.73rem;
-  letter-spacing: 0.08em;
-}
-
-.stats dd {
-  margin: 0.15rem 0 0;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
 
 /* Hero 右侧装饰卡片 */
 .hero-visual {
@@ -1303,6 +1268,31 @@ a.tag:hover {
   margin: 0;
 }
 
+.footer-stats {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-stats dt {
+  color: var(--muted);
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+}
+
+.footer-stats dd {
+  margin: 0.15rem 0 0;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -1460,16 +1450,12 @@ a.tag:hover {
     max-width: none;
   }
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+  .footer-stats dt {
+    font-size: 0.68rem;
   }
 
-  .stats > div {
-    margin: 0;
-    padding: 0;
-    border-right: 0;
+  .footer-stats dd {
+    font-size: 1.1rem;
   }
 
   .hero h1 {
