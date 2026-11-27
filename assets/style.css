@@ -363,7 +363,7 @@ nav > a.on,
 
 .hero .hero-row h1 {
   margin: 0;
-  line-height: 1;
+  line-height: 1.15;
 }
 
 .search-expand {
@@ -374,7 +374,6 @@ nav > a.on,
   height: 38px;
   width: 38px;
   padding: 0;
-  transform: translateY(-1px);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, .92);
   background: rgba(255, 255, 255, .68);
