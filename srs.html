@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SRS · Ynklat 的博客</title>
+<title>SRS · Ynklat's Newsroom</title>
 <meta name="description" content="SRS 栏目内容与记录。">
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="srs">
 <div class="bg" aria-hidden="true"></div>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="index.html" aria-label="Ynklat 的博客">
+    <a class="brand" href="index.html" aria-label="Ynklat's Newsroom">
       <img src="assets/avatar.jpg" alt="" aria-hidden="true">
       <strong>Ynklat</strong>
     </a>
     <nav aria-label="主导航">
       <div class="nav-dropdown">
-        <button type="button" class="nav-trigger on" aria-expanded="false" aria-haspopup="true">全部<svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <button type="button" class="nav-trigger on" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.all">全部</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
         <div class="nav-menu" role="menu">
-          <a href="index.html" role="menuitem">主页</a>
-          <a href="srs.html" class="on" aria-current="page" role="menuitem">SRS</a>
-          <a href="photography.html" role="menuitem">摄影</a>
-          <a href="posts.html" role="menuitem">全部文章</a>
+          <a href="index.html" role="menuitem" data-i18n="nav.home">主页</a>
+          <a href="srs.html" class="on" aria-current="page" role="menuitem" data-i18n="nav.srs">SRS</a>
+          <a href="photography.html" role="menuitem" data-i18n="nav.photo">摄影</a>
+          <a href="posts.html" role="menuitem" data-i18n="nav.posts">全部文章</a>
         </div>
       </div>
-      <a href="about.html">关于</a>
+      <a href="about.html" data-i18n="nav.about">关于</a>
       <a href="feed.xml">RSS</a>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
   </div>
 </header>
@@ -37,16 +38,16 @@
 <main id="main" class="wrap">
   <section class="hero">
     <h1><span class="hl">SRS</span></h1>
-    <p class="lead">整理与记录 SRS 相关的笔记、资料与想法。</p>
+    <p class="lead" data-i18n="srs.lead">整理与记录 SRS 相关的笔记、资料与想法。</p>
   </section>
 
   <section class="posts-section">
     <div class="grid">
       <div class="card featured">
-        <div class="card-meta-top"><span class="card-date">栏目已就绪</span></div>
-        <h3>这里还没有内容</h3>
-        <p>后续写的 SRS 相关笔记、卡片或文档都可以直接放到这个栏目里，版式和首页的磨砂卡片保持一致。</p>
-        <div class="footline"><span>SRS 栏目</span></div>
+        <div class="card-meta-top"><span class="card-date" data-i18n="srs.ready">栏目已就绪</span></div>
+        <h3 data-i18n="srs.emptyTitle">这里还没有内容</h3>
+        <p data-i18n="srs.emptyBody">后续写的 SRS 相关笔记、卡片或文档都可以直接放到这个栏目里，版式和首页的磨砂卡片保持一致。</p>
+        <div class="footline"><span data-i18n="srs.section">SRS 栏目</span></div>
       </div>
     </div>
   </section>

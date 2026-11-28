@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="about">
 <div class="bg" aria-hidden="true"></div>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="top">
@@ -20,16 +20,17 @@
     </a>
     <nav aria-label="主导航">
       <div class="nav-dropdown">
-        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">全部<svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.all">全部</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
         <div class="nav-menu" role="menu">
-          <a href="index.html" role="menuitem">主页</a>
-          <a href="srs.html" role="menuitem">SRS</a>
-          <a href="photography.html" role="menuitem">摄影</a>
-          <a href="posts.html" role="menuitem">全部文章</a>
+          <a href="index.html" role="menuitem" data-i18n="nav.home">主页</a>
+          <a href="srs.html" role="menuitem" data-i18n="nav.srs">SRS</a>
+          <a href="photography.html" role="menuitem" data-i18n="nav.photo">摄影</a>
+          <a href="posts.html" role="menuitem" data-i18n="nav.posts">全部文章</a>
         </div>
       </div>
-      <a href="about.html" class="on" aria-current="page">关于</a>
+      <a href="about.html" class="on" aria-current="page" data-i18n="nav.about">关于</a>
       <a href="feed.xml">RSS</a>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
   </div>
 </header>
@@ -37,24 +38,24 @@
 <main id="main" class="wrap post-page">
   <article class="post">
     <header class="post-header">
-      <p class="post-meta"><span>关于我，以及这个站点</span></p>
-      <h1>关于</h1>
+      <p class="post-meta"><span data-i18n="about.meta">关于我，以及这个站点</span></p>
+      <h1 data-i18n="about.title">关于</h1>
     </header>
     <div class="post-body">
-      <p>你好，我是<strong>Ynklat</strong>。这里是我的个人博客，用来记录学习、生活以及一些还没想清楚的想法。</p>
+      <p data-i18n-html="about.p1">你好，我是<strong>Ynklat</strong>。这里是我的个人博客，用来记录学习、生活以及一些还没想清楚的想法。</p>
 
-      <h2>关于这个站点</h2>
-      <p>它由纯静态的 HTML 和 CSS 组成，托管在 GitHub Pages 上，不花一分钱。文章在本地用 Markdown 写好，一条命令生成网页，然后推送到 GitHub 就会自动更新。</p>
-      <p>首页的粉蓝紫渐变、标签筛选和搜索都不需要额外依赖，用浏览器打开就能用。</p>
+      <h2 data-i18n="about.h2Site">关于这个站点</h2>
+      <p data-i18n="about.p2">它由纯静态的 HTML 和 CSS 组成，托管在 GitHub Pages 上，不花一分钱。文章在本地用 Markdown 写好，一条命令生成网页，然后推送到 GitHub 就会自动更新。</p>
+      <p data-i18n="about.p3">首页的粉蓝紫动态柔雾背景和搜索功能都不需要额外依赖，用浏览器打开就能用。</p>
 
-      <h2>联系方式</h2>
+      <h2 data-i18n="about.h2Contact">联系方式</h2>
       <ul>
         <li>GitHub：<a href="https://github.com/Ynklat">@Ynklat</a></li>
-        <li>邮箱：<a href="mailto:you@example.com">you@example.com</a></li>
+        <li><span data-i18n="about.emailLabel">邮箱：</span><a href="mailto:uniquelai668@gmail.com">uniquelai668@gmail.com</a></li>
       </ul>
 
       <blockquote>
-        <p>把喜欢的事情写下来，时间久了就是一本自己的书。</p>
+        <p data-i18n="about.quote">想说的？想问的？客官这里请</p>
       </blockquote>
     </div>
   </article>

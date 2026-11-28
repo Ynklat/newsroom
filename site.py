@@ -387,16 +387,17 @@ HEAD = """<!DOCTYPE html>
     </a>
     <nav aria-label="主导航">
       <div class="nav-dropdown">
-        <button type="button" class="nav-trigger$nav_all_on" aria-expanded="false" aria-haspopup="true">全部<svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <button type="button" class="nav-trigger$nav_all_on" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.all">全部</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
         <div class="nav-menu" role="menu">
-          <a href="index.html"$nav_home role="menuitem">主页</a>
-          <a href="srs.html"$nav_srs role="menuitem">SRS</a>
-          <a href="photography.html"$nav_photo role="menuitem">摄影</a>
-          <a href="posts.html"$nav_posts role="menuitem">全部文章</a>
+          <a href="index.html"$nav_home role="menuitem" data-i18n="nav.home">主页</a>
+          <a href="srs.html"$nav_srs role="menuitem" data-i18n="nav.srs">SRS</a>
+          <a href="photography.html"$nav_photo role="menuitem" data-i18n="nav.photo">摄影</a>
+          <a href="posts.html"$nav_posts role="menuitem" data-i18n="nav.posts">全部文章</a>
         </div>
       </div>
-      <a href="about.html"$nav_about>关于</a>
+      <a href="about.html"$nav_about data-i18n="nav.about">关于</a>
       <a href="feed.xml">RSS</a>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
   </div>
 </header>
@@ -416,7 +417,12 @@ FOOT = """<footer class="site-footer">
 
 INDEX_TMPL = Template(HEAD + """<main id="main" class="wrap">
   <section class="hero">
-    <h1>把日常写成<span class="hl">值得回看</span>的故事。</h1>
+    <h1 class="hero-title">感受，<br>至关重要。</h1>
+    <div class="hero-rotator" aria-live="polite">
+      <span class="rotator-item is-active">永远不会放弃你</span>
+      <span class="rotator-item">永远不会辜负你</span>
+      <span class="rotator-item">永远不会抛弃你</span>
+    </div>
     <p class="lead">$hero_lead</p>
   </section>
 </main>

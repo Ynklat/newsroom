@@ -3,45 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ynklat&#x27;s Newsroom</title>
+<title>Ynklat's Newsroom</title>
 <meta name="description" content="记录学习、生活与一些想法。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ynklat&#x27;s Newsroom">
+<meta property="og:title" content="Ynklat's Newsroom">
 <meta property="og:description" content="记录学习、生活与一些想法。">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="alternate" type="application/rss+xml" title="Ynklat&#x27;s Newsroom" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Ynklat's Newsroom" href="feed.xml">
 </head>
-<body>
+<body data-page="home">
 <div class="bg" aria-hidden="true"></div>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="index.html" aria-label="Ynklat&#x27;s Newsroom">
+    <a class="brand" href="index.html" aria-label="Ynklat's Newsroom">
       <img src="assets/avatar.jpg" alt="" aria-hidden="true">
       <strong>Ynklat</strong>
     </a>
     <nav aria-label="主导航">
       <div class="nav-dropdown">
-        <button type="button" class="nav-trigger on" aria-expanded="false" aria-haspopup="true">全部<svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <button type="button" class="nav-trigger on" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.all">全部</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
         <div class="nav-menu" role="menu">
-          <a href="index.html" class="on" aria-current="page" role="menuitem">主页</a>
-          <a href="srs.html" role="menuitem">SRS</a>
-          <a href="photography.html" role="menuitem">摄影</a>
-          <a href="posts.html" role="menuitem">全部文章</a>
+          <a href="index.html" class="on" aria-current="page" role="menuitem" data-i18n="nav.home">主页</a>
+          <a href="srs.html" role="menuitem" data-i18n="nav.srs">SRS</a>
+          <a href="photography.html" role="menuitem" data-i18n="nav.photo">摄影</a>
+          <a href="posts.html" role="menuitem" data-i18n="nav.posts">全部文章</a>
         </div>
       </div>
-      <a href="about.html">关于</a>
+      <a href="about.html" data-i18n="nav.about">关于</a>
       <a href="feed.xml">RSS</a>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
   </div>
 </header>
 <main id="main" class="wrap">
   <section class="hero">
-    <h1>把日常写成<span class="hl">值得回看</span>的故事。</h1>
-    <p class="lead">记录学习、生活与一些想法。写得不算勤，但每一篇都尽量诚实。</p>
+    <h1 class="hero-title" data-i18n-html="home.title">感受，<br>至关重要。</h1>
+    <div class="hero-rotator" aria-live="polite">
+      <span class="rotator-item is-active" data-i18n="home.rot1">永不放弃你</span>
+      <span class="rotator-item" data-i18n="home.rot2">从不让你失望</span>
+      <span class="rotator-item" data-i18n="home.rot3">永不舍弃你</span>
+    </div>
+    <p class="lead" data-i18n="home.lead">记录学习、生活与一些想法。写得不算勤，但每一篇都尽量诚实。</p>
   </section>
 </main>
 <footer class="site-footer">
