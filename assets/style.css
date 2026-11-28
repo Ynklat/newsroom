@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ynklat 的博客 — 柔雾花瓣
+   Ynklat's Newsroom — 柔雾花瓣
    浅紫 / 浅蓝 / 浅粉 动态柔雾渐变 + 清透极简页头 + 磨砂玻璃卡片
    ========================================================================== */
 
@@ -271,6 +271,28 @@ nav > a.on,
   font-weight: 500;
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  margin-left: 2px;
+  border: 1px solid rgba(130, 108, 194, .24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.lang-toggle:hover {
+  background: rgba(255, 255, 255, .92);
+  border-color: rgba(130, 108, 194, .42);
+}
+
 .nav-dropdown {
   position: relative;
 }
@@ -364,6 +386,8 @@ nav > a.on,
 .hero .hero-row h1 {
   margin: 0;
   line-height: 1.15;
+  white-space: nowrap;
+  flex: none;
 }
 
 .search-expand {
@@ -393,7 +417,7 @@ nav > a.on,
 }
 
 .search-expand.open {
-  width: 210px;
+  width: 175px;
   padding: 0 14px 0 4px;
   background: rgba(255, 255, 255, .92);
   border-color: rgba(182, 165, 232, .62);
@@ -466,6 +490,62 @@ nav > a.on,
   line-height: 1.34;
   letter-spacing: -.015em;
   text-wrap: balance;
+}
+
+.hero h1.hero-title {
+  margin: 0 0 20px;
+  font-size: clamp(2.6rem, 6vw, 3.9rem);
+  line-height: 1.24;
+  letter-spacing: -.02em;
+}
+
+.hero-rotator {
+  position: relative;
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #63538e;
+  min-height: 1.84em;
+  padding: .22em 0;
+  margin-top: -.22em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+html[lang="en"] .hero-rotator {
+  font-size: clamp(.95rem, 3.8vw, 1.55rem);
+}
+
+.rotator-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: .22em;
+  opacity: 0;
+  transform: translateY(58%);
+  transition: opacity .75s cubic-bezier(.22, 1, .36, 1),
+    transform .85s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform, opacity;
+  white-space: nowrap;
+}
+
+.rotator-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rotator-item.is-exit {
+  opacity: 0;
+  transform: translateY(-58%);
+}
+
+.rotator-item.is-reset {
+  transition: none !important;
+  opacity: 0;
+  transform: translateY(58%);
 }
 
 .hl {
@@ -1103,13 +1183,18 @@ a.tag:hover {
   }
 
   nav {
-    gap: 4px;
-    font-size: 13px;
+    gap: 2px;
+    font-size: 12.5px;
   }
 
   nav > a,
   .nav-trigger {
-    padding: 5px 10px;
+    padding: 5px 8px;
+  }
+
+  .lang-toggle {
+    padding: 4px 9px;
+    font-size: 11.5px;
   }
 
   .hero {
@@ -1120,8 +1205,17 @@ a.tag:hover {
     font-size: 1.9rem;
   }
 
-  .hero h1 br {
+  .hero h1.hero-title {
+    font-size: clamp(2.35rem, 10vw, 2.95rem);
+  }
+
+  .hero h1:not(.hero-title) br {
     display: none;
+  }
+
+  .search-expand.open {
+    width: 150px;
+    max-width: calc(100% - 136px);
   }
 
   .toolbar {
