@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="大笑火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .lol-body { transform-origin: 80px 176px; animation: lol-rock 0.5s ease-in-out infinite; }
+    @keyframes lol-rock { 0%,100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-5px); } }
+
+  </style>
+  <g class="lol-body">
+    <path class="ink" d="M80 132 L62 176 L52 176" />
+    <path class="ink" d="M80 132 L98 176 L108 176" />
+    <path class="ink" d="M80 84 Q74 108 80 132" />
+    <path class="ink" d="M78 96 L56 114 L76 118" />
+    <path class="ink" d="M78 96 L104 114 L84 118" />
+    <circle class="head-bg" cx="78" cy="58" r="26" />
+    <path d="M62 49 L73 54 L62 59" stroke="#111111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M94 49 L83 54 L94 59" stroke="#111111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M64 62 Q78 82 92 62 Z" fill="#111111" />
+    <path d="M70 72 Q78 77 86 72" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

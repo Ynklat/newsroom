@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="开心火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .body-group { transform-origin: 80px 176px; animation: happy-bounce 1.2s ease-in-out infinite; }
+    .thumb-arm { transform-origin: 80px 92px; animation: thumb-pump 1.2s ease-in-out infinite; }
+    .eyes { transform-origin: 80px 54px; animation: happy-blink 3.2s ease-in-out infinite; }
+    @keyframes happy-bounce { 0%,100% { transform: translateY(0px) scaleY(1); } 35% { transform: translateY(-7px) scaleY(1.03); } 55% { transform: translateY(0px) scaleY(0.97); } 75% { transform: translateY(-3px) scaleY(1.01); } }
+    @keyframes thumb-pump { 0%,100% { transform: rotate(0deg); } 35% { transform: rotate(-14deg); } 55% { transform: rotate(4deg); } 75% { transform: rotate(-8deg); } }
+    @keyframes happy-blink { 0%,44%,50%,100% { transform: scaleY(1); } 47% { transform: scaleY(0.12); } }
+
+  </style>
+  <g class="body-group">
+    <path class="ink" d="M80 132 L64 176 L54 176" />
+    <path class="ink" d="M80 132 L96 176 L106 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 92 L54 108 L74 122" />
+    <g class="thumb-arm">
+      <path class="ink" d="M80 92 L106 110 L122 94" />
+      <rect x="119" y="84" width="14" height="14" rx="4" fill="#111111" />
+      <path class="ink" d="M124 85 L124 72" stroke-width="5.5" />
+    </g>
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <g class="eyes">
+      <circle class="fill-ink" cx="70" cy="53" r="3.6" />
+      <circle class="fill-ink" cx="90" cy="53" r="3.6" />
+    </g>
+    <path d="M66 64 Q80 80 94 64 Z" fill="#ffffff" stroke="#111111" stroke-width="4.2" stroke-linejoin="round" />
+  </g>
+
+</svg>

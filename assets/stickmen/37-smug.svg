@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="得意火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .swagger { transform-origin: 80px 176px; animation: smug-sway 1.6s ease-in-out infinite; }
+    .finger-gun { transform-origin: 80px 92px; animation: pew-snap 1.6s ease-in-out infinite; }
+    .star-glint { transform-origin: 122px 38px; animation: star-twinkle 1.6s ease-in-out infinite; }
+    @keyframes smug-sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+    @keyframes pew-snap { 0%,60%,100% { transform: rotate(0deg); } 72% { transform: rotate(-14deg); } 84% { transform: rotate(4deg); } }
+    @keyframes star-twinkle { 0%,100% { transform: scale(0.75) rotate(0deg); opacity: 0.6; } 50% { transform: scale(1.2) rotate(18deg); opacity: 1; } }
+
+  </style>
+  <path class="star-glint" d="M122 20 Q123 36 138 38 Q123 40 122 56 Q121 40 106 38 Q121 36 122 20 Z" fill="#111111" />
+  <g class="swagger">
+    <path class="ink" d="M80 132 L66 176 L56 176" />
+    <path class="ink" d="M80 132 L94 176 L104 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 92 L56 108 L74 124" />
+    <g class="finger-gun">
+      <path class="ink" d="M80 92 L104 110 L118 96" />
+      <path class="ink" d="M118 96 L133 91" stroke-width="5" />
+      <path class="ink" d="M118 96 L120 84" stroke-width="5" />
+    </g>
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <line stroke="#111111" stroke-width="4" stroke-linecap="round" x1="62" y1="53" x2="75" y2="53" />
+    <circle fill="#111111" cx="71" cy="56" r="2.8" />
+    <path d="M84 44 Q91 40 97 46" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+    <line stroke="#111111" stroke-width="4" stroke-linecap="round" x1="84" y1="52" x2="97" y2="52" />
+    <circle fill="#111111" cx="93" cy="55" r="2.8" />
+    <path d="M70 70 Q84 74 94 64" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

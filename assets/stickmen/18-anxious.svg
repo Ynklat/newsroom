@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="焦虑火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .anx { transform-origin: 80px 176px; animation: anx-jitter 0.35s linear infinite; }
+    .sw-a { animation: sw-drop 1.2s ease-in infinite; }
+    @keyframes anx-jitter { 0%,100% { transform: translateX(-1.5px); } 50% { transform: translateX(1.5px); } }
+    @keyframes sw-drop { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+
+  </style>
+  <g class="anx">
+    <path class="ink" d="M80 132 L68 176 L58 176" />
+    <path class="ink" d="M80 132 L92 176 L102 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L60 100 L72 74" />
+    <path class="ink" d="M80 94 L100 100 L88 74" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <circle cx="70" cy="53" r="5.5" fill="#ffffff" stroke="#111111" stroke-width="3.2" />
+    <circle cx="90" cy="53" r="5.5" fill="#ffffff" stroke="#111111" stroke-width="3.2" />
+    <circle cx="71" cy="53" r="2.2" fill="#111111" />
+    <circle cx="91" cy="53" r="2.2" fill="#111111" />
+    <path d="M70 69 Q75 65 80 69 Q85 65 90 69" stroke="#111111" stroke-width="3.6" stroke-linecap="round" fill="none" />
+    <path class="sw-a" d="M110 42 Q105 50 110 54 Q115 50 110 42 Z" fill="#ffffff" stroke="#111111" stroke-width="2.8" />
+  </g>
+
+</svg>

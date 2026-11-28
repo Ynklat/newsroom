@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="酷毙火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .cool-sway { transform-origin: 80px 176px; animation: cool-lean 2s ease-in-out infinite; }
+    .glint-s { animation: shade-glint 2s ease-in-out infinite; }
+    @keyframes cool-lean { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(2deg); } }
+    @keyframes shade-glint { 0%,65%,100% { opacity: 0.2; } 80% { opacity: 1; } }
+
+  </style>
+  <g class="cool-sway">
+    <path class="ink" d="M80 132 L64 176 L54 176" />
+    <path class="ink" d="M80 132 L96 176 L106 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 92 L58 108 L92 104" />
+    <path class="ink" d="M80 92 L102 108 L68 104" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <!-- Bold sunglasses -->
+    <rect x="58" y="47" width="19" height="12" rx="3" fill="#111111" />
+    <rect x="83" y="47" width="19" height="12" rx="3" fill="#111111" />
+    <line stroke="#111111" stroke-width="4" x1="76" y1="51" x2="84" y2="51" />
+    <line class="glint-s" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" x1="62" y1="56" x2="68" y2="50" />
+    <line class="glint-s" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" x1="87" y1="56" x2="93" y2="50" />
+    <path d="M72 70 Q84 73 92 66" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

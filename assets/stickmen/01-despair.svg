@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="绝望火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .kneel { transform-origin: 80px 176px; animation: shiver 2.4s ease-in-out infinite; }
+    .rain { animation: rain-fall 1.1s linear infinite; }
+    @keyframes shiver { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(3px); } }
+    @keyframes rain-fall { 0% { transform: translateY(-4px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+
+  </style>
+  <path d="M52 24 C52 16 64 14 70 18 C76 11 92 12 96 20 C106 18 112 26 108 33 L54 33 C47 33 46 25 52 24 Z" fill="#111111" />
+  <g class="rain">
+    <line stroke="#111111" stroke-width="3" stroke-linecap="round" x1="62" y1="38" x2="60" y2="48" />
+    <line stroke="#111111" stroke-width="3" stroke-linecap="round" x1="80" y1="40" x2="78" y2="50" />
+    <line stroke="#111111" stroke-width="3" stroke-linecap="round" x1="98" y1="38" x2="96" y2="48" />
+  </g>
+  <g class="kneel">
+    <path class="ink" d="M74 148 L52 174 L86 174" />
+    <path class="ink" d="M74 148 Q66 122 76 102" />
+    <path class="ink" d="M74 114 L96 142 L106 174" />
+    <path class="ink" d="M74 114 L56 140 L52 172" />
+    <circle class="head-bg" cx="84" cy="84" r="25" />
+    <circle cx="75" cy="84" r="4.5" fill="none" stroke="#111111" stroke-width="3.2" />
+    <circle cx="93" cy="84" r="4.5" fill="none" stroke="#111111" stroke-width="3.2" />
+    <path d="M74 99 Q84 92 94 99" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

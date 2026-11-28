@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="燃尽火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .soul { animation: soul-rise 2.4s ease-in-out infinite; }
+    @keyframes soul-rise { 0% { transform: translateY(12px) scale(0.85); opacity: 0; } 30% { opacity: 0.95; } 100% { transform: translateY(-22px) scale(1.05); opacity: 0; } }
+
+  </style>
+  <g class="soul">
+    <path d="M102 48 C102 32 126 32 126 48 L126 66 L120 60 L114 66 L108 60 L102 66 Z" fill="#ffffff" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="110" cy="46" r="2.2" fill="#111111" />
+    <circle cx="118" cy="46" r="2.2" fill="#111111" />
+  </g>
+  <path class="ink" d="M66 156 L112 172 L124 166" />
+  <path class="ink" d="M66 156 L104 176 L116 176" />
+  <path class="ink" d="M66 156 Q56 130 68 108" />
+  <path class="ink" d="M66 122 L44 156" />
+  <path class="ink" d="M68 122 L88 158" />
+  <circle class="head-bg" cx="72" cy="88" r="25" />
+  <path d="M59 81 L69 91 M69 81 L59 91 M77 81 L87 91 M87 81 L77 91" stroke="#111111" stroke-width="3.6" stroke-linecap="round" />
+  <ellipse cx="73" cy="102" rx="6" ry="4" fill="#111111" />
+
+</svg>

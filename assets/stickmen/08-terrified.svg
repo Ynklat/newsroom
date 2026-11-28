@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="吓死火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .scared { transform-origin: 80px 176px; animation: terror-shake 0.18s linear infinite; }
+    @keyframes terror-shake { 0% { transform: translate(-2px,0); } 50% { transform: translate(2px,-2px); } 100% { transform: translate(-2px,0); } }
+
+  </style>
+  <g class="scared">
+    <path stroke="#111111" stroke-width="3.5" stroke-linecap="round" fill="none" d="M46 36 L36 28 M56 26 L50 16 M114 36 L124 28 M104 26 L110 16" />
+    <path class="ink" d="M80 132 L60 160 L54 176" />
+    <path class="ink" d="M80 132 L100 160 L106 176" />
+    <path class="ink" d="M80 84 Q74 108 80 132" />
+    <path class="ink" d="M78 96 L48 88 L42 64" />
+    <path class="ink" d="M78 96 L112 88 L118 64" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <circle cx="69" cy="52" r="7.5" fill="#ffffff" stroke="#111111" stroke-width="3.6" />
+    <circle cx="91" cy="52" r="7.5" fill="#ffffff" stroke="#111111" stroke-width="3.6" />
+    <circle cx="69" cy="52" r="2" fill="#111111" />
+    <circle cx="91" cy="52" r="2" fill="#111111" />
+    <path d="M67 74 Q72 64 80 72 Q88 64 93 74 Q80 80 67 74 Z" fill="#111111" />
+  </g>
+
+</svg>

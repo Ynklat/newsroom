@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="感动火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .grat { transform-origin: 80px 176px; animation: grat-bob 1.5s ease-in-out infinite; }
+    .sp-g { animation: sp-twinkle 1.5s ease-in-out infinite; }
+    @keyframes grat-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes sp-twinkle { 0%,100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+
+  </style>
+  <g class="grat">
+    <path class="sp-g" d="M120 28 Q121 36 128 37 Q121 38 120 46 Q119 38 112 37 Q119 36 120 28 Z" fill="#111111" />
+    <path class="ink" d="M80 132 L68 176 L58 176" />
+    <path class="ink" d="M80 132 L92 176 L102 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L62 110 L78 104" />
+    <path class="ink" d="M80 94 L98 110 L82 104" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <circle cx="70" cy="54" r="5" fill="#111111" />
+    <circle cx="68.5" cy="52" r="1.8" fill="#ffffff" />
+    <circle cx="90" cy="54" r="5" fill="#111111" />
+    <circle cx="88.5" cy="52" r="1.8" fill="#ffffff" />
+    <path d="M70 67 Q80 76 90 67" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="嫉妒火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .glare { transform-origin: 80px 58px; animation: side-eye 2.2s ease-in-out infinite; }
+    @keyframes side-eye { 0%,100% { transform: translateX(0px); } 50% { transform: translateX(3px); } }
+
+  </style>
+  <path class="ink" d="M80 132 L66 176 L56 176" />
+  <path class="ink" d="M80 132 L94 176 L104 176" />
+  <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+  <path class="ink" d="M80 92 L58 108 L92 104" />
+  <path class="ink" d="M80 92 L102 108 L68 104" />
+  <circle class="head-bg" cx="80" cy="58" r="26" />
+  <g class="glare">
+    <path d="M62 52 L76 54 L62 58" stroke="#111111" stroke-width="3.6" stroke-linecap="round" fill="none" />
+    <circle class="fill-ink" cx="73" cy="56" r="2.8" />
+    <path d="M83 52 L97 54 L83 58" stroke="#111111" stroke-width="3.6" stroke-linecap="round" fill="none" />
+    <circle class="fill-ink" cx="94" cy="56" r="2.8" />
+  </g>
+  <path d="M69 70 L91 68" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+  <line stroke="#111111" stroke-width="2.5" x1="75" y1="67" x2="75" y2="72" />
+  <line stroke="#111111" stroke-width="2.5" x1="84" y1="66" x2="84" y2="71" />
+
+</svg>

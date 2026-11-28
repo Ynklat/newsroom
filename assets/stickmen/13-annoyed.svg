@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="烦躁火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .tap-foot { transform-origin: 96px 176px; animation: foot-tap 0.45s ease-in-out infinite; }
+    .zig { animation: zig-pulse 0.9s ease-in-out infinite; }
+    @keyframes foot-tap { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes zig-pulse { 0%,100% { transform: scale(0.92); } 50% { transform: scale(1.12); } }
+
+  </style>
+  <path class="zig" d="M114 26 L124 22 L118 34 L129 30 L120 42" stroke="#111111" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path class="ink" d="M80 132 L66 176 L56 176" />
+  <path class="ink" d="M80 132 L96 176" />
+  <path class="ink tap-foot" d="M96 176 L110 176" />
+  <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+  <path class="ink" d="M80 94 L56 112 L74 124" />
+  <path class="ink" d="M80 94 L104 112 L86 124" />
+  <circle class="head-bg" cx="80" cy="58" r="26" />
+  <line stroke="#111111" stroke-width="4.5" stroke-linecap="round" x1="63" y1="48" x2="76" y2="53" />
+  <line stroke="#111111" stroke-width="4.5" stroke-linecap="round" x1="97" y1="48" x2="84" y2="53" />
+  <circle class="fill-ink" cx="70" cy="56" r="2.8" />
+  <circle class="fill-ink" cx="90" cy="56" r="2.8" />
+  <path d="M68 70 L74 67 L80 71 L86 67 L92 70" stroke="#111111" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+</svg>

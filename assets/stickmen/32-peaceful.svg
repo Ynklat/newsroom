@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="惬意火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .peace { transform-origin: 80px 170px; animation: peace-sway 2.8s ease-in-out infinite; }
+    @keyframes peace-sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+
+  </style>
+  <g class="peace">
+    <path class="ink" d="M80 144 L52 162 L78 172" />
+    <path class="ink" d="M80 144 L108 162 L82 172" />
+    <line class="ink" x1="80" y1="96" x2="80" y2="144" />
+    <path class="ink" d="M80 108 L56 134 L50 156" />
+    <path class="ink" d="M80 108 L104 134 L110 156" />
+    <circle class="head-bg" cx="80" cy="70" r="26" />
+    <path d="M64 68 Q70 62 76 68" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+    <path d="M84 68 Q90 62 96 68" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+    <path d="M71 80 Q80 87 89 80" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

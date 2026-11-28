@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="抓狂火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .frust { transform-origin: 80px 176px; animation: frust-shake 0.3s linear infinite; }
+    .scribble { transform-origin: 80px 18px; animation: spin-sc 0.9s linear infinite; }
+    @keyframes frust-shake { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes spin-sc { 0% { transform: scale(0.95); } 50% { transform: scale(1.1); } 100% { transform: scale(0.95); } }
+
+  </style>
+  <path class="scribble" d="M60 18 C64 8 76 26 80 14 C84 26 96 8 100 18 C92 28 68 28 60 18" stroke="#111111" stroke-width="3.4" stroke-linecap="round" fill="none" />
+  <g class="frust">
+    <path class="ink" d="M80 132 L64 176 L54 176" />
+    <path class="ink" d="M80 132 L96 176 L106 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L48 80 L54 48" />
+    <path class="ink" d="M80 94 L112 80 L106 48" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 49 L75 54 L64 59" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M96 49 L85 54 L96 59" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M67 71 Q73 65 80 71 Q87 65 93 71" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

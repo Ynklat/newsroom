@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="委屈火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .grieve { transform-origin: 80px 176px; animation: grieve-wiggle 1.8s ease-in-out infinite; }
+    .tear-g { animation: tear-blink 1.4s ease-in-out infinite; }
+    @keyframes grieve-wiggle { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes tear-blink { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(3px); } }
+
+  </style>
+  <g class="grieve">
+    <path class="ink" d="M80 132 L70 176 L62 176" />
+    <path class="ink" d="M80 132 L90 176 L98 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L62 114 L76 112" />
+    <path class="ink" d="M80 94 L98 114 L84 112" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <line stroke="#111111" stroke-width="3.8" stroke-linecap="round" x1="63" y1="49" x2="74" y2="44" />
+    <line stroke="#111111" stroke-width="3.8" stroke-linecap="round" x1="97" y1="49" x2="86" y2="44" />
+    <circle cx="70" cy="56" r="4.8" fill="#111111" />
+    <circle cx="68.5" cy="54.5" r="1.6" fill="#ffffff" />
+    <circle cx="90" cy="56" r="4.8" fill="#111111" />
+    <circle cx="88.5" cy="54.5" r="1.6" fill="#ffffff" />
+    <path class="tear-g" d="M95 62 Q92 68 95 71 Q98 68 95 62 Z" fill="#ffffff" stroke="#111111" stroke-width="2.4" />
+    <path d="M73 72 Q80 66 87 72" stroke="#111111" stroke-width="3.6" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="超爱火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .love-b { transform-origin: 80px 176px; animation: love-sway 1.4s ease-in-out infinite; }
+    .heart-pop { transform-origin: 122px 34px; animation: heart-beat 0.9s ease-in-out infinite; }
+    @keyframes love-sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes heart-beat { 0%,100% { transform: scale(0.9); } 50% { transform: scale(1.22); } }
+
+  </style>
+  <path class="heart-pop" d="M122 46 C122 46 106 36 106 27 C106 21 112 18 117 21 C119.5 22.5 121 25 122 27 C123 25 124.5 22.5 127 21 C132 18 138 21 138 27 C138 36 122 46 122 46 Z" fill="#d92d2d" />
+  <g class="love-b">
+    <path class="ink" d="M80 132 L66 176 L56 176" />
+    <path class="ink" d="M80 132 L94 176 L104 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L50 86 L44 68" />
+    <path class="ink" d="M80 94 L110 86 L116 68" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 54 Q70 46 76 54" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M84 54 Q90 46 96 54" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M66 64 Q80 80 94 64 Z" fill="#ffffff" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+</svg>

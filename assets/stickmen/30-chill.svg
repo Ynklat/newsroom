@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="躺平火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .chill-body { transform-origin: 80px 168px; animation: chill-breathe 2.4s ease-in-out infinite; }
+    .chill-foot { transform-origin: 122px 150px; animation: foot-bob 1.2s ease-in-out infinite; }
+    @keyframes chill-breathe { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+    @keyframes foot-bob { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+
+  </style>
+  <g class="chill-body">
+    <path class="ink" d="M58 150 L46 168 L28 164 L32 146" />
+    <path class="ink" d="M58 150 L74 134 L58 128" />
+    <path class="ink" d="M58 150 Q84 166 112 164" />
+    <path class="ink" d="M112 164 L144 170 L148 158" />
+    <g class="chill-foot">
+      <path class="ink" d="M112 164 L126 144 L142 158 L148 150" />
+    </g>
+    <circle class="head-bg" cx="44" cy="136" r="24" />
+    <line stroke="#111111" stroke-width="4" stroke-linecap="round" x1="30" y1="133" x2="41" y2="129" />
+    <circle fill="#111111" cx="38" cy="133" r="2.6" />
+    <line stroke="#111111" stroke-width="4" stroke-linecap="round" x1="47" y1="127" x2="58" y2="123" />
+    <circle fill="#111111" cx="55" cy="127" r="2.6" />
+    <path d="M38 146 Q50 148 58 138" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="平静火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .breathe { transform-origin: 80px 176px; animation: calm-b 3s ease-in-out infinite; }
+    .blink-c { transform-origin: 80px 55px; animation: calm-blink 4s ease-in-out infinite; }
+    @keyframes calm-b { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.018); } }
+    @keyframes calm-blink { 0%,46%,52%,100% { transform: scaleY(1); } 49% { transform: scaleY(0.12); } }
+
+  </style>
+  <g class="breathe">
+    <path class="ink" d="M80 132 L68 176 L58 176" />
+    <path class="ink" d="M80 132 L92 176 L102 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L62 126" />
+    <path class="ink" d="M80 94 L98 126" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <g class="blink-c">
+      <circle class="fill-ink" cx="70" cy="55" r="3.2" />
+      <circle class="fill-ink" cx="90" cy="55" r="3.2" />
+    </g>
+    <path d="M72 68 Q80 72 88 68" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

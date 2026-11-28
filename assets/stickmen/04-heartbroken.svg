@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="心碎火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .hb-body { transform-origin: 80px 176px; animation: hb-tremble 1.6s ease-in-out infinite; }
+    .heart-l { transform-origin: 122px 38px; animation: split-l 1.6s ease-in-out infinite; }
+    .heart-r { transform-origin: 122px 38px; animation: split-r 1.6s ease-in-out infinite; }
+    @keyframes hb-tremble { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(3px); } }
+    @keyframes split-l { 0%,100% { transform: translate(0px,0px) rotate(0deg); } 50% { transform: translate(-4px,2px) rotate(-10deg); } }
+    @keyframes split-r { 0%,100% { transform: translate(0px,0px) rotate(0deg); } 50% { transform: translate(4px,2px) rotate(10deg); } }
+
+  </style>
+  <g class="heart-l">
+    <path d="M120 26 C114 19 104 24 106 33 C108 40 116 45 120 49 L117 39 L121 33 Z" fill="#d92d2d" />
+  </g>
+  <g class="heart-r">
+    <path d="M124 26 C130 19 140 24 138 33 C136 40 128 45 124 49 L125 39 L121 33 Z" fill="#d92d2d" />
+  </g>
+  <g class="hb-body">
+    <path class="ink" d="M80 132 L68 176 L58 176" />
+    <path class="ink" d="M80 132 L92 176 L102 176" />
+    <path class="ink" d="M80 84 Q77 108 80 132" />
+    <path class="ink" d="M80 94 L60 112 L78 106" />
+    <path class="ink" d="M80 94 L100 112 L82 106" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 49 Q70 54 75 49" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <path d="M85 49 Q90 54 96 49" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <circle class="fill-ink" cx="70" cy="56" r="3" />
+    <circle class="fill-ink" cx="90" cy="56" r="3" />
+    <path d="M69 72 Q80 63 91 72" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="好奇火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .lean-in { transform-origin: 76px 176px; animation: curious-lean 2s ease-in-out infinite; }
+    @keyframes curious-lean { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
+
+  </style>
+  <g class="lean-in">
+    <path class="ink" d="M76 132 L62 176 L52 176" />
+    <path class="ink" d="M76 132 L92 176 L102 176" />
+    <path class="ink" d="M76 132 Q80 108 86 84" />
+    <path class="ink" d="M82 96 L58 118" />
+    <path class="ink" d="M82 96 L106 108 L118 98" />
+    <circle class="head-bg" cx="88" cy="58" r="26" />
+    <circle cx="82" cy="54" r="5" fill="#ffffff" stroke="#111111" stroke-width="3.2" />
+    <circle cx="100" cy="54" r="5" fill="#ffffff" stroke="#111111" stroke-width="3.2" />
+    <circle cx="84" cy="54" r="2.2" fill="#111111" />
+    <circle cx="102" cy="54" r="2.2" fill="#111111" />
+    <circle cx="92" cy="70" r="3.5" fill="none" stroke="#111111" stroke-width="3.4" />
+  </g>
+
+</svg>

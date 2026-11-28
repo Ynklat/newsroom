@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="兴奋火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .hype { transform-origin: 80px 176px; animation: hype-bounce 0.42s ease-in-out infinite; }
+    @keyframes hype-bounce { 0%,100% { transform: translateY(0px) scaleY(0.97); } 50% { transform: translateY(-10px) scaleY(1.04); } }
+
+  </style>
+  <g class="hype">
+    <path class="ink" d="M80 132 L64 176 L54 176" />
+    <path class="ink" d="M80 132 L96 176 L106 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 96 L56 106 L60 88" />
+    <circle cx="60" cy="84" r="6.5" fill="#111111" />
+    <path class="ink" d="M80 96 L104 106 L100 88" />
+    <circle cx="100" cy="84" r="6.5" fill="#111111" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M70 46 L72 52 L77 54 L72 56 L70 62 L68 56 L63 54 L68 52 Z" fill="#111111" />
+    <path d="M90 46 L92 52 L97 54 L92 56 L90 62 L88 56 L83 54 L88 52 Z" fill="#111111" />
+    <path d="M67 65 Q80 80 93 65 Z" fill="#111111" />
+  </g>
+
+</svg>

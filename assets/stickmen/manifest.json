@@ -1,0 +1,352 @@
+[
+  {
+    "mood": 1,
+    "id": "01-despair",
+    "name": "绝望",
+    "band": "very-unhappy",
+    "file": "01-despair.svg"
+  },
+  {
+    "mood": 2,
+    "id": "02-breakdown",
+    "name": "崩溃",
+    "band": "very-unhappy",
+    "file": "02-breakdown.svg"
+  },
+  {
+    "mood": 3,
+    "id": "03-furious",
+    "name": "暴怒",
+    "band": "very-unhappy",
+    "file": "03-furious.svg"
+  },
+  {
+    "mood": 4,
+    "id": "04-heartbroken",
+    "name": "心碎",
+    "band": "very-unhappy",
+    "file": "04-heartbroken.svg"
+  },
+  {
+    "mood": 5,
+    "id": "05-angry",
+    "name": "愤怒",
+    "band": "very-unhappy",
+    "file": "05-angry.svg"
+  },
+  {
+    "mood": 6,
+    "id": "06-sobbing",
+    "name": "痛哭",
+    "band": "very-unhappy",
+    "file": "06-sobbing.svg"
+  },
+  {
+    "mood": 7,
+    "id": "07-fuming",
+    "name": "气炸",
+    "band": "very-unhappy",
+    "file": "07-fuming.svg"
+  },
+  {
+    "mood": 8,
+    "id": "08-terrified",
+    "name": "吓死",
+    "band": "very-unhappy",
+    "file": "08-terrified.svg"
+  },
+  {
+    "mood": 9,
+    "id": "09-burned-out",
+    "name": "燃尽",
+    "band": "very-unhappy",
+    "file": "09-burned-out.svg"
+  },
+  {
+    "mood": 10,
+    "id": "10-exhausted",
+    "name": "累瘫",
+    "band": "very-unhappy",
+    "file": "10-exhausted.svg"
+  },
+  {
+    "mood": 11,
+    "id": "11-frustrated",
+    "name": "抓狂",
+    "band": "unhappy",
+    "file": "11-frustrated.svg"
+  },
+  {
+    "mood": 12,
+    "id": "12-miserable",
+    "name": "惨兮兮",
+    "band": "unhappy",
+    "file": "12-miserable.svg"
+  },
+  {
+    "mood": 13,
+    "id": "13-annoyed",
+    "name": "烦躁",
+    "band": "unhappy",
+    "file": "13-annoyed.svg"
+  },
+  {
+    "mood": 14,
+    "id": "14-grievance",
+    "name": "委屈",
+    "band": "unhappy",
+    "file": "14-grievance.svg"
+  },
+  {
+    "mood": 15,
+    "id": "15-disappointed",
+    "name": "失望",
+    "band": "unhappy",
+    "file": "15-disappointed.svg"
+  },
+  {
+    "mood": 16,
+    "id": "16-jealous",
+    "name": "嫉妒",
+    "band": "unhappy",
+    "file": "16-jealous.svg"
+  },
+  {
+    "mood": 17,
+    "id": "17-regret",
+    "name": "后悔",
+    "band": "unhappy",
+    "file": "17-regret.svg"
+  },
+  {
+    "mood": 18,
+    "id": "18-anxious",
+    "name": "焦虑",
+    "band": "unhappy",
+    "file": "18-anxious.svg"
+  },
+  {
+    "mood": 19,
+    "id": "19-grumpy",
+    "name": "臭脸",
+    "band": "unhappy",
+    "file": "19-grumpy.svg"
+  },
+  {
+    "mood": 20,
+    "id": "20-awkward",
+    "name": "尴尬",
+    "band": "unhappy",
+    "file": "20-awkward.svg"
+  },
+  {
+    "mood": 21,
+    "id": "21-speechless",
+    "name": "无语",
+    "band": "neutral",
+    "file": "21-speechless.svg"
+  },
+  {
+    "mood": 22,
+    "id": "22-shocked",
+    "name": "震惊",
+    "band": "neutral",
+    "file": "22-shocked.svg"
+  },
+  {
+    "mood": 23,
+    "id": "23-confused",
+    "name": "懵圈",
+    "band": "neutral",
+    "file": "23-confused.svg"
+  },
+  {
+    "mood": 24,
+    "id": "24-bored",
+    "name": "无聊",
+    "band": "neutral",
+    "file": "24-bored.svg"
+  },
+  {
+    "mood": 25,
+    "id": "25-sleepy",
+    "name": "犯困",
+    "band": "neutral",
+    "file": "25-sleepy.svg"
+  },
+  {
+    "mood": 26,
+    "id": "26-blank",
+    "name": "发呆",
+    "band": "neutral",
+    "file": "26-blank.svg"
+  },
+  {
+    "mood": 27,
+    "id": "27-calm",
+    "name": "平静",
+    "band": "neutral",
+    "file": "27-calm.svg"
+  },
+  {
+    "mood": 28,
+    "id": "28-thinking",
+    "name": "思考",
+    "band": "neutral",
+    "file": "28-thinking.svg"
+  },
+  {
+    "mood": 29,
+    "id": "29-curious",
+    "name": "好奇",
+    "band": "neutral",
+    "file": "29-curious.svg"
+  },
+  {
+    "mood": 30,
+    "id": "30-chill",
+    "name": "躺平",
+    "band": "neutral",
+    "file": "30-chill.svg"
+  },
+  {
+    "mood": 31,
+    "id": "31-relieved",
+    "name": "松口气",
+    "band": "happy",
+    "file": "31-relieved.svg"
+  },
+  {
+    "mood": 32,
+    "id": "32-peaceful",
+    "name": "惬意",
+    "band": "happy",
+    "file": "32-peaceful.svg"
+  },
+  {
+    "mood": 33,
+    "id": "33-content",
+    "name": "满足",
+    "band": "happy",
+    "file": "33-content.svg"
+  },
+  {
+    "mood": 34,
+    "id": "34-shy-happy",
+    "name": "暗喜",
+    "band": "happy",
+    "file": "34-shy-happy.svg"
+  },
+  {
+    "mood": 35,
+    "id": "35-wink",
+    "name": "眨眼",
+    "band": "happy",
+    "file": "35-wink.svg"
+  },
+  {
+    "mood": 36,
+    "id": "36-confident",
+    "name": "自信",
+    "band": "happy",
+    "file": "36-confident.svg"
+  },
+  {
+    "mood": 37,
+    "id": "37-smug",
+    "name": "得意",
+    "band": "happy",
+    "file": "37-smug.svg"
+  },
+  {
+    "mood": 38,
+    "id": "38-cool",
+    "name": "酷毙",
+    "band": "happy",
+    "file": "38-cool.svg"
+  },
+  {
+    "mood": 39,
+    "id": "39-encouraging",
+    "name": "加油",
+    "band": "happy",
+    "file": "39-encouraging.svg"
+  },
+  {
+    "mood": 40,
+    "id": "40-grateful",
+    "name": "感动",
+    "band": "happy",
+    "file": "40-grateful.svg"
+  },
+  {
+    "mood": 41,
+    "id": "41-happy",
+    "name": "开心",
+    "band": "very-happy",
+    "file": "41-happy.svg"
+  },
+  {
+    "mood": 42,
+    "id": "42-laughing",
+    "name": "大笑",
+    "band": "very-happy",
+    "file": "42-laughing.svg"
+  },
+  {
+    "mood": 43,
+    "id": "43-excited",
+    "name": "兴奋",
+    "band": "very-happy",
+    "file": "43-excited.svg"
+  },
+  {
+    "mood": 44,
+    "id": "44-dancing",
+    "name": "跳舞",
+    "band": "very-happy",
+    "file": "44-dancing.svg"
+  },
+  {
+    "mood": 45,
+    "id": "45-cheerful",
+    "name": "欢快",
+    "band": "very-happy",
+    "file": "45-cheerful.svg"
+  },
+  {
+    "mood": 46,
+    "id": "46-loved",
+    "name": "超爱",
+    "band": "very-happy",
+    "file": "46-loved.svg"
+  },
+  {
+    "mood": 47,
+    "id": "47-victory",
+    "name": "胜利",
+    "band": "very-happy",
+    "file": "47-victory.svg"
+  },
+  {
+    "mood": 48,
+    "id": "48-starry",
+    "name": "崇拜",
+    "band": "very-happy",
+    "file": "48-starry.svg"
+  },
+  {
+    "mood": 49,
+    "id": "49-celebrating",
+    "name": "狂欢",
+    "band": "very-happy",
+    "file": "49-celebrating.svg"
+  },
+  {
+    "mood": 50,
+    "id": "50-ecstatic",
+    "name": "爽翻天",
+    "band": "very-happy",
+    "file": "50-ecstatic.svg"
+  }
+]

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="犯困火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .nod { transform-origin: 80px 84px; animation: nod-off 2.6s ease-in-out infinite; }
+    .zzz { animation: zzz-float 2.2s ease-out infinite; }
+    @keyframes nod-off { 0%,100% { transform: rotate(0deg); } 65% { transform: rotate(12deg); } 80% { transform: rotate(-2deg); } }
+    @keyframes zzz-float { 0% { transform: translate(0,6px) scale(0.7); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate(10px,-14px) scale(1.1); opacity: 0; } }
+
+  </style>
+  <g class="zzz">
+    <path d="M110 38 L120 38 L110 48 L120 48" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M124 22 L136 22 L124 34 L136 34" stroke="#111111" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+  <path class="ink" d="M80 132 L68 176 L58 176" />
+  <path class="ink" d="M80 132 L92 176 L102 176" />
+  <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+  <path class="ink" d="M80 94 L62 128" />
+  <path class="ink" d="M80 94 L98 128" />
+  <g class="nod">
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 56 Q70 61 76 56" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <path d="M84 56 Q90 61 96 56" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <ellipse cx="80" cy="71" rx="5.5" ry="7.5" fill="#111111" />
+  </g>
+
+</svg>

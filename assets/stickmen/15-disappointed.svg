@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="失望火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .dis-upper { transform-origin: 80px 132px; animation: droop 2.6s ease-in-out infinite; }
+    .sigh-puff { animation: sigh-out 2.6s ease-out infinite; }
+    @keyframes droop { 0%,100% { transform: translateY(0px) rotate(0deg); } 55% { transform: translateY(4px) rotate(3deg); } }
+    @keyframes sigh-out { 0%,30% { transform: translate(0,0) scale(0.5); opacity: 0; } 60% { opacity: 1; } 100% { transform: translate(16px,6px) scale(1.1); opacity: 0; } }
+
+  </style>
+  <path class="ink" d="M80 132 L68 176 L58 176" />
+  <path class="ink" d="M80 132 L92 176 L102 176" />
+  <g class="dis-upper">
+    <line class="ink" x1="80" y1="86" x2="80" y2="132" />
+    <path class="ink" d="M80 96 L64 134" />
+    <path class="ink" d="M80 96 L96 134" />
+    <circle class="head-bg" cx="82" cy="62" r="25" />
+    <line stroke="#111111" stroke-width="3.8" stroke-linecap="round" x1="68" y1="62" x2="77" y2="62" />
+    <line stroke="#111111" stroke-width="3.8" stroke-linecap="round" x1="87" y1="62" x2="96" y2="62" />
+    <path d="M74 75 Q82 70 90 75" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <path class="sigh-puff" d="M108 72 Q116 70 118 76" stroke="#111111" stroke-width="3" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

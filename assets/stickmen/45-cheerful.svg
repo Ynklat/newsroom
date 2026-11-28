@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="欢快火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .motion { stroke: #111111; stroke-width: 3.2; stroke-linecap: round; fill: none; }
+    .jumper { transform-origin: 80px 120px; animation: cheer-jump 0.85s cubic-bezier(0.35,0.05,0.35,1) infinite; }
+    .arm-l { transform-origin: 80px 92px; animation: flap-l 0.85s ease-in-out infinite; }
+    .arm-r { transform-origin: 80px 92px; animation: flap-r 0.85s ease-in-out infinite; }
+    .burst { animation: burst-pulse 0.85s ease-in-out infinite; }
+    @keyframes cheer-jump { 0%,100% { transform: translateY(10px) rotate(0deg); } 45% { transform: translateY(-14px) rotate(-3deg); } 55% { transform: translateY(-14px) rotate(3deg); } }
+    @keyframes flap-l { 0%,100% { transform: rotate(12deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes flap-r { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(16deg); } }
+    @keyframes burst-pulse { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+  </style>
+  <g class="jumper">
+    <g class="burst">
+      <path class="motion" d="M36 92 Q42 112 52 126" />
+      <path class="motion" d="M124 92 Q118 112 108 126" />
+      <path class="motion" d="M74 166 L70 180" />
+      <path class="motion" d="M88 168 L84 182" />
+    </g>
+    <path class="ink" d="M80 128 L66 156 L52 146" />
+    <path class="ink" d="M80 128 L98 154 L108 140" />
+    <path class="ink" d="M80 82 Q83 105 80 128" />
+    <g class="arm-l">
+      <path class="ink" d="M80 92 L44 68" />
+      <path class="ink" d="M44 68 L34 62 M44 68 L35 72 M44 68 L41 58" stroke-width="4.5" />
+    </g>
+    <g class="arm-r">
+      <path class="ink" d="M80 92 L116 68" />
+      <path class="ink" d="M116 68 L126 62 M116 68 L125 72 M116 68 L119 58" stroke-width="4.5" />
+    </g>
+    <circle class="head-bg" cx="80" cy="56" r="26" />
+    <path d="M64 53 Q70 45 76 53" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M84 53 Q90 45 96 53" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M66 61 Q80 79 94 61 Z" fill="#111111" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M72 70 Q80 75 88 70" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

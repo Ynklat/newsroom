@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="痛哭火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .sob-upper { transform-origin: 80px 132px; animation: sob-heave 0.7s ease-in-out infinite; }
+    .spray-l { animation: spray-l 0.7s ease-out infinite; }
+    .spray-r { animation: spray-r 0.7s ease-out infinite; }
+    @keyframes sob-heave { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(4px); } }
+    @keyframes spray-l { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(-18px,10px); opacity: 0; } }
+    @keyframes spray-r { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(18px,10px); opacity: 0; } }
+
+  </style>
+  <path class="ink" d="M80 132 L66 176 L56 176" />
+  <path class="ink" d="M80 132 L94 176 L104 176" />
+  <g class="sob-upper">
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path class="spray-l" d="M54 56 Q44 54 40 60" stroke="#111111" stroke-width="3.2" stroke-linecap="round" fill="none" />
+    <path class="spray-r" d="M106 56 Q116 54 120 60" stroke="#111111" stroke-width="3.2" stroke-linecap="round" fill="none" />
+    <path class="ink" d="M80 94 L56 90 L68 58" />
+    <path class="ink" d="M80 94 L104 90 L92 58" />
+    <path d="M72 72 Q80 65 88 72" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

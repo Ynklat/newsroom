@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="懵圈火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .conf-head { transform-origin: 80px 84px; animation: conf-tilt 2.2s ease-in-out infinite; }
+    .qm { animation: qm-bob 1.8s ease-in-out infinite; }
+    @keyframes conf-tilt { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    @keyframes qm-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  </style>
+  <g class="qm">
+    <path d="M114 26 C114 18 128 18 128 26 C128 31 121 32 121 38" stroke="#111111" stroke-width="4.5" stroke-linecap="round" fill="none" />
+    <circle cx="121" cy="46" r="2.8" fill="#111111" />
+    <path d="M36 28 C36 22 46 22 46 28 C46 32 41 33 41 37" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <circle cx="41" cy="44" r="2.4" fill="#111111" />
+  </g>
+  <path class="ink" d="M80 132 L66 176 L56 176" />
+  <path class="ink" d="M80 132 L94 176 L104 176" />
+  <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+  <path class="ink" d="M80 94 L56 112 L46 102" />
+  <path class="ink" d="M80 94 L104 112 L114 102" />
+  <g class="conf-head">
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <circle cx="70" cy="54" r="6" fill="#ffffff" stroke="#111111" stroke-width="3.4" />
+    <circle cx="70" cy="54" r="2" fill="#111111" />
+    <circle cx="91" cy="55" r="3" fill="#111111" />
+    <path d="M70 70 Q76 66 81 70 Q86 74 91 69" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

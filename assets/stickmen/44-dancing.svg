@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="跳舞火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .dance { transform-origin: 80px 176px; animation: groove 0.7s ease-in-out infinite; }
+    .note { animation: note-hop 0.7s ease-in-out infinite; }
+    @keyframes groove { 0%,100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-6px); } }
+    @keyframes note-hop { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+
+  </style>
+  <g class="note">
+    <path d="M120 44 L120 22 L134 18 L134 38" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="116" cy="44" r="4.5" fill="#111111" />
+    <circle cx="130" cy="38" r="4.5" fill="#111111" />
+  </g>
+  <g class="dance">
+    <path class="ink" d="M80 132 L60 156 L68 176" />
+    <path class="ink" d="M80 132 L100 156 L92 176" />
+    <path class="ink" d="M80 84 Q86 108 80 132" />
+    <path class="ink" d="M82 94 L50 78 L42 62" />
+    <path class="ink" d="M82 94 L112 108 L124 94" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 53 Q70 46 76 53" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M84 53 Q90 46 96 53" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M67 64 Q80 78 93 64 Z" fill="#ffffff" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+</svg>

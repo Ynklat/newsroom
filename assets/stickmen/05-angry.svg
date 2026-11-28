@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="愤怒火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .rage-body { transform-origin: 80px 176px; animation: rage-shake 0.36s linear infinite; }
+    .fists { transform-origin: 80px 94px; animation: fist-pump 0.36s ease-in-out infinite; }
+    .vein { transform-origin: 120px 34px; animation: vein-throb 0.45s ease-in-out infinite; }
+    @keyframes rage-shake { 0%,100% { transform: translate(0px,0px); } 25% { transform: translate(-2.5px,-1.5px); } 50% { transform: translate(2.5px,0px); } 75% { transform: translate(-2px,1px); } }
+    @keyframes fist-pump { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes vein-throb { 0%,100% { transform: scale(0.92); } 50% { transform: scale(1.22); } }
+
+  </style>
+  <g class="vein">
+    <path class="red-stroke" stroke-width="4.5" d="M112 24 Q116 32 108 34" />
+    <path class="red-stroke" stroke-width="4.5" d="M128 24 Q124 32 132 34" />
+    <path class="red-stroke" stroke-width="4.5" d="M112 44 Q116 36 108 36" />
+    <path class="red-stroke" stroke-width="4.5" d="M128 44 Q124 36 132 36" />
+  </g>
+  <g class="rage-body">
+    <path class="ink" d="M80 132 L60 176 L48 176" />
+    <path class="ink" d="M80 132 L100 176 L112 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <g class="fists">
+      <path class="ink" d="M80 94 L50 100 L42 74" />
+      <circle cx="42" cy="70" r="8.5" fill="#111111" />
+      <path class="ink" d="M80 94 L110 100 L118 74" />
+      <circle cx="118" cy="70" r="8.5" fill="#111111" />
+    </g>
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <line stroke="#111111" stroke-width="5" stroke-linecap="round" x1="63" y1="45" x2="77" y2="54" />
+    <line stroke="#111111" stroke-width="5" stroke-linecap="round" x1="97" y1="45" x2="83" y2="54" />
+    <circle fill="#111111" cx="70" cy="56" r="3.4" />
+    <circle fill="#111111" cx="90" cy="56" r="3.4" />
+    <path d="M68 74 Q80 58 92 74 Z" fill="#111111" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+    <line stroke="#ffffff" stroke-width="3" stroke-linecap="round" x1="73" y1="69" x2="87" y2="69" />
+  </g>
+
+</svg>

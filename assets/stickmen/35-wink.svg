@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="眨眼火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .wink-b { transform-origin: 80px 176px; animation: wink-pop 1.5s ease-in-out infinite; }
+    @keyframes wink-pop { 0%,100% { transform: rotate(0deg); } 45% { transform: rotate(4deg) translateY(-4px); } }
+
+  </style>
+  <g class="wink-b">
+    <path class="ink" d="M80 132 L66 176 L56 176" />
+    <path class="ink" d="M80 132 L94 176 L104 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L56 110 L74 124" />
+    <path class="ink" d="M80 94 L106 86 L122 72" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <circle class="fill-ink" cx="70" cy="54" r="3.6" />
+    <path d="M84 54 L95 50 M84 54 L95 58" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+    <path d="M69 66 Q80 78 92 65" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

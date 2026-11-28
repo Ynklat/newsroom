@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="无聊火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .bore-body { transform-origin: 80px 176px; animation: bore-lean 3s ease-in-out infinite; }
+    @keyframes bore-lean { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(2deg); } }
+
+  </style>
+  <g class="bore-body">
+    <path class="ink" d="M80 132 L68 176 L58 176" />
+    <path class="ink" d="M80 132 L92 176 L102 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L56 104 L68 78" />
+    <path class="ink" d="M80 94 L98 130" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <line stroke="#111111" stroke-width="4" stroke-linecap="round" x1="63" y1="54" x2="76" y2="54" />
+    <line stroke="#111111" stroke-width="4" stroke-linecap="round" x1="84" y1="54" x2="97" y2="54" />
+    <circle class="fill-ink" cx="70" cy="57" r="2.2" />
+    <circle class="fill-ink" cx="90" cy="57" r="2.2" />
+    <path d="M74 70 L88 70" stroke="#111111" stroke-width="3.8" stroke-linecap="round" />
+  </g>
+
+</svg>

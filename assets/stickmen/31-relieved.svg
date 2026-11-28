@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="松口气火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .rel { transform-origin: 80px 176px; animation: rel-exhale 2.4s ease-in-out infinite; }
+    .puff-r { animation: puff-move 2.4s ease-out infinite; }
+    @keyframes rel-exhale { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+    @keyframes puff-move { 0%,20% { transform: translate(0,0) scale(0.5); opacity: 0; } 55% { opacity: 1; } 100% { transform: translate(18px,-4px) scale(1.1); opacity: 0; } }
+
+  </style>
+  <g class="rel">
+    <path class="ink" d="M80 132 L66 176 L56 176" />
+    <path class="ink" d="M80 132 L94 176 L104 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L58 118" />
+    <path class="ink" d="M80 94 L102 118" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 56 Q70 50 76 56" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+    <path d="M84 56 Q90 50 96 56" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none" />
+    <path d="M74 69 Q80 74 86 69" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <path class="puff-r" d="M108 66 C116 62 122 68 118 74" stroke="#111111" stroke-width="3.2" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

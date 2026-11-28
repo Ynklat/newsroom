@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="尴尬火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .scratch { transform-origin: 80px 94px; animation: scratch-head 1.2s ease-in-out infinite; }
+    .sw-awk { animation: sw-awk-drop 1.8s ease-in infinite; }
+    @keyframes scratch-head { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+    @keyframes sw-awk-drop { 0% { transform: translateY(0); opacity: 0.2; } 40% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+
+  </style>
+  <path class="ink" d="M80 132 L66 176 L56 176" />
+  <path class="ink" d="M80 132 L94 176 L104 176" />
+  <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+  <path class="ink" d="M80 94 L62 128" />
+  <g class="scratch">
+    <path class="ink" d="M80 94 L112 84 L100 44" />
+  </g>
+  <circle class="head-bg" cx="80" cy="58" r="26" />
+  <circle class="fill-ink" cx="70" cy="54" r="3.2" />
+  <circle class="fill-ink" cx="90" cy="54" r="3.2" />
+  <rect x="68" y="65" width="24" height="9" rx="4" fill="#ffffff" stroke="#111111" stroke-width="3.5" />
+  <line stroke="#111111" stroke-width="2.2" x1="74" y1="65" x2="74" y2="74" />
+  <line stroke="#111111" stroke-width="2.2" x1="80" y1="65" x2="80" y2="74" />
+  <line stroke="#111111" stroke-width="2.2" x1="86" y1="65" x2="86" y2="74" />
+  <path class="sw-awk" d="M112 36 Q106 46 112 52 Q118 46 112 36 Z" fill="#ffffff" stroke="#111111" stroke-width="3" />
+
+</svg>

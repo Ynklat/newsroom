@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="震惊火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .shock-whole { transform-origin: 80px 176px; animation: shock-jolt 1.1s ease-in-out infinite; }
+    .bangs { transform-origin: 124px 36px; animation: bang-pop 1.1s ease-in-out infinite; }
+    .pupils { animation: pupil-jitter 0.24s linear infinite; }
+    @keyframes shock-jolt { 0%,100% { transform: translateY(0px) scale(1); } 15% { transform: translateY(-9px) scale(1.04); } 25% { transform: translateY(-4px) translateX(-2px); } 35% { transform: translateY(-5px) translateX(2px); } 50% { transform: translateY(0px) scale(1); } }
+    @keyframes bang-pop { 0%,100% { transform: scale(0.9) rotate(6deg); opacity: 0.7; } 18% { transform: scale(1.25) rotate(12deg); opacity: 1; } 45% { transform: scale(1) rotate(8deg); opacity: 1; } }
+    @keyframes pupil-jitter { 0%,100% { transform: translate(0px,0px); } 50% { transform: translate(1px,-1px); } }
+
+  </style>
+  <g class="bangs">
+    <path d="M114 20 L111 39" stroke="#d92d2d" stroke-width="5.5" stroke-linecap="round" />
+    <circle cx="110" cy="48" r="3.4" fill="#d92d2d" />
+    <path d="M128 24 L123 43" stroke="#d92d2d" stroke-width="5.5" stroke-linecap="round" />
+    <circle cx="121" cy="52" r="3.4" fill="#d92d2d" />
+  </g>
+  <g class="shock-whole">
+    <path class="ink" d="M80 132 L64 176 L54 176" />
+    <path class="ink" d="M80 132 L96 176 L106 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L46 96 L52 62" />
+    <path class="ink" d="M80 94 L114 96 L108 62" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <circle cx="69" cy="53" r="8" fill="#ffffff" stroke="#111111" stroke-width="3.6" />
+    <circle cx="91" cy="53" r="8" fill="#ffffff" stroke="#111111" stroke-width="3.6" />
+    <g class="pupils">
+      <circle cx="69" cy="53" r="2.4" fill="#111111" />
+      <circle cx="91" cy="53" r="2.4" fill="#111111" />
+    </g>
+    <ellipse cx="80" cy="72" rx="6.5" ry="9" fill="#111111" />
+  </g>
+
+</svg>

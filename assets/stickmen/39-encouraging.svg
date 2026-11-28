@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="加油火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .enc-arm { transform-origin: 80px 92px; animation: pump-up 0.8s ease-in-out infinite; }
+    .enc-body { transform-origin: 80px 176px; animation: enc-hop 0.8s ease-in-out infinite; }
+    @keyframes pump-up { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes enc-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+  </style>
+  <g class="enc-body">
+    <path class="ink" d="M80 132 L64 176 L54 176" />
+    <path class="ink" d="M80 132 L96 176 L106 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L56 112 L68 124" />
+    <g class="enc-arm">
+      <path class="ink" d="M80 94 L112 86 L116 52" />
+      <circle cx="116" cy="48" r="8.5" fill="#111111" />
+    </g>
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <circle class="fill-ink" cx="70" cy="53" r="3.6" />
+    <circle class="fill-ink" cx="90" cy="53" r="3.6" />
+    <path d="M67 65 Q80 78 93 65 Z" fill="#ffffff" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+</svg>

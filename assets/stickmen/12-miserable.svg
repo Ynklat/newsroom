@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="惨兮兮火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .mis-body { transform-origin: 80px 176px; animation: mis-sway 2s ease-in-out infinite; }
+    .drop { animation: drop-down 1s linear infinite; }
+    @keyframes mis-sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes drop-down { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+
+  </style>
+  <path d="M62 20 C62 14 72 12 76 16 C82 10 94 12 96 19 C104 19 106 26 100 28 L64 28 C58 28 58 21 62 20 Z" fill="#111111" />
+  <g class="drop">
+    <line stroke="#111111" stroke-width="2.8" stroke-linecap="round" x1="72" y1="31" x2="72" y2="38" />
+    <line stroke="#111111" stroke-width="2.8" stroke-linecap="round" x1="88" y1="33" x2="88" y2="40" />
+  </g>
+  <g class="mis-body">
+    <path class="ink" d="M80 134 L70 176 L60 176" />
+    <path class="ink" d="M80 134 L90 176 L100 176" />
+    <path class="ink" d="M80 88 Q76 110 80 134" />
+    <path class="ink" d="M78 98 L62 128" />
+    <path class="ink" d="M80 98 L98 128" />
+    <circle class="head-bg" cx="80" cy="64" r="25" />
+    <line stroke="#111111" stroke-width="3.8" stroke-linecap="round" x1="65" y1="60" x2="74" y2="56" />
+    <line stroke="#111111" stroke-width="3.8" stroke-linecap="round" x1="95" y1="60" x2="86" y2="56" />
+    <circle class="fill-ink" cx="71" cy="64" r="2.8" />
+    <circle class="fill-ink" cx="89" cy="64" r="2.8" />
+    <path d="M71 78 Q80 71 89 78" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

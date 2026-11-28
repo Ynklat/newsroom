@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="狂欢火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .party { transform-origin: 80px 130px; animation: party-jump 0.72s ease-in-out infinite; }
+    .conf { animation: conf-pop 0.72s ease-out infinite; }
+    @keyframes party-jump { 0%,100% { transform: translateY(6px); } 50% { transform: translateY(-12px); } }
+    @keyframes conf-pop { 0% { transform: scale(0.75); opacity: 0.4; } 50% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.5; } }
+
+  </style>
+  <g class="conf">
+    <line class="red-stroke" stroke-width="4.5" x1="32" y1="26" x2="44" y2="38" />
+    <line stroke="#111111" stroke-width="4.5" stroke-linecap="round" x1="56" y1="16" x2="62" y2="28" />
+    <line class="red-stroke" stroke-width="4.5" x1="128" y1="26" x2="116" y2="38" />
+    <line stroke="#111111" stroke-width="4.5" stroke-linecap="round" x1="104" y1="16" x2="98" y2="28" />
+    <circle cx="28" cy="52" r="4" fill="#d92d2d" />
+    <circle cx="132" cy="52" r="4" fill="#111111" />
+  </g>
+  <g class="party">
+    <path class="ink" d="M80 130 L60 158 L50 152" />
+    <path class="ink" d="M80 130 L100 158 L110 152" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="130" />
+    <path class="ink" d="M80 94 L46 66 L36 48" />
+    <path class="ink" d="M80 94 L114 66 L124 48" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 52 Q70 44 76 52" stroke="#111111" stroke-width="4.4" stroke-linecap="round" fill="none" />
+    <path d="M84 52 Q90 44 96 52" stroke="#111111" stroke-width="4.4" stroke-linecap="round" fill="none" />
+    <path d="M64 60 Q80 82 96 60 Z" fill="#111111" />
+    <path d="M71 71 Q80 76 89 71" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

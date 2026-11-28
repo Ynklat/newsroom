@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="胜利火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .vic { transform-origin: 80px 176px; animation: vic-hop 0.9s ease-in-out infinite; }
+    @keyframes vic-hop { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-10px); } }
+
+  </style>
+  <g class="vic">
+    <path class="ink" d="M80 132 L62 176 L50 176" />
+    <path class="ink" d="M80 132 L98 176 L110 176" />
+    <line class="ink" x1="80" y1="84" x2="80" y2="132" />
+    <path class="ink" d="M80 94 L50 84 L44 58" />
+    <path class="ink" d="M44 58 L37 44 M44 58 L51 44" stroke-width="4.8" />
+    <path class="ink" d="M80 94 L110 84 L116 58" />
+    <path class="ink" d="M116 58 L109 44 M116 58 L123 44" stroke-width="4.8" />
+    <circle class="head-bg" cx="80" cy="58" r="26" />
+    <path d="M64 53 Q70 46 76 53" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M84 53 Q90 46 96 53" stroke="#111111" stroke-width="4.2" stroke-linecap="round" fill="none" />
+    <path d="M66 63 Q80 80 94 63 Z" fill="#111111" />
+    <path d="M72 72 Q80 76 88 72" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" />
+  </g>
+
+</svg>

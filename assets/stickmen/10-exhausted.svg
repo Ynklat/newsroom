@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200" role="img" aria-label="累瘫火柴人">
+  <style>
+    .ink { stroke: #111111; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .head-bg { fill: #ffffff; stroke: #111111; stroke-width: 6.5; }
+    .fill-ink { fill: #111111; }
+    .red-stroke { stroke: #d92d2d; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .red-fill { fill: #d92d2d; }
+    .slump-upper { transform-origin: 70px 134px; animation: heavy-slump 2.6s ease-in-out infinite; }
+    .dangle-arm { transform-origin: 74px 96px; animation: arm-dangle 2.6s ease-in-out infinite; }
+    .spiral-eye { transform-origin: 83px 68px; animation: spin-dizzy 2.2s linear infinite; }
+    .sweat { animation: sweat-slide 2s ease-in infinite; }
+    @keyframes heavy-slump { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
+    @keyframes arm-dangle { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+    @keyframes spin-dizzy { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes sweat-slide { 0% { transform: translateY(0px); opacity: 0; } 20% { opacity: 1; } 85% { transform: translateY(14px); opacity: 1; } 100% { transform: translateY(18px); opacity: 0; } }
+
+  </style>
+  <path class="ink" d="M70 134 Q62 155 58 176 L50 176" />
+  <path class="ink" d="M70 134 Q84 156 84 176 L94 176" />
+  <g class="slump-upper">
+    <path class="ink" d="M70 134 Q64 106 76 86" />
+    <g class="dangle-arm">
+      <path class="ink" d="M74 96 Q58 112 56 142" />
+      <path class="ink" d="M78 96 Q98 114 96 142" />
+    </g>
+    <circle class="head-bg" cx="94" cy="70" r="25" />
+    <g class="spiral-eye">
+      <path d="M83 68 m-7 0 a7 7 0 1 0 14 0 a5 5 0 1 0 -10 0 a3 3 0 1 0 6 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round" fill="none" />
+    </g>
+    <path d="M98 67 L110 79 M110 67 L98 79" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+    <path d="M80 82 Q89 88 94 84" stroke="#111111" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <path class="sweat" d="M71 48 Q65 58 71 63 Q77 58 71 48 Z" fill="#ffffff" stroke="#111111" stroke-width="3" />
+  </g>
+
+</svg>
