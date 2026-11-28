@@ -102,6 +102,7 @@
   var langBtn = document.getElementById("lang-toggle");
   var countEl = document.getElementById("result-count");
   var wordCountEl = document.getElementById("word-count");
+  var wordSepEl = document.querySelector(".posts-meta-sep");
 
   function updateCounters(shown, filtered) {
     if (countEl) {
@@ -125,6 +126,10 @@
       wordCountEl.textContent = currentLang === "en"
         ? words + " words"
         : "共 " + words + " 字";
+      wordCountEl.hidden = !!filtered;
+    }
+    if (wordSepEl) {
+      wordSepEl.hidden = !!filtered;
     }
   }
 
@@ -160,6 +165,10 @@
       window.__refreshPostCounts();
     } else {
       updateCounters(0, false);
+    }
+
+    if (typeof window.__refreshBackLink === "function") {
+      window.__refreshBackLink();
     }
 
     try {
@@ -287,6 +296,42 @@
       });
       start();
     }
+  }
+
+  /* 4.5 智能返回链接：从哪个列表点进文章，左上角就返回到哪里 */
+  var FROM_KEY = "post-from";
+  var FROM_MAP = {
+    posts: { href: "posts.html", zh: "← 返回全部文章", en: "← Back to All Posts" },
+    srs: { href: "srs.html", zh: "← 返回 SRS", en: "← Back to SRS" },
+    photo: { href: "photography.html", zh: "← 返回摄影", en: "← Back to Photos" }
+  };
+  var currentPage = document.body.getAttribute("data-page");
+  if (currentPage && FROM_MAP[currentPage]) {
+    document.querySelectorAll("a.card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        try { sessionStorage.setItem(FROM_KEY, currentPage); } catch (e) {}
+      });
+    });
+  }
+  var backLink = document.querySelector(".back-link");
+  if (backLink) {
+    var sourceKey = "posts";
+    var ref = document.referrer || "";
+    if (/\/srs\.html(?:[?#]|$)/.test(ref)) sourceKey = "srs";
+    else if (/\/photography\.html(?:[?#]|$)/.test(ref)) sourceKey = "photo";
+    else if (/\/posts\.html(?:[?#]|$)/.test(ref)) sourceKey = "posts";
+    else {
+      try {
+        var savedFrom = sessionStorage.getItem(FROM_KEY);
+        if (savedFrom && FROM_MAP[savedFrom]) sourceKey = savedFrom;
+      } catch (e) {}
+    }
+    window.__refreshBackLink = function () {
+      var info = FROM_MAP[sourceKey] || FROM_MAP.posts;
+      backLink.setAttribute("href", info.href);
+      backLink.textContent = currentLang === "en" ? info.en : info.zh;
+    };
+    window.__refreshBackLink();
   }
 
   /* 5. 文章搜索与滚动恢复 */

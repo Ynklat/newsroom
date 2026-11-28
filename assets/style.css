@@ -90,7 +90,7 @@ body {
   background:
     radial-gradient(42% 44% at 18% 20%, rgba(248, 204, 228, .66), transparent 68%),
     radial-gradient(40% 42% at 84% 18%, rgba(196, 225, 253, .68), transparent 68%);
-  animation: mistDriftA 22s ease-in-out infinite alternate;
+  animation: mistDriftA 10s ease-in-out infinite alternate;
 }
 
 .bg::after {
@@ -98,19 +98,19 @@ body {
     radial-gradient(46% 46% at 54% 82%, rgba(220, 204, 250, .64), transparent 70%),
     radial-gradient(36% 36% at 24% 78%, rgba(204, 230, 252, .48), transparent 68%),
     radial-gradient(36% 36% at 82% 72%, rgba(249, 212, 233, .5), transparent 68%);
-  animation: mistDriftB 28s ease-in-out infinite alternate;
+  animation: mistDriftB 13s ease-in-out infinite alternate;
 }
 
 @keyframes mistDriftA {
-  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
-  50%  { transform: translate3d(4%, 3%, 0) scale(1.06); }
-  100% { transform: translate3d(-1%, 5%, 0) scale(1.02); }
+  0%   { transform: translate3d(-7%, -5%, 0) scale(1); }
+  50%  { transform: translate3d(8%, 6%, 0) scale(1.08); }
+  100% { transform: translate3d(-3%, 9%, 0) scale(1.03); }
 }
 
 @keyframes mistDriftB {
-  0%   { transform: translate3d(3%, 2%, 0) scale(1.04); }
-  50%  { transform: translate3d(-4%, -3%, 0) scale(1); }
-  100% { transform: translate3d(2%, -4%, 0) scale(1.05); }
+  0%   { transform: translate3d(7%, 5%, 0) scale(1.06); }
+  50%  { transform: translate3d(-8%, -6%, 0) scale(1); }
+  100% { transform: translate3d(5%, -8%, 0) scale(1.07); }
 }
 
 a {
@@ -746,6 +746,24 @@ html[lang="en"] .hero-rotator {
   margin-bottom: 14px;
 }
 
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-head h3 {
+  margin: 0;
+  min-width: 0;
+}
+
+.card-head .card-date {
+  flex: none;
+  white-space: nowrap;
+}
+
 .card .tag {
   display: inline-flex;
   align-items: center;
@@ -996,6 +1014,68 @@ a.tag:hover {
   font-size: 1.18rem;
 }
 
+.post-body .qa-q,
+.post-body .qa-a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.post-body .qa-q {
+  text-wrap: auto;
+  line-height: 1.55;
+}
+
+.post-body .qa-label {
+  white-space: nowrap;
+}
+
+.post-body .post-intro {
+  margin: 0 0 2rem;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, .92);
+  background: linear-gradient(
+    135deg,
+    rgba(253, 242, 248, .76),
+    rgba(244, 239, 253, .78) 54%,
+    rgba(242, 247, 255, .76)
+  );
+  box-shadow:
+    0 10px 26px -18px rgba(130, 108, 194, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+.post-body .post-intro:last-child {
+  margin: 2.2rem 0 0;
+}
+
+.post-body .post-intro-lead {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0 0 .35rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #5b4a8c;
+}
+
+.post-body .post-intro-mark {
+  color: #b19ae6;
+  font-size: .85em;
+  flex: none;
+}
+
+.post-body .post-intro-sub {
+  margin: 0;
+  padding-left: 1.35em;
+  font-size: 13.8px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
 .post-body h4 {
   margin: 1.5rem 0 .6rem;
   font-size: 1rem;
@@ -1153,6 +1233,225 @@ a.tag:hover {
 }
 
 /* ==========================================================================
+   主页全局小火柴人丢鱼板 🍥 互动层
+   ========================================================================== */
+.stickman-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sm-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.sm-body {
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+}
+
+.sm-body svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sm-runner.has-legs .sm-body svg {
+  animation: smWalkBob var(--step-dur, .36s) ease-in-out infinite;
+}
+
+.sm-runner.no-legs .sm-body svg {
+  animation: smScoot var(--step-dur, .42s) ease-in-out infinite;
+}
+
+.sm-runner.has-legs .sm-leg-l {
+  transform-box: view-box;
+  transform-origin: 80px 132px;
+  animation: smLegL var(--step-dur, .36s) ease-in-out infinite;
+}
+
+.sm-runner.has-legs .sm-leg-r {
+  transform-box: view-box;
+  transform-origin: 80px 132px;
+  animation: smLegR var(--step-dur, .36s) ease-in-out infinite;
+}
+
+.sm-runner.is-paused .sm-body svg,
+.sm-runner.is-paused .sm-leg-l,
+.sm-runner.is-paused .sm-leg-r {
+  animation-play-state: paused;
+}
+
+.sm-runner.is-fleeing.has-legs .sm-leg-l {
+  animation-name: smLegLFlee;
+}
+
+.sm-runner.is-fleeing.has-legs .sm-leg-r {
+  animation-name: smLegRFlee;
+}
+
+@keyframes smLegL {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+
+@keyframes smLegR {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-22deg); }
+}
+
+@keyframes smLegLFlee {
+  0%, 100% { transform: rotate(-38deg); }
+  50% { transform: rotate(38deg); }
+}
+
+@keyframes smLegRFlee {
+  0%, 100% { transform: rotate(38deg); }
+  50% { transform: rotate(-38deg); }
+}
+
+@keyframes smWalkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes smScoot {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-3.5px) rotate(3deg); }
+}
+
+.sm-puff {
+  position: absolute;
+  font-size: 13px;
+  pointer-events: none;
+  animation: smPuffOut .55s ease-out forwards;
+}
+
+@keyframes smPuffOut {
+  0% { transform: translate(-50%, -50%) scale(.7); opacity: .9; }
+  100% { transform: translate(-50%, -85%) scale(1.3); opacity: 0; }
+}
+
+.naruto-item {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 23px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 4px 8px rgba(130, 108, 194, .22));
+}
+
+.naruto-item:focus,
+.naruto-item:focus-visible {
+  outline: none;
+}
+
+.naruto-item.is-bounced {
+  animation: narutoPop .24s ease-out;
+}
+
+@keyframes narutoPop {
+  0% { scale: 1; }
+  45% { scale: 1.32; }
+  100% { scale: 1; }
+}
+
+.naruto-ring {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 152, 198, .85);
+  pointer-events: none;
+  animation: narutoRing .6s ease-out forwards;
+}
+
+@keyframes narutoRing {
+  0% { transform: translate(-50%, -50%) scale(.5); opacity: .95; }
+  100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+}
+
+.naruto-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: narutoSpark .52s ease-out forwards;
+}
+
+@keyframes narutoSpark {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
+}
+
+.naruto-hud {
+  position: fixed;
+  left: 50%;
+  bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px));
+  z-index: 3;
+  transform: translateX(-50%) translateY(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 36px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .92);
+  background: rgba(255, 255, 255, .76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px -14px rgba(102, 82, 152, .25);
+  color: #5b4a8c;
+  font-size: 12.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s ease, transform .28s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.naruto-hud.is-active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.naruto-count {
+  font-weight: 600;
+  flex: none;
+}
+
+.naruto-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
    动效降级与响应式
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -1260,6 +1559,10 @@ a.tag:hover {
   .post-body {
     font-size: 15px;
     line-height: 1.9;
+  }
+
+  .post-body .qa-q {
+    font-size: 1.06rem;
   }
 
   .post-nav {
