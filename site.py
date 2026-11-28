@@ -374,7 +374,6 @@ HEAD = """<!DOCTYPE html>
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="alternate" type="application/rss+xml" title="$site_title" href="feed.xml">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -396,7 +395,6 @@ HEAD = """<!DOCTYPE html>
         </div>
       </div>
       <a href="about.html"$nav_about data-i18n="nav.about">关于</a>
-      <a href="feed.xml">RSS</a>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
   </div>
@@ -458,7 +456,7 @@ $posts
 """ + FOOT)
 
 POST_TMPL = Template(HEAD + """<main id="main" class="wrap post-page">
-  <a class="back-link" href="index.html">← 全部文章</a>
+  <a class="back-link" href="posts.html">← 返回全部文章</a>
   <article class="post">
     <header class="post-header">
       <p class="post-meta">
@@ -671,9 +669,8 @@ def cmd_build(args):
 
     (ROOT / "index.html").write_text(render_index(posts, cfg), encoding="utf-8")
     (ROOT / "posts.html").write_text(render_posts_page(posts, cfg), encoding="utf-8")
-    (ROOT / "feed.xml").write_text(render_feed(posts, cfg), encoding="utf-8")
 
-    print("已生成 %d 篇文章 → index.html / feed.xml" % len(posts))
+    print("已生成 %d 篇文章 → index.html / posts.html" % len(posts))
     if "YOURNAME" in cfg["baseUrl"]:
         print("提醒：请先改 config.json 里的 baseUrl（或运行 python3 site.py setup）")
     return 0

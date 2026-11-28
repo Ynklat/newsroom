@@ -12,7 +12,6 @@
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="alternate" type="application/rss+xml" title="Ynklat's Newsroom" href="feed.xml">
 </head>
 <body data-page="home">
 <div class="bg" aria-hidden="true"></div>
@@ -34,7 +33,6 @@
         </div>
       </div>
       <a href="about.html" data-i18n="nav.about">关于</a>
-      <a href="feed.xml">RSS</a>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
   </div>
@@ -50,6 +48,11 @@
     <p class="lead" data-i18n="home.lead">记录学习、生活与一些想法。写得不算勤，但每一篇都尽量诚实。</p>
   </section>
 </main>
+<div class="stickman-stage" id="stickman-stage" aria-hidden="true"></div>
+<div class="naruto-hud" id="naruto-hud" aria-live="polite">
+  <span class="naruto-count" id="naruto-count">🍥 0</span>
+  <span class="naruto-msg" id="naruto-msg"></span>
+</div>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-row">
@@ -58,5 +61,6 @@
   </div>
 </footer>
 <script src="assets/app.js" defer></script>
+<script src="assets/stickmen-game.js" defer></script>
 </body>
 </html>

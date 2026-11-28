@@ -26,7 +26,7 @@
 | 磨砂卡片底 / 悬停 | `--card` / `--card-hover` | `rgba(255,255,255,.74)` / `.92` | 配合 `backdrop-filter: blur(16px)` |
 | 磨砂卡片描边 | `--card-border` | `rgba(255, 255, 255, .92)` | 极细亮白描边，营造通透玻璃感 |
 
-* **动态背景**：`.bg` 固定全屏，由底层三色柔和斜向渐变 + `::before` / `::after` 两层大羽化径向光晕组成，分别以 22s / 28s 做 GPU `translate3d` 缓慢漂移，并在 `prefers-reduced-motion: reduce` 下自动静止。
+* **动态背景**：`.bg` 固定全屏，由底层三色柔和斜向渐变 + `::before` / `::after` 两层大羽化径向光晕组成，分别以 10s / 13s 做 GPU `translate3d` 柔和漂移，并在 `prefers-reduced-motion: reduce` 下自动静止。
 
 ## 3. 字体、圆角与间距规范
 
@@ -43,7 +43,6 @@
 * **页头（`.top`）**：清透无边框、无底部分割线。左侧为 `32px` 圆形头像 + `Ynklat`（点击返回主页 `index.html`）；右侧为：
   1. **「全部 ▾」下拉菜单**（左对齐于按钮边缘、宽度紧凑贴合文字），顺序固定为：**主页**（`index.html`）→ **SRS**（`srs.html`）→ **摄影**（`photography.html`）→ **全部文章**（`posts.html`）。
   2. **关于**（`about.html`）
-  3. **RSS**（`feed.xml`）
 * **页尾（`.site-footer`）**：通过 `body` 的 `min-height: 100dvh` 弹性布局自动贴合设备底部安全区，全站统一只保留居中显示的 `© 2026 Ynklat`。
 * **页面分工**：
   * **主页（`index.html`）**：极简扉页，只展示顶栏、主标题（带柔光下划线 `.hl`）、简介与贴底页尾。
@@ -77,8 +76,8 @@
   LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 /usr/bin/ruby -EUTF-8:UTF-8 preview-server.rb 8081
   ```
 * **发布到 GitHub Pages 需要保留/上传的正式文件**：
-  * `index.html`、`posts.html`、`srs.html`、`photography.html`、`about.html`、`404.html`、`feed.xml`
-  * `assets/style.css`、`assets/app.js`、`assets/avatar.jpg`、`assets/favicon.svg`
+  * `index.html`、`posts.html`、`srs.html`、`photography.html`、`about.html`、`404.html`、`2026-11-28-srs-qa.html`
+  * `assets/style.css`、`assets/app.js`、`assets/stickmen-game.js`、`assets/avatar.jpg`、`assets/favicon.svg`、`assets/stickmen/`
   * `site.py`、`config.json`、`posts/`、`DESIGN_SYSTEM.md`
 * **仅限本地预览、无需上传到线上的临时文件**：
   * `preview-server.rb`、`previews/`
