@@ -41,13 +41,13 @@
 ## 4. 全站结构与导航规范
 
 * **页头（`.top`）**：清透无边框、无底部分割线。左侧为 `32px` 圆形头像 + `Ynklat`（点击返回主页 `index.html`）；右侧为：
-  1. **「全部 ▾」下拉菜单**（左对齐于按钮边缘、宽度紧凑贴合文字），顺序固定为：**主页**（`index.html`）→ **SRS**（`srs.html`）→ **摄影**（`photography.html`）→ **全部文章**（`posts.html`）。
+  1. **「全部 ▾」下拉菜单**（左对齐于按钮边缘、宽度紧凑贴合文字），顺序固定为：**主页**（`index.html`）→ **日记**（`diary.html`）→ **SRS**（`srs.html`）→ **全部文章**（`posts.html`）。
   2. **关于**（`about.html`）
 * **页尾（`.site-footer`）**：通过 `body` 的 `min-height: 100dvh` 弹性布局自动贴合设备底部安全区，全站统一只保留居中显示的 `© 2026 Ynklat`。
 * **页面分工**：
-  * **主页（`index.html`）**：极简扉页，只展示顶栏、主标题（带柔光下划线 `.hl`）、简介与贴底页尾。
-  * **全部文章（`posts.html`）**：标题无下划线；标题右侧靠边为 `38px` 圆形磨砂搜索按钮（点击平滑展开输入框）；页面最下方页尾上方居中展示 `共 X 篇 · 共 Y 字`。
-  * **专题栏目（`srs.html`、`photography.html`）**：带 `.hl` 柔光下划线标题、简介与磨砂卡片区，不放多余的「返回全部文章」按钮。
+  * **主页（`index.html`）**：极简扉页，展示顶栏、主标题、轮播句、简介、全局火柴人丢鱼板/炸弹互动与贴底页尾。
+  * **全部文章（`posts.html`）**：标题无下划线；标题右侧靠边为 `38px` 圆形磨砂搜索按钮（点击平滑展开输入框）；页面最下方页尾上方居中展示 `共 X 篇 · 共 Y 字`（搜索时仅显示找到篇数）。
+  * **专题栏目（`diary.html`、`srs.html`）**：带 `.hl` 柔光下划线标题、简介与磨砂卡片区，卡片顶部不重复显示栏目名、日期与标题同行右对齐。
 
 ## 5. 快速填充内容模板
 
@@ -67,7 +67,7 @@
 ### 5.2 新增一个新栏目页面
 
 1. 复制 `srs.html` 重命名为 `新栏目.html`，修改 `<title>`、Hero 的 `<h1>` 与 `.lead` 简介，并将下拉菜单里对应项加上 `class="on" aria-current="page"`。
-2. 在所有页面（`index.html`、`posts.html`、`srs.html`、`photography.html`、`about.html`、`404.html`）及 `site.py` 的 `.nav-menu` 中，按顺序把新栏目加在「全部文章」上方。
+2. 在所有页面（`index.html`、`diary.html`、`srs.html`、`posts.html`、`about.html`、`404.html`）及 `site.py` 的 `.nav-menu` 中，按顺序把新栏目加在「全部文章」上方。
 
 ### 5.3 本地预览与发布清单
 
@@ -76,7 +76,7 @@
   LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 /usr/bin/ruby -EUTF-8:UTF-8 preview-server.rb 8081
   ```
 * **发布到 GitHub Pages 需要保留/上传的正式文件**：
-  * `index.html`、`posts.html`、`srs.html`、`photography.html`、`about.html`、`404.html`、`2026-11-28-srs-qa.html`
+  * `index.html`、`diary.html`、`srs.html`、`posts.html`、`about.html`、`404.html`、`2026-11-28-srs-qa.html`
   * `assets/style.css`、`assets/app.js`、`assets/stickmen-game.js`、`assets/avatar.jpg`、`assets/favicon.svg`、`assets/stickmen/`
   * `site.py`、`config.json`、`posts/`、`DESIGN_SYSTEM.md`
 * **仅限本地预览、无需上传到线上的临时文件**：

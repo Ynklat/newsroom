@@ -389,8 +389,8 @@ HEAD = """<!DOCTYPE html>
         <button type="button" class="nav-trigger$nav_all_on" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.all">全部</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
         <div class="nav-menu" role="menu">
           <a href="index.html"$nav_home role="menuitem" data-i18n="nav.home">主页</a>
+          <a href="diary.html"$nav_diary role="menuitem" data-i18n="nav.diary">日记</a>
           <a href="srs.html"$nav_srs role="menuitem" data-i18n="nav.srs">SRS</a>
-          <a href="photography.html"$nav_photo role="menuitem" data-i18n="nav.photo">摄影</a>
           <a href="posts.html"$nav_posts role="menuitem" data-i18n="nav.posts">全部文章</a>
         </div>
       </div>
@@ -521,11 +521,11 @@ def base_context(cfg, active):
         "site_description": esc(cfg["description"]),
         "author": esc(author),
         "brand_avatar": brand_avatar,
-        "nav_all_on": " on" if active in ("home", "posts", "srs", "photo") else "",
+        "nav_all_on": " on" if active in ("home", "posts", "diary", "srs") else "",
         "nav_home": ' class="on" aria-current="page"' if active == "home" else "",
         "nav_posts": ' class="on" aria-current="page"' if active == "posts" else "",
+        "nav_diary": ' class="on" aria-current="page"' if active == "diary" else "",
         "nav_srs": ' class="on" aria-current="page"' if active == "srs" else "",
-        "nav_photo": ' class="on" aria-current="page"' if active == "photo" else "",
         "nav_about": ' class="on" aria-current="page"' if active == "about" else "",
         "footer_stats": "",
         "year": date.today().year,

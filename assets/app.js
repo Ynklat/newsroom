@@ -8,15 +8,15 @@
     zh: {
       "nav.all": "全部",
       "nav.home": "主页",
+      "nav.diary": "日记",
       "nav.srs": "SRS",
-      "nav.photo": "摄影",
       "nav.posts": "全部文章",
       "nav.about": "关于",
       "home.title": "感受，<br>至关重要。",
       "home.rot1": "永远不会放弃你",
       "home.rot2": "永远不会辜负你",
       "home.rot3": "永远不会抛弃你",
-      "home.lead": "记录学习、生活与一些想法。写得不算勤，但每一篇都尽量诚实。",
+      "home.lead": "不设目的地去触碰，意外才有无限可能…",
       "posts.title": "全部文章",
       "posts.lead": "按时间整理的所有记录，也可以点击右侧图标搜索。",
       "posts.searchPlaceholder": "搜索文章…",
@@ -26,39 +26,39 @@
       "srs.emptyTitle": "这里还没有内容",
       "srs.emptyBody": "后续写的 SRS 相关笔记、卡片或文档都可以直接放到这个栏目里，版式和首页的磨砂卡片保持一致。",
       "srs.section": "SRS 栏目",
-      "photo.title": "摄影",
-      "photo.lead": "定格日常里的光影、风景与安静的瞬间。",
-      "photo.ready": "栏目已就绪",
-      "photo.emptyTitle": "等待第一组照片",
-      "photo.emptyBody": "以后可以把喜欢的照片放进 assets/ 目录，在这里做成柔和的磨砂画廊卡片展示。",
-      "photo.section": "摄影栏目",
+      "diary.title": "日记",
+      "diary.lead": "记下日常里的碎碎念、心情与慢下来的瞬间。",
+      "diary.ready": "栏目已就绪",
+      "diary.emptyTitle": "等待第一篇日记",
+      "diary.emptyBody": "之后写下的日常随笔和生活记录都会放在这里，并同步收录进「全部文章」。",
+      "diary.section": "日记栏目",
       "about.meta": "关于我，以及这个站点",
-      "about.title": "关于",
-      "about.p1": "你好，我是<strong>Ynklat</strong>。这里是我的个人博客，用来记录学习、生活以及一些还没想清楚的想法。",
+      "about.title": "关于我",
+      "about.p1": "我，一个孤独的美食哲学心理学堪舆学社会学爱好者？一个术后跨女？一个没有情绪价值的干尸？Whatever～It's up to you～",
+      "about.p1Love": "总之，我爱你！！！",
       "about.h2Site": "关于这个站点",
-      "about.p2": "它由纯静态的 HTML 和 CSS 组成，托管在 GitHub Pages 上，不花一分钱。文章在本地用 Markdown 写好，一条命令生成网页，然后推送到 GitHub 就会自动更新。",
-      "about.p3": "首页的粉蓝紫动态柔雾背景和搜索功能都不需要额外依赖，用浏览器打开就能用。",
+      "about.p2": "本来我只是想写点帖子什么的，但是我发现了好玩的东西，于是我就把“更有趣”带了进来。",
       "about.h2Contact": "联系方式",
       "about.emailLabel": "邮箱：",
       "about.quote": "想说的？想问的？客官这里请",
       "title.home": "Ynklat's Newsroom",
       "title.posts": "全部文章 · Ynklat's Newsroom",
+      "title.diary": "日记 · Ynklat's Newsroom",
       "title.srs": "SRS · Ynklat's Newsroom",
-      "title.photo": "摄影 · Ynklat's Newsroom",
       "title.about": "关于 · Ynklat's Newsroom"
     },
     en: {
       "nav.all": "Menu",
       "nav.home": "Home",
+      "nav.diary": "Diary",
       "nav.srs": "SRS",
-      "nav.photo": "Photos",
       "nav.posts": "All Posts",
       "nav.about": "About",
       "home.title": "Feeling,<br>matters most.",
       "home.rot1": "Never gonna give you up",
       "home.rot2": "Never gonna let you down",
       "home.rot3": "Never gonna run around and desert you",
-      "home.lead": "Notes on learning, life, and quiet thoughts. Not frequent, always honest.",
+      "home.lead": "Reach out without a destination, and the unexpected holds endless possibilities…",
       "posts.title": "All Posts",
       "posts.lead": "Everything written so far — tap the search icon on the right to filter.",
       "posts.searchPlaceholder": "Search posts…",
@@ -68,25 +68,25 @@
       "srs.emptyTitle": "Nothing here yet",
       "srs.emptyBody": "Future SRS notes, cards, and documents will live here in the same soft frosted-card style.",
       "srs.section": "SRS",
-      "photo.title": "Photography",
-      "photo.lead": "Light, scenery, and quiet moments from everyday life.",
-      "photo.ready": "Ready",
-      "photo.emptyTitle": "Awaiting the first photo set",
-      "photo.emptyBody": "Drop favorite photos into assets/ anytime to showcase them here as soft frosted gallery cards.",
-      "photo.section": "Photography",
+      "diary.title": "Diary",
+      "diary.lead": "Everyday notes, passing moods, and quiet little moments.",
+      "diary.ready": "Ready",
+      "diary.emptyTitle": "Awaiting the first entry",
+      "diary.emptyBody": "Future everyday notes and personal entries will live here and also appear in All Posts.",
+      "diary.section": "Diary",
       "about.meta": "About me & this space",
-      "about.title": "About",
-      "about.p1": "Hi, I'm <strong>Ynklat</strong>. This is my personal space for notes on learning, everyday life, and thoughts still taking shape.",
+      "about.title": "About me",
+      "about.p1": "Me — a lonely enthusiast of food, philosophy, psychology, feng shui, and sociology? A post-op trans woman? A dried-up husk with zero emotional value? Whatever~ It's up to you~",
+      "about.p1Love": "Anyway, I love you!!!",
       "about.h2Site": "About this site",
-      "about.p2": "Built with pure static HTML and CSS and hosted on GitHub Pages. Posts are written locally in Markdown and generated into clean pages.",
-      "about.p3": "The animated pastel mist background, bilingual toggle, and search all work with zero external frameworks.",
+      "about.p2": "At first I just wanted to write a few posts, then I stumbled upon fun things — so I brought \"even more fun\" right in.",
       "about.h2Contact": "Contact",
       "about.emailLabel": "Email: ",
       "about.quote": "Got something to say or ask? Right this way.",
       "title.home": "Ynklat's Newsroom",
       "title.posts": "All Posts · Ynklat's Newsroom",
+      "title.diary": "Diary · Ynklat's Newsroom",
       "title.srs": "SRS · Ynklat's Newsroom",
-      "title.photo": "Photography · Ynklat's Newsroom",
       "title.about": "About · Ynklat's Newsroom"
     }
   };
@@ -302,8 +302,8 @@
   var FROM_KEY = "post-from";
   var FROM_MAP = {
     posts: { href: "posts.html", zh: "← 返回全部文章", en: "← Back to All Posts" },
-    srs: { href: "srs.html", zh: "← 返回 SRS", en: "← Back to SRS" },
-    photo: { href: "photography.html", zh: "← 返回摄影", en: "← Back to Photos" }
+    diary: { href: "diary.html", zh: "← 返回日记", en: "← Back to Diary" },
+    srs: { href: "srs.html", zh: "← 返回 SRS", en: "← Back to SRS" }
   };
   var currentPage = document.body.getAttribute("data-page");
   if (currentPage && FROM_MAP[currentPage]) {
@@ -317,8 +317,8 @@
   if (backLink) {
     var sourceKey = "posts";
     var ref = document.referrer || "";
-    if (/\/srs\.html(?:[?#]|$)/.test(ref)) sourceKey = "srs";
-    else if (/\/photography\.html(?:[?#]|$)/.test(ref)) sourceKey = "photo";
+    if (/\/diary\.html(?:[?#]|$)/.test(ref)) sourceKey = "diary";
+    else if (/\/srs\.html(?:[?#]|$)/.test(ref)) sourceKey = "srs";
     else if (/\/posts\.html(?:[?#]|$)/.test(ref)) sourceKey = "posts";
     else {
       try {

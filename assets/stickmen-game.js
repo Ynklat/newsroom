@@ -1,4 +1,4 @@
-/* Ynklat's Newsroom — 主页全局小火柴人丢鱼板 🍥 互动 */
+/* Ynklat's Newsroom — 主页全局小火柴人丢鱼板 🍥 & 氢弹两级爆震 💣 互动 */
 (function () {
   "use strict";
 
@@ -6,6 +6,11 @@
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var stage = document.getElementById("stickman-stage");
+  var canvas = document.getElementById("fx-canvas");
+  var ctx = canvas ? canvas.getContext("2d") : null;
+  var bgEl = document.getElementById("bg-layer") || document.querySelector(".bg");
+  var veilEl = document.getElementById("atmo-veil");
+  var quakeEl = document.getElementById("quake-layer");
   var hudEl = document.getElementById("naruto-hud");
   var countEl = document.getElementById("naruto-count");
   var msgEl = document.getElementById("naruto-msg");
@@ -16,12 +21,64 @@
   var manifest = [];
   var svgCache = {};
   var runners = [];
-  var narutos = [];
+  var projectiles = [];
+  var blasts = [];
   var caught = 0;
   var uid = 0;
   var lastTs = 0;
   var spawnTimer = 0;
   var hudHideTimer = null;
+  var veilTimer = null;
+
+  var W = 0, H = 0, DPR = 1, canvasDirty = false;
+  function resizeCanvas() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    if (!canvas || !ctx) return;
+    var maxDpr = W <= 900 ? 1.25 : 1.75;
+    DPR = Math.min(window.devicePixelRatio || 1, maxDpr);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  /* 6 套柔和耐看的柔雾次元色板（爆炸后平滑转换 + 随机渐变角度） */
+  var PALETTES = [
+    { stops: ["#fdf2f8", "#f2f7ff", "#f4effd"], tint: "hue-rotate(0deg)" },
+    { stops: ["#fff1ec", "#fdf2f8", "#f3efff"], tint: "hue-rotate(-14deg) saturate(1.05)" },
+    { stops: ["#edf7ff", "#eef3ff", "#f5eeff"], tint: "hue-rotate(18deg) saturate(1.06)" },
+    { stops: ["#f4ecff", "#fceef7", "#eef5ff"], tint: "hue-rotate(10deg) saturate(1.05)" },
+    { stops: ["#edfaf7", "#eef6ff", "#f4f0ff"], tint: "hue-rotate(30deg) saturate(1.04)" },
+    { stops: ["#feeff5", "#f6effe", "#fff5ee"], tint: "hue-rotate(-20deg) saturate(1.06)" }
+  ];
+  var paletteIdx = 0;
+
+  function shiftBackground() {
+    if (!bgEl) return;
+    var next = paletteIdx;
+    while (next === paletteIdx) {
+      next = Math.floor(Math.random() * PALETTES.length);
+    }
+    paletteIdx = next;
+    var p = PALETTES[paletteIdx];
+    var deg = Math.round(95 + Math.random() * 170);
+    var mid = Math.round(35 + Math.random() * 30);
+
+    bgEl.style.background =
+      "linear-gradient(" + deg + "deg, " + p.stops[0] + " 0%, " + p.stops[1] + " " + mid + "%, " + p.stops[2] + " 100%)";
+  }
+
+  /* 连续阻尼地震余波 */
+  var quake = { active: false, t: 0, dur: 2.35, amp: 0, phase: 0 };
+  function startQuake(amp, dur) {
+    quake.active = true;
+    quake.t = 0;
+    quake.dur = dur;
+    quake.amp = amp;
+    quake.phase = Math.random() * Math.PI * 2;
+  }
 
   var FORTUNES_ZH = [
     "今天的风很温柔，你也是。",
@@ -44,21 +101,24 @@
     return document.documentElement.lang === "en";
   }
 
-  function updateHud(moodName) {
+  function showHud(text) {
     if (!hudEl || !countEl || !msgEl) return;
     countEl.textContent = "🍥 " + caught;
-    if (moodName) {
-      var list = isEn() ? FORTUNES_EN : FORTUNES_ZH;
-      var line = list[caught % list.length];
-      msgEl.textContent = isEn()
-        ? "Bounced! · " + line
-        : "颠起了「" + moodName + "」丢的鱼板 · " + line;
-      hudEl.classList.add("is-active");
-      if (hudHideTimer) window.clearTimeout(hudHideTimer);
-      hudHideTimer = window.setTimeout(function () {
-        hudEl.classList.remove("is-active");
-      }, 4200);
-    }
+    msgEl.textContent = text;
+    hudEl.classList.add("is-active");
+    if (hudHideTimer) window.clearTimeout(hudHideTimer);
+    hudHideTimer = window.setTimeout(function () {
+      hudEl.classList.remove("is-active");
+    }, 4200);
+  }
+
+  function updateHud(moodName) {
+    if (!moodName) return;
+    var list = isEn() ? FORTUNES_EN : FORTUNES_ZH;
+    var line = list[caught % list.length];
+    showHud(isEn()
+      ? "Bounced! · " + line
+      : "颠起了「" + moodName + "」丢的鱼板 · " + line);
   }
 
   function getStickmanHeight() {
@@ -68,6 +128,64 @@
       if (h > 10) return Math.max(38, Math.round(h * 0.96));
     }
     return window.innerWidth <= 720 ? 40 : 46;
+  }
+
+  /* 按需将主页文字拆分为独立字节点以实现逐字爆震（兼容中英文实时切换） */
+  function splitTextNodes(el) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+      if (node.nodeType === 3 && node.nodeValue && node.nodeValue.trim()) {
+        var frag = document.createDocumentFragment();
+        Array.from(node.nodeValue).forEach(function (ch) {
+          if (ch === "\n") return;
+          var sp = document.createElement("span");
+          sp.className = "kchar";
+          sp.textContent = ch === " " ? "\u00a0" : ch;
+          frag.appendChild(sp);
+        });
+        el.replaceChild(frag, node);
+      }
+    });
+  }
+
+  var charResetTimer = null;
+  function shockHomepageChars(bx, by) {
+    var containers = document.querySelectorAll(".hero-title, .rotator-item.is-active, .hero .lead, .site-footer .foot-row span");
+    containers.forEach(splitTextNodes);
+    var chars = Array.prototype.slice.call(document.querySelectorAll(".kchar"));
+    if (!chars.length) return;
+
+    var metrics = chars.map(function (ch) {
+      return { ch: ch, r: ch.getBoundingClientRect() };
+    });
+
+    for (var i = 0; i < metrics.length; i++) {
+      var m = metrics[i];
+      if (!m.r.width && !m.r.height) continue;
+      var cx = m.r.left + m.r.width / 2;
+      var cy = m.r.top + m.r.height / 2;
+      var dx = cx - bx;
+      var dy = cy - by;
+      var dist = Math.hypot(dx, dy) || 1;
+      var power = Math.max(12, Math.min(40, 42 - dist * 0.03));
+      m.ch.style.setProperty("--tx", ((dx / dist) * power).toFixed(1) + "px");
+      m.ch.style.setProperty("--ty", ((dy / dist) * power).toFixed(1) + "px");
+      m.ch.style.setProperty("--tr", (((dx / dist) * 16) * (power / 28)).toFixed(1) + "deg");
+      m.ch.style.setProperty("--delay", Math.min(220, Math.round(dist * 0.28)) + "ms");
+      m.ch.classList.remove("h-hit");
+    }
+
+    window.requestAnimationFrame(function () {
+      for (var j = 0; j < chars.length; j++) {
+        chars[j].classList.add("h-hit");
+      }
+    });
+
+    if (charResetTimer) window.clearTimeout(charResetTimer);
+    charResetTimer = window.setTimeout(function () {
+      for (var k = 0; k < chars.length; k++) {
+        chars[k].classList.remove("h-hit");
+      }
+    }, 2350);
   }
 
   /* 预处理 SVG：隔离样式并为双腿添加髋关节摆动类名 */
@@ -162,14 +280,350 @@
     window.setTimeout(function () { puff.remove(); }, 550);
   }
 
-  function spawnNaruto(x, y, dir, anger, moodName) {
+  /* 氢弹两级爆震：初爆黑核微震 → 黑白灰放射长条内缩 → 二级强震大爆 + 粉红黄灰菱形残骸 + 墨灰尘浪马赫环 + 背景换色 */
+  function triggerHBomb(bx, by, moodName) {
+    var maxR = Math.hypot(Math.max(bx, W - bx), Math.max(by, H - by)) * 1.2;
+
+    if (veilEl) {
+      veilEl.style.setProperty("--bx", bx + "px");
+      veilEl.style.setProperty("--by", by + "px");
+      veilEl.classList.add("is-dim");
+      if (veilTimer) window.clearTimeout(veilTimer);
+      veilTimer = window.setTimeout(function () {
+        veilEl.classList.remove("is-dim");
+      }, 860);
+    }
+
+    startQuake(7.5, 0.42);
+    shockHomepageChars(bx, by);
+
+    var bwPalette = [
+      "rgba(18, 18, 22, ",
+      "rgba(58, 60, 68, ",
+      "rgba(130, 134, 144, ",
+      "rgba(242, 244, 248, "
+    ];
+    var rays = [];
+    for (var i = 0; i < 38; i++) {
+      var a = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.08;
+      rays.push({
+        a: a,
+        startR: 115 + Math.random() * 175,
+        len: 36 + Math.random() * 68,
+        w: 1.6 + Math.random() * 2.6,
+        col: bwPalette[i % bwPalette.length]
+      });
+    }
+
+    var diamondColors = [
+      "#ff77b7", "#ff99c8",
+      "#f03e3e", "#ff595e",
+      "#ffd43b", "#ffe066",
+      "#495057", "#adb5bd"
+    ];
+    var diamonds = [];
+    for (var j = 0; j < 26; j++) {
+      var da = (Math.PI * 2 * j) / 26 + (Math.random() - 0.5) * 0.22;
+      var spd = 170 + Math.random() * 340;
+      diamonds.push({
+        x: bx, y: by,
+        vx: Math.cos(da) * spd,
+        vy: Math.sin(da) * spd,
+        size: 6 + Math.random() * 9.5,
+        rot: da + Math.PI / 4,
+        vr: (Math.random() - 0.5) * 10,
+        col: diamondColors[j % diamondColors.length],
+        hollow: j % 5 === 0
+      });
+    }
+
+    var dustArcs = [];
+    for (var m = 0; m < 10; m++) {
+      var baseA = (Math.PI * 2 * m) / 10 + Math.random() * 0.25;
+      dustArcs.push({
+        startA: baseA,
+        span: 0.22 + Math.random() * 0.28,
+        offsetR: (Math.random() - 0.5) * 24,
+        w: 4 + Math.random() * 7,
+        spin: (m % 2 === 0 ? 1 : -1) * (0.25 + Math.random() * 0.35),
+        dark: m % 2 === 0
+      });
+    }
+
+    var outerSparks = [];
+    for (var s = 0; s < 28; s++) {
+      var sa = Math.random() * Math.PI * 2;
+      var sspd = 360 + Math.random() * 640;
+      outerSparks.push({
+        x: bx, y: by,
+        vx: Math.cos(sa) * sspd,
+        vy: Math.sin(sa) * sspd,
+        len: 10 + Math.random() * 18,
+        col: s % 3 === 0 ? "#343a40" : (s % 3 === 1 ? "#ff8fab" : "#ffd43b")
+      });
+    }
+
+    blasts.push({
+      x: bx, y: by,
+      t: 0,
+      t1: 0.36,
+      t2: 0.56,
+      dur: 2.78,
+      maxR: maxR,
+      rays: rays,
+      diamonds: diamonds,
+      dustArcs: dustArcs,
+      outerSparks: outerSparks,
+      stage2Boomed: false,
+      aftershocked: false
+    });
+
+    showHud(isEn()
+      ? "💥 Boom! Dimensional shockwave unleashed!"
+      : "💥 轰——引爆了「" + moodName + "」丢的炸弹！");
+  }
+
+  function applyStage2Impulse(bx, by) {
+    for (var j = 0; j < projectiles.length; j++) {
+      var p = projectiles[j];
+      if (p.dead) continue;
+      var pdx = p.x - bx;
+      var pdy = p.y - by;
+      var pd = Math.hypot(pdx, pdy) || 1;
+      var impulse = Math.max(180, 520 - pd * 0.55);
+      p.vx += (pdx / pd) * impulse;
+      p.vy += (pdy / pd) * impulse - 160;
+      p.spin += (pdx >= 0 ? 1 : -1) * 340;
+    }
+
+    for (var k = 0; k < runners.length; k++) {
+      var r = runners[k];
+      var rcx = r.x + r.w * 0.5;
+      r.dir = rcx >= bx ? 1 : -1;
+      r.state = "flee";
+      r.dropped = true;
+      r.el.classList.remove("is-paused");
+      r.el.classList.add("is-fleeing");
+      r.speed = Math.max(r.speed * 1.9, 250);
+      r.el.style.setProperty("--step-dur", "0.12s");
+      r.inner.style.transform = "scaleX(" + r.dir + ") skewX(-12deg)";
+      spawnPuff(rcx, r.y + r.h * 0.78);
+    }
+  }
+
+  function drawBlast(b, dt) {
+    if (!ctx) return;
+    ctx.save();
+
+    if (b.t < b.t1) {
+      var p1 = b.t / b.t1;
+      var expand = Math.min(1, p1 / 0.62);
+      var easeOut = 1 - Math.pow(1 - expand, 3);
+      var coreR = 8 + easeOut * 38;
+
+      var miniR = 14 + easeOut * 96;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, miniR, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(24, 24, 30, " + (0.76 * (1 - p1 * 0.88)) + ")";
+      ctx.lineWidth = Math.max(1.5, 6.5 * (1 - p1 * 0.8));
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, coreR, 0, Math.PI * 2);
+      ctx.fillStyle = "#111116";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, .88)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    } else if (b.t < b.t2) {
+      var p2 = (b.t - b.t1) / (b.t2 - b.t1);
+      var easeIn = p2 * p2;
+      var coreR2 = 44 * (1 - easeIn * 0.86);
+
+      var gIn = ctx.createRadialGradient(b.x, b.y, coreR2 * 0.5, b.x, b.y, 145 * (1 - p2 * 0.55));
+      gIn.addColorStop(0, "rgba(15, 15, 20, .72)");
+      gIn.addColorStop(0.5, "rgba(64, 66, 74, .22)");
+      gIn.addColorStop(1, "rgba(64, 66, 74, 0)");
+      ctx.fillStyle = gIn;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 145 * (1 - p2 * 0.55), 0, Math.PI * 2);
+      ctx.fill();
+
+      b.rays.forEach(function (r) {
+        var curR = r.startR * (1 - easeIn * 0.92);
+        var tailR = curR + r.len * (1 - p2 * 0.45);
+        ctx.beginPath();
+        ctx.moveTo(b.x + Math.cos(r.a) * tailR, b.y + Math.sin(r.a) * tailR);
+        ctx.lineTo(b.x + Math.cos(r.a) * curR, b.y + Math.sin(r.a) * curR);
+        ctx.strokeStyle = r.col + (0.88 * (0.35 + 0.65 * p2)) + ")";
+        ctx.lineWidth = r.w * (1 - p2 * 0.3);
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, Math.max(5, coreR2), 0, Math.PI * 2);
+      ctx.fillStyle = "#0b0b0f";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, " + (0.65 + 0.35 * p2) + ")";
+      ctx.lineWidth = 2 + p2 * 2.5;
+      ctx.stroke();
+    } else {
+      var bt = b.t - b.t2;
+      var bdur = b.dur - b.t2;
+      var p = bt / bdur;
+
+      if (!b.stage2Boomed) {
+        b.stage2Boomed = true;
+        startQuake(20, 2.35);
+        shiftBackground();
+        applyStage2Impulse(b.x, b.y);
+      }
+
+      if (bt < 1.1) {
+        var fp = bt / 1.1;
+        var fireR = 175 * Math.pow(fp, 0.35);
+        var fa = Math.max(0, 1 - Math.pow(fp, 1.35));
+        var fg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, fireR);
+        fg.addColorStop(0, "rgba(255, 246, 224, " + (fa * 0.78) + ")");
+        fg.addColorStop(0.28, "rgba(255, 168, 178, " + (fa * 0.5) + ")");
+        fg.addColorStop(0.56, "rgba(92, 96, 108, " + (fa * 0.28) + ")");
+        fg.addColorStop(1, "rgba(40, 42, 50, 0)");
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, fireR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (bt < 1.25) {
+        var mp = bt / 1.25;
+        var waveR = Math.pow(mp, 0.52) * b.maxR;
+        var wa = Math.max(0, 1 - Math.pow(mp, 1.3));
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, waveR + 6, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(32, 34, 42, " + (wa * 0.45) + ")";
+        ctx.lineWidth = Math.max(1.5, 8 * (1 - mp));
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, waveR, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, " + (wa * 0.85) + ")";
+        ctx.lineWidth = Math.max(2, 26 * (1 - mp * 0.86));
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, Math.max(0, waveR - 12), 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 118, 164, " + (wa * 0.48) + ")";
+        ctx.lineWidth = Math.max(1.2, 10 * (1 - mp));
+        ctx.stroke();
+
+        var dustR = Math.pow(mp, 0.58) * b.maxR * 0.82;
+        b.dustArcs.forEach(function (arc) {
+          var a0 = arc.startA + arc.spin * bt;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, Math.max(6, dustR + arc.offsetR), a0, a0 + arc.span);
+          ctx.strokeStyle = arc.dark
+            ? "rgba(44, 46, 56, " + (wa * 0.56) + ")"
+            : "rgba(148, 152, 166, " + (wa * 0.46) + ")";
+          ctx.lineWidth = Math.max(1.5, arc.w * (1 - mp * 0.6));
+          ctx.lineCap = "round";
+          ctx.stroke();
+        });
+      }
+
+      if (bt > 0.34) {
+        if (!b.aftershocked) {
+          b.aftershocked = true;
+          quake.amp = Math.max(quake.amp, 7.5);
+        }
+        var ap = (bt - 0.34) / (bdur - 0.34);
+        var aR = Math.pow(ap, 0.6) * b.maxR * 0.96;
+        var aa = Math.max(0, (1 - ap) * 0.52);
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, aR, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(86, 90, 104, " + (aa * 0.72) + ")";
+        ctx.lineWidth = Math.max(1.5, 14 * (1 - ap));
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, Math.max(0, aR - 9), 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 152, 192, " + (aa * 0.65) + ")";
+        ctx.lineWidth = Math.max(1, 7 * (1 - ap));
+        ctx.stroke();
+      }
+
+      var dDrag = Math.pow(0.055, dt);
+      var da = Math.max(0, 1 - Math.pow(p, 1.15));
+      b.diamonds.forEach(function (d) {
+        d.vx *= dDrag;
+        d.vy *= dDrag;
+        d.vy += 24 * dt;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        d.rot += d.vr * dt;
+
+        var sz = d.size * (1 - p * 0.35);
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        ctx.rotate(d.rot);
+        ctx.globalAlpha = da;
+        ctx.beginPath();
+        ctx.moveTo(0, -sz);
+        ctx.lineTo(sz * 0.78, 0);
+        ctx.lineTo(0, sz);
+        ctx.lineTo(-sz * 0.78, 0);
+        ctx.closePath();
+        if (d.hollow) {
+          ctx.strokeStyle = d.col;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = d.col;
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      var sDrag = Math.pow(0.08, dt);
+      var sa2 = Math.max(0, 1 - Math.pow(p * 1.4, 1.2));
+      if (sa2 > 0.01) {
+        b.outerSparks.forEach(function (sp) {
+          sp.vx *= sDrag;
+          sp.vy *= sDrag;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          var ang = Math.atan2(sp.vy, sp.vx);
+          ctx.save();
+          ctx.globalAlpha = sa2 * 0.85;
+          ctx.strokeStyle = sp.col;
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(sp.x, sp.y);
+          ctx.lineTo(sp.x - Math.cos(ang) * sp.len * sa2, sp.y - Math.sin(ang) * sp.len * sa2);
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function spawnProjectile(x, y, dir, anger, moodName, isBomb) {
     var el = document.createElement("button");
     el.type = "button";
-    el.className = "naruto-item";
-    el.textContent = "🍥";
-    el.setAttribute("aria-label", isEn() ? "Bounce narutomaki" : "点一下弹起鱼板");
+    el.className = "naruto-item" + (isBomb ? " is-bomb" : "");
+    el.textContent = isBomb ? "💣" : "🍥";
+    el.setAttribute(
+      "aria-label",
+      isBomb
+        ? (isEn() ? "Detonate bomb" : "点爆炸弹")
+        : (isEn() ? "Bounce narutomaki" : "点一下弹起鱼板")
+    );
 
-    /* 抛物线抛出：先向上飞，带重力加速度慢慢到达最高点后再下落；越生气初速度和加速度越大 */
     var vy = -(155 + anger * 165);
     var ay = 230 + anger * 500;
     var vx = dir * (48 + anger * 78) + (Math.random() - 0.5) * 26;
@@ -177,6 +631,7 @@
 
     var item = {
       el: el,
+      isBomb: isBomb,
       x: x,
       y: y,
       vx: vx,
@@ -184,17 +639,27 @@
       ay: ay,
       rot: 0,
       spin: spin,
-      bounceLock: 0
+      bounceLock: 0,
+      justBounced: false,
+      dead: false
     };
 
-    function handleBounce(e) {
+    function handleTap(e) {
       e.preventDefault();
       e.stopPropagation();
+      if (item.dead) return;
+
+      if (item.isBomb) {
+        item.dead = true;
+        el.remove();
+        triggerHBomb(item.x, item.y, moodName);
+        return;
+      }
+
       var now = performance.now();
       if (now - item.bounceLock < 90) return;
       item.bounceLock = now;
 
-      /* 在当前位置立刻绽开光晕，并直接向上弹起走轻盈抛物线（零向下滞后） */
       spawnSpark(item.x, item.y);
 
       item.vy = -(320 + Math.random() * 70);
@@ -211,11 +676,11 @@
       updateHud(moodName);
     }
 
-    el.addEventListener("pointerdown", handleBounce, { passive: false });
+    el.addEventListener("pointerdown", handleTap, { passive: false });
 
     el.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
     stage.appendChild(el);
-    narutos.push(item);
+    projectiles.push(item);
   }
 
   function spawnRunner() {
@@ -228,9 +693,11 @@
       var h = getStickmanHeight();
       var w = Math.round(h * 0.8);
 
-      /* mood: 1(最生气/难过) ~ 50(最开心) */
       var happiness = (entry.mood - 1) / 49;
       var anger = 1 - happiness;
+
+      var bombChance = entry.mood <= 30 ? 0.10 + ((31 - entry.mood) / 30) * 0.65 : 0;
+      var willThrowBomb = Math.random() < bombChance;
 
       var fromLeft = Math.random() < 0.5;
       var dir = fromLeft ? 1 : -1;
@@ -238,7 +705,6 @@
       var y = Math.round(vh * (0.24 + Math.random() * 0.38));
       var dropX = Math.round(vw * (0.16 + Math.random() * 0.68));
 
-      /* 越开心走得/跑得越快 */
       var walkSpeed = 42 + happiness * 135;
       var fleeAccel = 220 + happiness * 460;
 
@@ -273,7 +739,8 @@
         anger: anger,
         happiness: happiness,
         moodName: entry.name,
-        state: "walk", /* walk -> pause -> flee */
+        willThrowBomb: willThrowBomb,
+        state: "walk",
         pauseLeft: 0,
         dropped: false
       });
@@ -286,6 +753,39 @@
     lastTs = ts;
 
     if (!document.hidden) {
+      /* 连续阻尼余震 */
+      if (quake.active && quakeEl) {
+        quake.t += dt;
+        if (quake.t >= quake.dur) {
+          quake.active = false;
+          quakeEl.style.transform = "";
+        } else {
+          var q = quake.t / quake.dur;
+          var decay = Math.exp(-3.1 * q) * (1 - q);
+          var freq = 40 - q * 26;
+          var ox = Math.sin(quake.t * freq + quake.phase) * quake.amp * decay;
+          var oy = Math.cos(quake.t * freq * 0.81 + quake.phase * 1.6) * quake.amp * 0.82 * decay;
+          var orot = Math.sin(quake.t * freq * 0.52) * 0.8 * decay;
+          quakeEl.style.transform =
+            "translate3d(" + ox.toFixed(2) + "px, " + oy.toFixed(2) + "px, 0) rotate(" + orot.toFixed(3) + "deg)";
+        }
+      }
+
+      /* 绘制氢弹两级爆震画布（无爆炸时跳过全屏 clearRect 节省 GPU 填充率） */
+      if (ctx && (blasts.length > 0 || canvasDirty)) {
+        ctx.clearRect(0, 0, W, H);
+        canvasDirty = blasts.length > 0;
+        for (var bIdx = blasts.length - 1; bIdx >= 0; bIdx--) {
+          var b = blasts[bIdx];
+          b.t += dt;
+          if (b.t >= b.dur) {
+            blasts.splice(bIdx, 1);
+            continue;
+          }
+          drawBlast(b, dt);
+        }
+      }
+
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
         spawnRunner();
@@ -305,8 +805,14 @@
             r.state = "pause";
             r.pauseLeft = 0.42 + Math.random() * 0.22;
             r.el.classList.add("is-paused");
-            /* 以抛物线丢出鱼板 🍥，随后原地停顿一下 */
-            spawnNaruto(r.x + r.w * 0.5, r.y + r.h * 0.35, r.dir, r.anger, r.moodName);
+            spawnProjectile(
+              r.x + r.w * 0.5,
+              r.y + r.h * 0.35,
+              r.dir,
+              r.anger,
+              r.moodName,
+              r.willThrowBomb
+            );
           }
         } else if (r.state === "pause") {
           r.pauseLeft -= dt;
@@ -335,8 +841,12 @@
         }
       }
 
-      for (var j = narutos.length - 1; j >= 0; j--) {
-        var n = narutos[j];
+      for (var j = projectiles.length - 1; j >= 0; j--) {
+        var n = projectiles[j];
+        if (n.dead) {
+          projectiles.splice(j, 1);
+          continue;
+        }
         if (n.justBounced) {
           n.justBounced = false;
         } else {
@@ -346,7 +856,6 @@
         n.y += n.vy * dt;
         n.rot += n.spin * dt;
 
-        /* 碰到屏幕左右边缘轻轻回弹，防止颠起后立刻飞出屏幕 */
         if (n.x < 20 && n.vx < 0) {
           n.x = 20;
           n.vx = -n.vx * 0.72;
@@ -360,7 +869,7 @@
 
         if (n.y > vh + 60) {
           n.el.remove();
-          narutos.splice(j, 1);
+          projectiles.splice(j, 1);
         }
       }
     }
