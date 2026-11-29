@@ -386,4 +386,11 @@
     };
     NS.refreshBackLink();
   }
+
+  /* 8. 注册轻量 Service Worker 以支持浏览器 PWA 安装到桌面 */
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+    });
+  }
 })();

@@ -370,9 +370,19 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:type" content="$og_type">
 <meta property="og:title" content="$page_title">
 <meta property="og:description" content="$description">
+<meta property="og:image" content="$share_image">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="$share_image">
 <meta name="theme-color" content="#f8f5fc">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ynklat">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap">
 <script>(function(){try{var s=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",t=localStorage.getItem("site-theme"),b=localStorage.getItem("site-theme-sys");if(t&&(t===s||b!==s)){localStorage.removeItem("site-theme");localStorage.removeItem("site-theme-sys");t=null;}if((t||s)==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}if(/(?:\/|\/index\.html)$/.test(location.pathname)){var r=JSON.parse(localStorage.getItem("site-last-route")||"null");if(r&&r.path&&r.sys&&r.sys!==s&&(Date.now()-r.ts)<30000&&r.path!==location.pathname+location.search+location.hash&&/\/[^/]+\.html(?:[?#]|$)/.test(r.path)&&!/\/index\.html(?:[?#]|$)/.test(r.path)){localStorage.removeItem("site-last-route");if(r.scrollY>0)try{sessionStorage.setItem("site-restore-scroll",String(r.scrollY));}catch(e){}location.replace(r.path);}}}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/base.css">
@@ -540,6 +550,7 @@ def base_context(cfg, active):
         "lang": cfg["lang"],
         "site_title": esc(cfg["title"]),
         "site_description": esc(cfg["description"]),
+        "share_image": esc(cfg["baseUrl"].rstrip("/") + "/assets/icons/icon-512.png"),
         "author": esc(author),
         "brand_avatar": brand_avatar,
         "nav_all_on": " on" if active in ("home", "posts", "diary", "srs", "about") else "",
