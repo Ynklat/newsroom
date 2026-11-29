@@ -26,8 +26,7 @@
   --radius: 24px;
   --pagew: 880px;
   --readw: 800px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     monospace;
@@ -71,9 +70,15 @@ body {
    ========================================================================== */
 .bg {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  height: var(--bg-h, 100lvh);
   z-index: 0;
   overflow: hidden;
+  contain: strict;
   pointer-events: none;
   background: linear-gradient(128deg, #fdf2f8 0%, #f2f7ff 50%, #f4effd 100%);
 }
@@ -184,9 +189,18 @@ main.wrap {
    页头（方案 C：清透无边框极简顶栏 + 胶囊导航）
    ========================================================================== */
 .top {
-  position: relative;
-  z-index: 2;
-  padding: 32px 0 8px;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  padding: 18px 0;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+
+.top.is-scrolled {
+  background: rgba(251, 249, 254, .78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 28px -20px rgba(102, 82, 152, .22);
 }
 
 .top-inner {
@@ -223,15 +237,17 @@ main.wrap {
   border-radius: 50%;
   background: linear-gradient(135deg, #dcd0fa, #f7d2e4);
   color: #634f9c;
+  font-family: var(--font-serif);
   font-size: 14px;
   font-weight: 600;
   box-shadow: 0 2px 10px rgba(108, 86, 160, .14);
 }
 
 .brand strong {
-  font-size: 16px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
   font-weight: 600;
-  letter-spacing: -.01em;
+  letter-spacing: .01em;
   white-space: nowrap;
 }
 
@@ -248,14 +264,24 @@ nav > a,
 .nav-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 14px;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: inherit;
+  white-space: nowrap;
   cursor: pointer;
   transition: background .2s ease, color .2s ease;
+}
+
+.nav-trigger {
+  width: 76px;
+}
+
+nav > a {
+  width: 68px;
 }
 
 nav > a:hover,
@@ -302,10 +328,10 @@ nav > a.on,
 }
 
 .nav-caret {
-  width: 12px;
-  height: 12px;
-  opacity: .75;
-  transition: transform .22s ease;
+  width: 10px;
+  height: 10px;
+  opacity: .52;
+  transition: transform .22s ease, opacity .2s ease;
 }
 
 .nav-dropdown.open .nav-caret {
@@ -511,7 +537,7 @@ nav > a.on,
   font-weight: 500;
   line-height: 1.4;
   color: #63538e;
-  min-height: 1.84em;
+  min-height: 2.45rem;
   padding: .22em 0;
   margin-top: -.22em;
   overflow: hidden;
@@ -1367,15 +1393,16 @@ a.tag:hover {
 
 .naruto-item {
   position: absolute;
-  top: -22px;
-  left: -22px;
-  width: 44px;
-  height: 44px;
+  top: -34px;
+  left: -34px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   border: 0;
+  border-radius: 50%;
   outline: none;
   background: transparent;
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1;
   display: grid;
   place-items: center;
@@ -1438,7 +1465,7 @@ a.tag:hover {
   position: fixed;
   left: 50%;
   bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px));
-  z-index: 3;
+  z-index: 14;
   transform: translateX(-50%) translateY(8px);
   display: inline-flex;
   align-items: center;
@@ -1474,6 +1501,157 @@ a.tag:hover {
 .naruto-msg {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* 左下角鱼板小口袋与收纳计数器（位置抬高至浮窗上方，避免遮挡） */
+.naruto-pocket {
+  position: fixed;
+  left: 20px;
+  bottom: max(116px, calc(env(safe-area-inset-bottom) + 108px));
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .94);
+  background: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 28px -14px rgba(102, 82, 152, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+  color: #634f9c;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  will-change: transform;
+  transform: translate3d(0, 18px, 0) scale(.86);
+  transition: opacity .32s cubic-bezier(.22, 1, .36, 1),
+    transform .36s cubic-bezier(.22, 1.32, .36, 1),
+    background .2s ease,
+    box-shadow .22s ease;
+}
+
+.naruto-pocket.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.naruto-pocket.is-charging {
+  transition: opacity .32s cubic-bezier(.22, 1, .36, 1),
+    background .2s ease,
+    box-shadow .22s ease;
+  background: rgba(250, 242, 255, .92);
+}
+
+.naruto-pocket:active:not(.is-charging) {
+  background: rgba(244, 238, 255, .92);
+  transform: translate3d(0, 0, 0) scale(.95);
+}
+
+.naruto-pocket.is-gulp {
+  animation: pocketGulp .42s cubic-bezier(.22, 1.38, .36, 1);
+}
+
+/* 防止主页炸弹震动旋转时撑开文档高度导致底部浮窗/袋子回弹抖动 */
+body[data-page="home"] {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+@media (max-height: 540px) {
+  body[data-page="home"] {
+    height: auto;
+    overflow-y: auto;
+    overflow-x: clip;
+  }
+}
+
+/* 中英切换文字粒子化画布（正文层位于顶栏毛玻璃 z-index:25 之后；顶栏目录层仅覆盖顶栏高度） */
+.lang-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.lang-nav-fx-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.i18n-morphing {
+  visibility: hidden !important;
+}
+
+@keyframes pocketGulp {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(0, 2px, 0) scale(1.14, .88); }
+  70% { transform: translate3d(0, -2px, 0) scale(.95, 1.07); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.pocket-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.pocket-svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.pocket-count {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #6f58b3;
+  letter-spacing: .01em;
+}
+
+.pocket-plus {
+  position: fixed;
+  z-index: 17;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e47eb0;
+  pointer-events: none;
+  animation: pocketPlusUp .7s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes pocketPlusUp {
+  0% { transform: translate(-50%, 0) scale(.7); opacity: 1; }
+  100% { transform: translate(-50%, -32px) scale(1.1); opacity: 0; }
+}
+
+.naruto-fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 17;
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(130, 108, 194, .28));
 }
 
 /* 氢弹两级爆震、无频闪压暗层、阻尼余震层与逐字震荡 */
@@ -1598,7 +1776,21 @@ a.tag:active {
   }
 
   .top {
-    padding: 20px 0 8px;
+    padding: 13px 0;
+  }
+
+  .top.is-scrolled {
+    background: rgba(251, 249, 254, .84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .card,
+  .post,
+  .naruto-hud,
+  .naruto-pocket {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .brand img,
@@ -1618,7 +1810,15 @@ a.tag:active {
 
   nav > a,
   .nav-trigger {
-    padding: 5px 8px;
+    padding: 5px 0;
+  }
+
+  .nav-trigger {
+    width: 64px;
+  }
+
+  nav > a {
+    width: 58px;
   }
 
   .lang-toggle {

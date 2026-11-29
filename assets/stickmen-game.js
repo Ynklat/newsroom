@@ -14,16 +14,325 @@
   var hudEl = document.getElementById("naruto-hud");
   var countEl = document.getElementById("naruto-count");
   var msgEl = document.getElementById("naruto-msg");
+  var pocketEl = document.getElementById("naruto-pocket");
+  var pocketCountEl = document.getElementById("pocket-count");
   if (!stage) return;
 
   var MANIFEST_URL = "assets/stickmen/manifest.json";
   var STICKMEN_DIR = "assets/stickmen/";
+  var POCKET_KEY = "naruto-pocket-count";
   var manifest = [];
   var svgCache = {};
   var runners = [];
   var projectiles = [];
   var blasts = [];
   var caught = 0;
+  var pocketCount = 0;
+  try {
+    var savedPocket = parseInt(sessionStorage.getItem(POCKET_KEY) || "0", 10);
+    if (savedPocket > 0) pocketCount = savedPocket;
+  } catch (e) {}
+  if (pocketEl && pocketCountEl && pocketCount > 0) {
+    pocketCountEl.textContent = "× " + pocketCount;
+    pocketEl.classList.add("is-visible");
+  }
+
+  /* 鱼板小口袋长按约 2.6 秒蓄力（从外到内线条收缩 + 贴合袋子轮廓进度条）与随机快速喷射 */
+  var CHARGE_DUR = 2.6;
+  var CHARGE_COLORS = [
+    "rgba(243, 168, 207, ",
+    "rgba(183, 159, 240, ",
+    "rgba(154, 200, 250, ",
+    "rgba(130, 108, 194, ",
+    "rgba(240, 142, 185, "
+  ];
+  var charge = {
+    active: false,
+    pointerId: null,
+    t: 0,
+    startTime: 0,
+    cx: 0,
+    cy: 0,
+    w: 84,
+    h: 44,
+    lines: [],
+    rings: [],
+    ringCooldown: 0,
+    suppressClick: false,
+    ejecting: false
+  };
+
+  function makeChargeLine(prog, randomPhase) {
+    var a = Math.random() * Math.PI * 2;
+    var outerR = 118 + Math.random() * 105;
+    return {
+      a: a,
+      outerR: outerR,
+      innerR: 22 + Math.random() * 12,
+      len: 24 + Math.random() * 38,
+      w: 1.3 + Math.random() * 1.6,
+      speed: 0.85 + Math.random() * 0.55,
+      u: randomPhase ? Math.random() : 0,
+      col: CHARGE_COLORS[Math.floor(Math.random() * CHARGE_COLORS.length)]
+    };
+  }
+
+  function startCharge(e) {
+    if (!pocketEl || pocketCount <= 0 || charge.ejecting) return;
+    if (e.button && e.button !== 0) return;
+    e.preventDefault();
+    var rect = pocketEl.getBoundingClientRect();
+    charge.active = true;
+    charge.pointerId = e.pointerId;
+    charge.t = 0;
+    charge.startTime = performance.now();
+    charge.cx = rect.left + rect.width * 0.5;
+    charge.cy = rect.top + rect.height * 0.5;
+    charge.w = rect.width;
+    charge.h = rect.height;
+    charge.lines = [];
+    for (var i = 0; i < 30; i++) {
+      charge.lines.push(makeChargeLine(0, true));
+    }
+    charge.rings = [{ r: 138, maxR: 138, alpha: 0.5 }];
+    charge.ringCooldown = 0.36;
+    charge.suppressClick = false;
+    pocketEl.classList.add("is-charging");
+    if (pocketEl.setPointerCapture && e.pointerId !== undefined) {
+      try { pocketEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+  }
+
+  function cancelCharge(fromRelease) {
+    if (!charge.active) return;
+    if (fromRelease && performance.now() - charge.startTime >= 240) {
+      charge.suppressClick = true;
+    }
+    charge.active = false;
+    charge.pointerId = null;
+    charge.lines = [];
+    charge.rings = [];
+    if (pocketEl) {
+      pocketEl.classList.remove("is-charging");
+      pocketEl.style.transform = "";
+    }
+  }
+
+  /* 沿鱼板袋子胶囊轮廓绘制闭合环绕进度条 */
+  function drawPillProgress(c, cx, cy, pw, ph, prog) {
+    var pad = 3.5;
+    var w = pw + pad * 2;
+    var h = ph + pad * 2;
+    var r = h * 0.5;
+    var halfS = Math.max(0, (w - h) * 0.5);
+    var arcLen = Math.PI * r;
+    var totalLen = halfS * 4 + arcLen * 2;
+
+    /* 淡色底轨 */
+    c.beginPath();
+    c.moveTo(cx - halfS, cy - r);
+    c.lineTo(cx + halfS, cy - r);
+    c.arc(cx + halfS, cy, r, -Math.PI * 0.5, Math.PI * 0.5, false);
+    c.lineTo(cx - halfS, cy + r);
+    c.arc(cx - halfS, cy, r, Math.PI * 0.5, Math.PI * 1.5, false);
+    c.closePath();
+    c.strokeStyle = "rgba(183, 159, 240, 0.22)";
+    c.lineWidth = 2.6;
+    c.stroke();
+
+    if (prog <= 0.001) return;
+    var rem = Math.min(1, prog) * totalLen;
+
+    var grad = c.createLinearGradient(cx - w * 0.5, cy - r, cx + w * 0.5, cy + r);
+    grad.addColorStop(0, "#f09ec6");
+    grad.addColorStop(0.5, "#9c82e3");
+    grad.addColorStop(1, "#7db8f5");
+
+    c.beginPath();
+    c.moveTo(cx, cy - r);
+
+    /* 1. 顶部右半段直线 */
+    if (rem > 0 && halfS > 0) {
+      var d1 = Math.min(rem, halfS);
+      c.lineTo(cx + d1, cy - r);
+      rem -= d1;
+    }
+    /* 2. 右侧半圆弧 */
+    if (rem > 0) {
+      var d2 = Math.min(rem, arcLen);
+      c.arc(cx + halfS, cy, r, -Math.PI * 0.5, -Math.PI * 0.5 + d2 / r, false);
+      rem -= d2;
+    }
+    /* 3. 底部整段直线 */
+    if (rem > 0 && halfS > 0) {
+      var d3 = Math.min(rem, halfS * 2);
+      c.lineTo(cx + halfS - d3, cy + r);
+      rem -= d3;
+    }
+    /* 4. 左侧半圆弧 */
+    if (rem > 0) {
+      var d4 = Math.min(rem, arcLen);
+      c.arc(cx - halfS, cy, r, Math.PI * 0.5, Math.PI * 0.5 + d4 / r, false);
+      rem -= d4;
+    }
+    /* 5. 顶部左半段直线回到起点 */
+    if (rem > 0 && halfS > 0) {
+      var d5 = Math.min(rem, halfS);
+      c.lineTo(cx - halfS + d5, cy - r);
+    }
+
+    c.strokeStyle = grad;
+    c.lineWidth = 3;
+    c.lineCap = "round";
+    c.lineJoin = "round";
+    c.stroke();
+  }
+
+  function drawChargeEffect(dt) {
+    if (!ctx || !charge.active) return;
+    var prog = Math.min(1, charge.t / CHARGE_DUR);
+    var cx = charge.cx;
+    var cy = charge.cy;
+
+    /* 收缩光环（从外向内） */
+    charge.ringCooldown -= dt;
+    if (charge.ringCooldown <= 0) {
+      var startR = 128 + prog * 40;
+      charge.rings.push({ r: startR, maxR: startR, alpha: 0.34 + prog * 0.44 });
+      charge.ringCooldown = Math.max(0.16, 0.48 - prog * 0.3);
+    }
+
+    ctx.save();
+    for (var ri = charge.rings.length - 1; ri >= 0; ri--) {
+      var rg = charge.rings[ri];
+      rg.r -= (165 + prog * 230) * dt;
+      if (rg.r <= 18) {
+        charge.rings.splice(ri, 1);
+        continue;
+      }
+      var ratio = rg.r / rg.maxR;
+      var ra = Math.sin((1 - ratio) * Math.PI) * rg.alpha;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(183, 159, 240, " + ra.toFixed(3) + ")";
+      ctx.lineWidth = 1.2 + (1 - ratio) * 1.7;
+      ctx.stroke();
+    }
+
+    /* 从外到内放射状收缩线条 */
+    var speedBoost = 1 + prog * 2.1;
+    for (var li = 0; li < charge.lines.length; li++) {
+      var ln = charge.lines[li];
+      ln.u += ln.speed * speedBoost * dt;
+      if (ln.u >= 1) {
+        charge.lines[li] = makeChargeLine(prog, false);
+        ln = charge.lines[li];
+      }
+      var easeIn = ln.u * ln.u;
+      var headR = ln.outerR * (1 - easeIn) + ln.innerR * easeIn;
+      var tailR = Math.min(ln.outerR + 24, headR + ln.len * (0.45 + 0.55 * (1 - easeIn)) * (0.8 + prog * 0.55));
+      var alpha = Math.sin(ln.u * Math.PI) * (0.44 + prog * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ln.a) * tailR, cy + Math.sin(ln.a) * tailR);
+      ctx.lineTo(cx + Math.cos(ln.a) * headR, cy + Math.sin(ln.a) * headR);
+      ctx.strokeStyle = ln.col + alpha.toFixed(3) + ")";
+      ctx.lineWidth = ln.w * (0.85 + prog * 0.5);
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    /* 贴合鱼板小袋子胶囊轮廓的环绕进度条 */
+    drawPillProgress(ctx, cx, cy, charge.w, charge.h, prog);
+    ctx.restore();
+  }
+
+  function eruptPocket(cx, cy) {
+    var total = pocketCount;
+    if (total <= 0) return;
+    charge.ejecting = true;
+    spawnSpark(cx, cy);
+
+    var stepMs = Math.max(48, Math.min(110, Math.round(2200 / Math.max(1, total))));
+    var fired = 0;
+
+    function fireOne() {
+      if (pocketCount <= 0) {
+        charge.ejecting = false;
+        if (pocketEl) pocketEl.classList.remove("is-visible");
+        showHud(isEn()
+          ? "Launched all " + fired + " narutomaki!"
+          : "嗖嗖嗖——口袋里的 " + fired + " 颗鱼板全部射出去啦~");
+        return;
+      }
+
+      pocketCount -= 1;
+      fired += 1;
+      if (pocketCountEl) pocketCountEl.textContent = "× " + pocketCount;
+      try { sessionStorage.setItem(POCKET_KEY, String(pocketCount)); } catch (e) {}
+
+      if (pocketEl) {
+        var r = pocketEl.getBoundingClientRect();
+        cx = r.left + r.width * 0.5;
+        cy = r.top + r.height * 0.5;
+        pocketEl.classList.remove("is-gulp");
+        void pocketEl.offsetWidth;
+        pocketEl.classList.add("is-gulp");
+      }
+
+      /* 随机朝屏幕上方/右上方高速射出，随后受重力自然掉落 */
+      var deg = -84 + Math.random() * 62;
+      var rad = (deg * Math.PI) / 180;
+      var baseSpd = Math.min(1080, Math.max(660, H * 1.15));
+      var spd = baseSpd * (0.72 + Math.random() * 0.46);
+      var vx = Math.cos(rad) * spd;
+      var vy = Math.sin(rad) * spd;
+      var ay = 760 + Math.random() * 240;
+      var spin = (Math.random() < 0.5 ? -1 : 1) * (280 + Math.random() * 380);
+      spawnProjectile(cx, cy - 6, 1, 0.5, isEn() ? "Pocket" : "小口袋", false, {
+        vx: vx,
+        vy: vy,
+        ay: ay,
+        spin: spin
+      });
+
+      if (pocketCount > 0) {
+        window.setTimeout(fireOne, stepMs);
+      } else {
+        window.setTimeout(function () {
+          charge.ejecting = false;
+          if (pocketEl && pocketCount <= 0) {
+            pocketEl.classList.remove("is-visible");
+          }
+          showHud(isEn()
+            ? "Launched all " + fired + " narutomaki!"
+            : "嗖嗖嗖——口袋里的 " + fired + " 颗鱼板全部射出去啦~");
+        }, 180);
+      }
+    }
+
+    fireOne();
+  }
+
+  if (pocketEl) {
+    pocketEl.addEventListener("pointerdown", startCharge, { passive: false });
+    pocketEl.addEventListener("pointerup", function () { cancelCharge(true); });
+    pocketEl.addEventListener("pointercancel", function () { cancelCharge(true); });
+    pocketEl.addEventListener("lostpointercapture", function () { cancelCharge(true); });
+    pocketEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    pocketEl.addEventListener("click", function () {
+      if (charge.suppressClick) {
+        charge.suppressClick = false;
+        return;
+      }
+      if (charge.ejecting) return;
+      pocketEl.classList.remove("is-gulp");
+      void pocketEl.offsetWidth;
+      pocketEl.classList.add("is-gulp");
+      showHud(isEn()
+        ? "Narutomaki Pocket · " + pocketCount + " saved!"
+        : "鱼板小口袋里已经藏了 " + pocketCount + " 颗鱼板啦~");
+    });
+  }
   var uid = 0;
   var lastTs = 0;
   var spawnTimer = 0;
@@ -35,7 +344,7 @@
     W = window.innerWidth;
     H = window.innerHeight;
     if (!canvas || !ctx) return;
-    var maxDpr = W <= 900 ? 1.25 : 1.75;
+    var maxDpr = W <= 900 ? 1 : 1.5;
     DPR = Math.min(window.devicePixelRatio || 1, maxDpr);
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
@@ -103,7 +412,7 @@
 
   function showHud(text) {
     if (!hudEl || !countEl || !msgEl) return;
-    countEl.textContent = "🍥 " + caught;
+    countEl.textContent = "🍥";
     msgEl.textContent = text;
     hudEl.classList.add("is-active");
     if (hudHideTimer) window.clearTimeout(hudHideTimer);
@@ -612,7 +921,7 @@
     ctx.restore();
   }
 
-  function spawnProjectile(x, y, dir, anger, moodName, isBomb) {
+  function spawnProjectile(x, y, dir, anger, moodName, isBomb, customVel) {
     var el = document.createElement("button");
     el.type = "button";
     el.className = "naruto-item" + (isBomb ? " is-bomb" : "");
@@ -624,10 +933,10 @@
         : (isEn() ? "Bounce narutomaki" : "点一下弹起鱼板")
     );
 
-    var vy = -(155 + anger * 165);
-    var ay = 230 + anger * 500;
-    var vx = dir * (48 + anger * 78) + (Math.random() - 0.5) * 26;
-    var spin = dir * (110 + anger * 340);
+    var vy = customVel && customVel.vy !== undefined ? customVel.vy : -(155 + anger * 165);
+    var ay = customVel && customVel.ay !== undefined ? customVel.ay : (230 + anger * 500);
+    var vx = customVel && customVel.vx !== undefined ? customVel.vx : (dir * (48 + anger * 78) + (Math.random() - 0.5) * 26);
+    var spin = customVel && customVel.spin !== undefined ? customVel.spin : (dir * (110 + anger * 340));
 
     var item = {
       el: el,
@@ -639,10 +948,67 @@
       ay: ay,
       rot: 0,
       spin: spin,
+      taps: 0,
       bounceLock: 0,
       justBounced: false,
       dead: false
     };
+
+    function collectIntoPocket(sx, sy, mName) {
+      if (!pocketEl || !pocketCountEl) return;
+      pocketEl.classList.add("is-visible");
+
+      var rect = pocketEl.getBoundingClientRect();
+      var tx = rect.left + 22;
+      var ty = rect.top + rect.height / 2;
+
+      var flyer = document.createElement("span");
+      flyer.className = "naruto-fly";
+      flyer.textContent = "🍥";
+      document.body.appendChild(flyer);
+
+      var startTime = performance.now();
+      var flyDur = 460;
+      var cx = (sx + tx) * 0.5 - 30;
+      var cy = Math.min(sy, ty) - 70;
+
+      function stepFly(now) {
+        var u = Math.min(1, (now - startTime) / flyDur);
+        var ease = 1 - Math.pow(1 - u, 3);
+        var inv = 1 - ease;
+        var px = inv * inv * sx + 2 * inv * ease * cx + ease * ease * tx;
+        var py = inv * inv * sy + 2 * inv * ease * cy + ease * ease * ty;
+        var sc = 1 - ease * 0.55;
+        var rot = ease * 380;
+        flyer.style.transform = "translate3d(" + (px - 12).toFixed(1) + "px, " + (py - 12).toFixed(1) + "px, 0) scale(" + sc.toFixed(2) + ") rotate(" + rot.toFixed(0) + "deg)";
+        flyer.style.opacity = String(1 - Math.max(0, (u - 0.78) / 0.22));
+        if (u < 1) {
+          window.requestAnimationFrame(stepFly);
+        } else {
+          flyer.remove();
+          pocketCount += 1;
+          pocketCountEl.textContent = "× " + pocketCount;
+          try { sessionStorage.setItem(POCKET_KEY, String(pocketCount)); } catch (e) {}
+
+          pocketEl.classList.remove("is-gulp");
+          void pocketEl.offsetWidth;
+          pocketEl.classList.add("is-gulp");
+
+          var plus = document.createElement("span");
+          plus.className = "pocket-plus";
+          plus.textContent = "+1";
+          plus.style.left = (tx + 28) + "px";
+          plus.style.top = (ty - 14) + "px";
+          document.body.appendChild(plus);
+          window.setTimeout(function () { plus.remove(); }, 720);
+
+          showHud(isEn()
+            ? "Saved into Narutomaki Pocket! (×" + pocketCount + ")"
+            : "连点 3 次！已把「" + mName + "」的鱼板收进小口袋（×" + pocketCount + "）");
+        }
+      }
+      window.requestAnimationFrame(stepFly);
+    }
 
     function handleTap(e) {
       e.preventDefault();
@@ -660,7 +1026,16 @@
       if (now - item.bounceLock < 90) return;
       item.bounceLock = now;
 
+      item.taps += 1;
       spawnSpark(item.x, item.y);
+      caught += 1;
+
+      if (item.taps >= 3) {
+        item.dead = true;
+        el.remove();
+        collectIntoPocket(item.x, item.y, moodName);
+        return;
+      }
 
       item.vy = -(320 + Math.random() * 70);
       item.vx = (Math.random() - 0.5) * 110;
@@ -672,7 +1047,6 @@
       el.style.transform =
         "translate3d(" + item.x.toFixed(1) + "px, " + item.y.toFixed(1) + "px, 0) rotate(" + item.rot.toFixed(0) + "deg)";
 
-      caught += 1;
       updateHud(moodName);
     }
 
@@ -684,7 +1058,8 @@
   }
 
   function spawnRunner() {
-    if (!manifest.length || runners.length >= 4) return;
+    var maxRunners = window.innerWidth <= 720 ? 3 : 4;
+    if (!manifest.length || runners.length >= maxRunners) return;
     var entry = manifest[Math.floor(Math.random() * manifest.length)];
     loadStickmanSvg(entry).then(function (data) {
       if (!data || document.hidden) return;
@@ -771,10 +1146,38 @@
         }
       }
 
-      /* 绘制氢弹两级爆震画布（无爆炸时跳过全屏 clearRect 节省 GPU 填充率） */
-      if (ctx && (blasts.length > 0 || canvasDirty)) {
+      /* 长按鱼板袋子蓄力推进与轻微震颤（按真实经过时间计时，不受帧率波动拖慢） */
+      if (charge.active) {
+        charge.t = (performance.now() - charge.startTime) / 1000;
+        var prog = Math.min(1, charge.t / CHARGE_DUR);
+        if (pocketEl) {
+          var vib = prog * prog * 4.5;
+          var vx = (Math.random() - 0.5) * 2 * vib;
+          var vy = (Math.random() - 0.5) * 2 * vib;
+          var sc = 1 - prog * 0.08 + Math.sin(charge.t * (10 + prog * 28)) * 0.025 * prog;
+          pocketEl.style.transform =
+            "translate3d(" + vx.toFixed(1) + "px, " + vy.toFixed(1) + "px, 0) scale(" + sc.toFixed(3) + ")";
+        }
+        if (charge.t >= CHARGE_DUR) {
+          var eruptX = charge.cx;
+          var eruptY = charge.cy;
+          charge.active = false;
+          charge.pointerId = null;
+          charge.suppressClick = true;
+          charge.lines = [];
+          charge.rings = [];
+          if (pocketEl) {
+            pocketEl.classList.remove("is-charging");
+            pocketEl.style.transform = "";
+          }
+          eruptPocket(eruptX, eruptY);
+        }
+      }
+
+      /* 绘制氢弹两级爆震 + 长按蓄力线条收缩画布 */
+      if (ctx && (blasts.length > 0 || charge.active || canvasDirty)) {
         ctx.clearRect(0, 0, W, H);
-        canvasDirty = blasts.length > 0;
+        canvasDirty = blasts.length > 0 || charge.active;
         for (var bIdx = blasts.length - 1; bIdx >= 0; bIdx--) {
           var b = blasts[bIdx];
           b.t += dt;
@@ -783,6 +1186,9 @@
             continue;
           }
           drawBlast(b, dt);
+        }
+        if (charge.active) {
+          drawChargeEffect(dt);
         }
       }
 
