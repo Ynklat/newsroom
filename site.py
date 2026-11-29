@@ -373,6 +373,8 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap">
+<script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -386,16 +388,24 @@ HEAD = """<!DOCTYPE html>
     </a>
     <nav aria-label="主导航">
       <div class="nav-dropdown">
-        <button type="button" class="nav-trigger$nav_all_on" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.all">全部</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <button type="button" class="nav-trigger$nav_all_on" aria-expanded="false" aria-haspopup="true"><span data-i18n="$nav_label_key">$nav_label_text</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
         <div class="nav-menu" role="menu">
           <a href="index.html"$nav_home role="menuitem" data-i18n="nav.home">主页</a>
           <a href="diary.html"$nav_diary role="menuitem" data-i18n="nav.diary">日记</a>
           <a href="srs.html"$nav_srs role="menuitem" data-i18n="nav.srs">SRS</a>
           <a href="posts.html"$nav_posts role="menuitem" data-i18n="nav.posts">全部文章</a>
+          <a href="about.html"$nav_about role="menuitem" data-i18n="nav.about">关于</a>
         </div>
       </div>
-      <a href="about.html"$nav_about data-i18n="nav.about">关于</a>
-      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+      <div class="nav-dropdown nav-more">
+        <button type="button" class="nav-trigger nav-more-trigger" aria-expanded="false" aria-haspopup="true" aria-label="更多">
+          <svg class="nav-dots-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/></svg>
+        </button>
+        <div class="nav-menu nav-menu-pill" role="menu">
+          <button type="button" class="nav-orb" id="lang-toggle" role="menuitem" aria-label="Switch to English"><span class="nav-orb-lang">EN</span></button>
+          <button type="button" class="nav-orb" id="theme-toggle" role="menuitem" aria-label="深色模式"><svg class="nav-orb-svg is-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M15.2 4.8l-1.3 1.3M6.1 13.9l-1.3 1.3"/></svg><svg class="nav-orb-svg is-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.6a4.53 4.53 0 0 0 6.4 6.4 6.4 6.4 0 1 1-6.4-6.4Z"/></svg></button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -515,13 +525,23 @@ def base_context(cfg, active):
         letter = (author.strip() or cfg["title"]).strip()[:1].upper() or "Y"
         brand_avatar = ('<span class="brand-letter" aria-hidden="true">%s</span>'
                         % esc(letter))
+    nav_labels = {
+        "home": ("nav.home", "主页"),
+        "diary": ("nav.diary", "日记"),
+        "srs": ("nav.srs", "SRS"),
+        "posts": ("nav.all", "全部"),
+        "about": ("nav.about", "关于"),
+    }
+    nav_label_key, nav_label_text = nav_labels.get(active, ("nav.all", "全部"))
     return {
         "lang": cfg["lang"],
         "site_title": esc(cfg["title"]),
         "site_description": esc(cfg["description"]),
         "author": esc(author),
         "brand_avatar": brand_avatar,
-        "nav_all_on": " on" if active in ("home", "posts", "diary", "srs") else "",
+        "nav_all_on": " on" if active in ("home", "posts", "diary", "srs", "about") else "",
+        "nav_label_key": nav_label_key,
+        "nav_label_text": nav_label_text,
         "nav_home": ' class="on" aria-current="page"' if active == "home" else "",
         "nav_posts": ' class="on" aria-current="page"' if active == "posts" else "",
         "nav_diary": ' class="on" aria-current="page"' if active == "diary" else "",
@@ -555,7 +575,14 @@ def render_post_page(post, cfg, prev_post, next_post):
         post_nav = ('<nav class="post-nav" aria-label="文章导航">\n    %s\n  </nav>'
                     % "\n    ".join(nav_items))
 
-    ctx = base_context(cfg, "home")
+    tags_lower = [t.lower() for t in post["tags"]]
+    if "srs" in tags_lower:
+        active_section = "srs"
+    elif "日记" in post["tags"] or "diary" in tags_lower:
+        active_section = "diary"
+    else:
+        active_section = "posts"
+    ctx = base_context(cfg, active_section)
     ctx.update({
         "page_title": "%s · %s" % (esc(post["title"]), esc(cfg["title"])),
         "description": esc(post["summary"]),

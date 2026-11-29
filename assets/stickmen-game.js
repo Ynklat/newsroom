@@ -23,6 +23,8 @@
   var POCKET_KEY = "naruto-pocket-count";
   var manifest = [];
   var svgCache = {};
+  var screamSvgData = null;
+  var diveSvgData = null;
   var runners = [];
   var projectiles = [];
   var blasts = [];
@@ -353,7 +355,7 @@
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
 
-  /* 6 套柔和耐看的柔雾次元色板（爆炸后平滑转换 + 随机渐变角度） */
+  /* 6 套柔和耐看的柔雾次元色板（爆炸后平滑转换 + 随机渐变角度，适配浅色/深色模式） */
   var PALETTES = [
     { stops: ["#fdf2f8", "#f2f7ff", "#f4effd"], tint: "hue-rotate(0deg)" },
     { stops: ["#fff1ec", "#fdf2f8", "#f3efff"], tint: "hue-rotate(-14deg) saturate(1.05)" },
@@ -362,16 +364,25 @@
     { stops: ["#edfaf7", "#eef6ff", "#f4f0ff"], tint: "hue-rotate(30deg) saturate(1.04)" },
     { stops: ["#feeff5", "#f6effe", "#fff5ee"], tint: "hue-rotate(-20deg) saturate(1.06)" }
   ];
+  var DARK_PALETTES = [
+    { stops: ["#1b1326", "#121728", "#181329"] },
+    { stops: ["#221324", "#181429", "#131a2a"] },
+    { stops: ["#121a2b", "#16152a", "#1f1429"] },
+    { stops: ["#1d142b", "#221426", "#131829"] },
+    { stops: ["#111c26", "#131729", "#1b1428"] },
+    { stops: ["#231424", "#1a1328", "#1c1724"] }
+  ];
   var paletteIdx = 0;
 
   function shiftBackground() {
     if (!bgEl) return;
+    var list = document.documentElement.getAttribute("data-theme") === "dark" ? DARK_PALETTES : PALETTES;
     var next = paletteIdx;
     while (next === paletteIdx) {
-      next = Math.floor(Math.random() * PALETTES.length);
+      next = Math.floor(Math.random() * list.length);
     }
     paletteIdx = next;
-    var p = PALETTES[paletteIdx];
+    var p = list[paletteIdx];
     var deg = Math.round(95 + Math.random() * 170);
     var mid = Math.round(35 + Math.random() * 30);
 
@@ -410,9 +421,15 @@
     return document.documentElement.lang === "en";
   }
 
-  function showHud(text) {
+  function showHud(text, icon) {
     if (!hudEl || !countEl || !msgEl) return;
-    countEl.textContent = "🍥";
+    if (icon === "") {
+      countEl.textContent = "";
+      countEl.style.display = "none";
+    } else {
+      countEl.textContent = icon || "🍥";
+      countEl.style.display = "";
+    }
     msgEl.textContent = text;
     hudEl.classList.add("is-active");
     if (hudHideTimer) window.clearTimeout(hudHideTimer);
@@ -689,7 +706,7 @@
 
     showHud(isEn()
       ? "💥 Boom! Dimensional shockwave unleashed!"
-      : "💥 轰——引爆了「" + moodName + "」丢的炸弹！");
+      : "💥 轰——引爆了「" + moodName + "」丢的炸弹！", "");
   }
 
   function applyStage2Impulse(bx, by) {
@@ -708,10 +725,17 @@
     for (var k = 0; k < runners.length; k++) {
       var r = runners[k];
       var rcx = r.x + r.w * 0.5;
+      if (r.state === "dive") {
+        r.vx += (rcx >= bx ? 1 : -1) * 140;
+        continue;
+      }
+      if (r.state === "stunned") {
+        restoreRunnerVisual(r);
+      }
       r.dir = rcx >= bx ? 1 : -1;
       r.state = "flee";
       r.dropped = true;
-      r.el.classList.remove("is-paused");
+      r.el.classList.remove("is-paused", "is-screaming");
       r.el.classList.add("is-fleeing");
       r.speed = Math.max(r.speed * 1.9, 250);
       r.el.style.setProperty("--step-dur", "0.12s");
@@ -1057,6 +1081,78 @@
     projectiles.push(item);
   }
 
+  var SCREAM_ZH = ["啊——!!", "呀!!", "呜哇!!"];
+  var SCREAM_EN = ["AAA!!", "EEK!!", "WHOA!!"];
+  var DIVE_ZH = ["啊————！", "我跳啦——！", "呜哇———！"];
+  var DIVE_EN = ["WAAA—!", "GERONIMO—!", "AAAHH—!"];
+
+  function spawnScreamTag(x, y, isDive) {
+    var list = isDive ? (isEn() ? DIVE_EN : DIVE_ZH) : (isEn() ? SCREAM_EN : SCREAM_ZH);
+    var tag = document.createElement("span");
+    tag.className = "sm-scream-tag" + (isDive ? " is-dive" : "");
+    tag.textContent = list[Math.floor(Math.random() * list.length)];
+    tag.style.left = x + "px";
+    tag.style.top = y + "px";
+    stage.appendChild(tag);
+    window.setTimeout(function () { tag.remove(); }, 1100);
+  }
+
+  function applyRunnerVisual(r, svgData) {
+    if (!svgData) return;
+    r.inner.innerHTML = svgData.markup;
+    r.el.classList.toggle("has-legs", !!svgData.hasLegs);
+    r.el.classList.toggle("no-legs", !svgData.hasLegs);
+  }
+
+  function restoreRunnerVisual(r) {
+    r.inner.innerHTML = r.origMarkup;
+    r.el.classList.toggle("has-legs", !!r.origHasLegs);
+    r.el.classList.toggle("no-legs", !r.origHasLegs);
+  }
+
+  function handleRunnerTap(r, e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (r.state === "dive") return;
+    var now = performance.now();
+    if (now - r.lastTap < 80) return;
+    r.lastTap = now;
+
+    if (r.state !== "stunned") {
+      /* 第一下点击：迟钝地停在原地发愣一小拍，随后发出尖叫动作 */
+      r.state = "stunned";
+      r.stunTimer = 0;
+      r.screamAt = 0.25 + Math.random() * 0.09;
+      r.stunDuration = 2.65 + Math.random() * 0.45;
+      r.screamed = false;
+      r.el.classList.add("is-paused");
+      r.el.classList.remove("is-fleeing", "is-screaming");
+      r.inner.style.transform = "scaleX(" + r.dir + ")";
+    } else {
+      /* 第二下点击：向前纵身跳起，随后像跳楼一样向下俯冲掉落 */
+      r.state = "dive";
+      r.diveTime = 0;
+      r.vx = r.dir * (175 + Math.random() * 55);
+      r.vy = -(285 + Math.random() * 45);
+      r.ay = 1150;
+      r.rot = r.dir * 18;
+      r.el.classList.remove("is-paused", "is-screaming");
+      r.el.classList.add("is-diving", "is-fleeing");
+      r.el.style.setProperty("--step-dur", "0.09s");
+      r.inner.style.transform = "scaleX(" + r.dir + ")";
+      if (diveSvgData) {
+        applyRunnerVisual(r, diveSvgData);
+      } else if (screamSvgData) {
+        applyRunnerVisual(r, screamSvgData);
+      }
+      spawnPuff(r.x + r.w * 0.5, r.y + r.h * 0.82);
+      spawnScreamTag(r.x + r.w * 0.5, r.y - 6, true);
+      showHud(isEn()
+        ? "Took a dramatic leap off the screen!"
+        : "「" + r.moodName + "」纵身一跃跳下去啦…", "🏃");
+    }
+  }
+
   function spawnRunner() {
     var maxRunners = window.innerWidth <= 720 ? 3 : 4;
     if (!manifest.length || runners.length >= maxRunners) return;
@@ -1098,11 +1194,12 @@
       wrap.style.transform = "translate3d(" + startX + "px, " + y + "px, 0)";
       inner.style.transform = "scaleX(" + dir + ")";
 
-      stage.appendChild(wrap);
-      runners.push({
+      var runner = {
         id: ++uid,
         el: wrap,
         inner: inner,
+        origMarkup: data.markup,
+        origHasLegs: data.hasLegs,
         x: startX,
         y: y,
         w: w,
@@ -1117,8 +1214,25 @@
         willThrowBomb: willThrowBomb,
         state: "walk",
         pauseLeft: 0,
-        dropped: false
-      });
+        dropped: false,
+        lastTap: 0,
+        stunTimer: 0,
+        screamAt: 0,
+        stunDuration: 0,
+        screamed: false,
+        diveTime: 0,
+        vx: 0,
+        vy: 0,
+        ay: 0,
+        rot: 0
+      };
+
+      wrap.addEventListener("pointerdown", function (e) {
+        handleRunnerTap(runner, e);
+      }, { passive: false });
+
+      stage.appendChild(wrap);
+      runners.push(runner);
     });
   }
 
@@ -1234,6 +1348,45 @@
             r.el.style.setProperty("--step-dur", Math.max(0.11, 0.24 - r.happiness * 0.1).toFixed(2) + "s");
             r.inner.style.transform = "scaleX(" + r.dir + ") skewX(-10deg)";
           }
+        } else if (r.state === "stunned") {
+          r.stunTimer += dt;
+          if (!r.screamed && r.stunTimer >= r.screamAt) {
+            r.screamed = true;
+            if (screamSvgData) {
+              applyRunnerVisual(r, screamSvgData);
+            }
+            r.el.classList.add("is-screaming");
+            spawnScreamTag(r.x + r.w * 0.5, r.y - 8, false);
+          }
+          if (r.stunTimer >= r.stunDuration) {
+            restoreRunnerVisual(r);
+            r.state = "flee";
+            r.dropped = true;
+            r.el.classList.remove("is-paused", "is-screaming");
+            spawnPuff(r.x + r.w * 0.5, r.y + r.h * 0.78);
+            r.speed = Math.max(r.speed * 1.85, 135 + r.happiness * 140);
+            r.el.classList.add("is-fleeing");
+            r.el.style.setProperty("--step-dur", "0.14s");
+            r.inner.style.transform = "scaleX(" + r.dir + ") skewX(-10deg)";
+          }
+        } else if (r.state === "dive") {
+          r.diveTime += dt;
+          r.vx *= Math.pow(0.45, dt);
+          r.vy += r.ay * dt;
+          r.x += r.vx * dt;
+          r.y += r.vy * dt;
+          var pitch = r.vy < 0
+            ? 16 + (1 + r.vy / 320) * 34
+            : 50 + Math.min(1, r.vy / 560) * 102;
+          var wobble = Math.sin(r.diveTime * 26) * 7;
+          r.rot = r.dir * pitch + wobble;
+          r.el.style.transform =
+            "translate3d(" + r.x.toFixed(1) + "px, " + r.y.toFixed(1) + "px, 0) rotate(" + r.rot.toFixed(1) + "deg)";
+          if (r.y > vh + 110) {
+            r.el.remove();
+            runners.splice(i, 1);
+          }
+          continue;
         } else {
           r.speed += r.fleeAccel * dt;
           r.x += r.dir * r.speed * dt;
@@ -1288,6 +1441,13 @@
     .then(function (list) {
       if (!Array.isArray(list) || !list.length) return;
       manifest = list;
+      for (var mi = 0; mi < list.length; mi++) {
+        if (list[mi].file === "22-shocked.svg") {
+          loadStickmanSvg(list[mi]).then(function (d) { screamSvgData = d; });
+        } else if (list[mi].file === "08-terrified.svg") {
+          loadStickmanSvg(list[mi]).then(function (d) { diveSvgData = d; });
+        }
+      }
       spawnTimer = 0.45;
       window.requestAnimationFrame(tick);
     })
