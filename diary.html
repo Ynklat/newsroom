@@ -8,8 +8,10 @@
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap">
-<script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var s=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",t=localStorage.getItem("site-theme"),b=localStorage.getItem("site-theme-sys");if(t&&(t===s||b!==s)){localStorage.removeItem("site-theme");localStorage.removeItem("site-theme-sys");t=null;}if((t||s)==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/articles.css">
+<link rel="stylesheet" href="assets/css/theme-dark.css">
 </head>
 <body data-page="diary">
 <div class="bg" aria-hidden="true"></div>
@@ -69,6 +71,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
 </body>
 </html>

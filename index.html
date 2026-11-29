@@ -12,8 +12,10 @@
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap">
-<script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var s=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",t=localStorage.getItem("site-theme"),b=localStorage.getItem("site-theme-sys");if(t&&(t===s||b!==s)){localStorage.removeItem("site-theme");localStorage.removeItem("site-theme-sys");t=null;}if((t||s)==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}var r=JSON.parse(localStorage.getItem("site-last-route")||"null");if(r&&r.path&&r.sys&&r.sys!==s&&(Date.now()-r.ts)<30000&&r.path!==location.pathname+location.search+location.hash&&/\/[^/]+\.html(?:[?#]|$)/.test(r.path)&&!/\/index\.html(?:[?#]|$)/.test(r.path)){localStorage.removeItem("site-last-route");if(r.scrollY>0)try{sessionStorage.setItem("site-restore-scroll",String(r.scrollY));}catch(e){}location.replace(r.path);}}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home-toys.css">
+<link rel="stylesheet" href="assets/css/theme-dark.css">
 </head>
 <body data-page="home">
 <div class="bg" id="bg-layer" aria-hidden="true"></div>
@@ -72,7 +74,7 @@
 <div class="stickman-stage" id="stickman-stage" aria-hidden="true"></div>
 <button type="button" class="naruto-pocket" id="naruto-pocket" aria-label="鱼板小口袋">
   <span class="pocket-icon" aria-hidden="true">
-    <svg class="pocket-svg" viewBox="0 0 40 40" fill="none">
+    <svg class="pocket-svg" viewBox="0 1.5 40 40" fill="none">
       <path d="M13 11 C15 7, 25 7, 27 11" stroke="#b39ce8" stroke-width="2" stroke-linecap="round"/>
       <path d="M11 13 H29 C32.5 13 34.5 17 34 24 C33.5 31.5 29 35 20 35 C11 35 6.5 31.5 6 24 C5.5 17 7.5 13 11 13 Z" fill="url(#pocketGrad)" stroke="#957cd6" stroke-width="2" stroke-linejoin="round"/>
       <path d="M10.5 16.5 Q20 19.5 29.5 16.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
@@ -94,7 +96,9 @@
   <span class="naruto-count" id="naruto-count">🍥</span>
   <span class="naruto-msg" id="naruto-msg"></span>
 </div>
-<script src="assets/app.js" defer></script>
-<script src="assets/stickmen-game.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/stickmen-fx.js" defer></script>
+<script src="assets/js/stickmen-game.js" defer></script>
 </body>
 </html>

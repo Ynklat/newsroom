@@ -374,8 +374,10 @@ HEAD = """<!DOCTYPE html>
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap">
-<script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var s=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",t=localStorage.getItem("site-theme"),b=localStorage.getItem("site-theme-sys");if(t&&(t===s||b!==s)){localStorage.removeItem("site-theme");localStorage.removeItem("site-theme-sys");t=null;}if((t||s)==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}if(/(?:\/|\/index\.html)$/.test(location.pathname)){var r=JSON.parse(localStorage.getItem("site-last-route")||"null");if(r&&r.path&&r.sys&&r.sys!==s&&(Date.now()-r.ts)<30000&&r.path!==location.pathname+location.search+location.hash&&/\/[^/]+\.html(?:[?#]|$)/.test(r.path)&&!/\/index\.html(?:[?#]|$)/.test(r.path)){localStorage.removeItem("site-last-route");if(r.scrollY>0)try{sessionStorage.setItem("site-restore-scroll",String(r.scrollY));}catch(e){}location.replace(r.path);}}}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/base.css">
+$page_css
+<link rel="stylesheet" href="assets/css/theme-dark.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -418,7 +420,8 @@ FOOT = """<footer class="site-footer">
     </div>
   </div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>$page_js
 </body>
 </html>
 """
@@ -547,6 +550,8 @@ def base_context(cfg, active):
         "nav_diary": ' class="on" aria-current="page"' if active == "diary" else "",
         "nav_srs": ' class="on" aria-current="page"' if active == "srs" else "",
         "nav_about": ' class="on" aria-current="page"' if active == "about" else "",
+        "page_css": '<link rel="stylesheet" href="assets/css/home-toys.css">' if active == "home" else '<link rel="stylesheet" href="assets/css/articles.css">',
+        "page_js": ('\n<script src="assets/js/stickmen-fx.js" defer></script>\n<script src="assets/js/stickmen-game.js" defer></script>' if active == "home" else ('\n<script src="assets/js/posts-search.js" defer></script>' if active == "posts" else "")),
         "footer_stats": "",
         "year": date.today().year,
     }

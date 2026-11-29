@@ -77,7 +77,7 @@
   ```
 * **发布到 GitHub Pages 需要保留/上传的正式文件**：
   * `index.html`、`diary.html`、`srs.html`、`posts.html`、`about.html`、`404.html`、`2026-11-28-srs-qa.html`
-  * `assets/style.css`、`assets/app.js`、`assets/stickmen-game.js`、`assets/avatar.jpg`、`assets/favicon.svg`、`assets/stickmen/`
+  * `assets/css/`、`assets/js/`、`assets/avatar.jpg`、`assets/favicon.svg`、`assets/stickmen/`
   * `site.py`、`config.json`、`posts/`、`DESIGN_SYSTEM.md`
 * **仅限本地预览、无需上传到线上的临时文件**：
   * `preview-server.rb`、`previews/`

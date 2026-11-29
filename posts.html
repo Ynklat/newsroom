@@ -2,14 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=overlays-content">
 <title>全部文章 · Ynklat's Newsroom</title>
 <meta name="description" content="Ynklat 的全部文章列表与搜索。">
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap">
-<script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var s=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",t=localStorage.getItem("site-theme"),b=localStorage.getItem("site-theme-sys");if(t&&(t===s||b!==s)){localStorage.removeItem("site-theme");localStorage.removeItem("site-theme-sys");t=null;}if((t||s)==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/articles.css">
+<link rel="stylesheet" href="assets/css/theme-dark.css">
 </head>
 <body data-page="posts">
 <div class="bg" aria-hidden="true"></div>
@@ -59,20 +61,47 @@
 
   <section class="posts-section">
     <div class="grid" id="post-grid">
-      <a class="card featured" href="2026-11-28-srs-qa.html" data-tags="SRS" data-search="Q&amp;A SRS 泰国 手术 安全 医院 医生 浅深 零深 皮瓣 术前 术后 恢复 扩张">
-        <div class="card-meta-top"><span class="tag">SRS</span><span class="card-date">2026.11.28</span></div>
-        <h3>Q&amp;A</h3>
+      <a class="card featured" href="2026-11-29-srs-post-op.html" data-tags="SRS" data-search="关于术后 SRS 术后 护理 扩张 通模 替迪 Thiti 聚维酮碘 清洗 控水 肉芽 忌口 尿道炎 防护">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="tag">SRS</span>
+            <h3>关于术后</h3>
+          </div>
+          <span class="card-date">2026.11.29</span>
+        </div>
+        <p>整理了 SRS 术后的常规注意事项、扩张通模与阴部护理、忌口清单以及尿道炎防护与分级应对指南。</p>
+        <div class="footline"><span data-read-min="6">约 6 分钟阅读</span><span class="more" data-i18n="card.readMore">阅读全文 →</span></div>
+      </a>
+      <a class="card" href="2026-11-29-srs-monologue.html" data-tags="SRS" data-search="自言自语 SRS RLE HRT GAHT 跨女 性别焦虑 经历 感想 学医">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="tag">SRS</span>
+            <h3>自言自语</h3>
+          </div>
+          <span class="card-date">2026.11.29</span>
+        </div>
+        <p>写给正在考虑 SRS 的姐妹们的一些肺腑之言，以及一路走来的经历、相遇的人和对未来的期待。</p>
+        <div class="footline"><span data-read-min="5">约 5 分钟阅读</span><span class="more" data-i18n="card.readMore">阅读全文 →</span></div>
+      </a>
+      <a class="card" href="2026-11-28-srs-qa.html" data-tags="SRS" data-search="Q&amp;A SRS 泰国 手术 安全 医院 医生 浅深 零深 皮瓣 术前 术后 恢复 扩张">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="tag">SRS</span>
+            <h3>Q&amp;A</h3>
+          </div>
+          <span class="card-date">2026.11.28</span>
+        </div>
         <p>其他也许妳想问的想知道的？整理了关于泰国 SRS 手术安全、医院与医生选择、术式、术前准备及术后恢复的常见问题。</p>
-        <div class="footline"><span>约 2 分钟阅读</span><span class="more">阅读全文 →</span></div>
+        <div class="footline"><span data-read-min="2">约 2 分钟阅读</span><span class="more" data-i18n="card.readMore">阅读全文 →</span></div>
       </a>
     </div>
     <p class="empty-state" id="empty-state" hidden data-i18n="posts.empty">没有找到匹配的文章，换个关键词试试。</p>
   </section>
 
   <div class="posts-meta-bottom">
-    <span id="result-count">共 1 篇</span>
+    <span id="result-count">共 3 篇</span>
     <span class="posts-meta-sep" aria-hidden="true">·</span>
-    <span id="word-count" data-words="748">共 748 字</span>
+    <span id="word-count" data-words="4,753">共 4,753 字</span>
   </div>
 </main>
 <footer class="site-footer">
@@ -82,6 +111,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/posts-search.js" defer></script>
 </body>
 </html>

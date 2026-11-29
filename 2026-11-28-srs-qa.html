@@ -12,8 +12,10 @@
 <meta name="theme-color" content="#f8f5fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap">
-<script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var s=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",t=localStorage.getItem("site-theme"),b=localStorage.getItem("site-theme-sys");if(t&&(t===s||b!==s)){localStorage.removeItem("site-theme");localStorage.removeItem("site-theme-sys");t=null;}if((t||s)==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#161322";}}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/articles.css">
+<link rel="stylesheet" href="assets/css/theme-dark.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -54,7 +56,7 @@
       <p class="post-meta">
         <time datetime="2026-11-28">2026 年 11 月 28 日</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>约 2 分钟</span>
+        <span data-read-min="2" data-read-style="meta">约 2 分钟</span>
       </p>
       <h1>Q&amp;A</h1>
       <p class="tags"><a class="tag" href="srs.html">SRS</a></p>
@@ -111,6 +113,9 @@
         <p class="post-intro-sub">有更多疑问可以联系我，我会随时会更新</p>
       </div>
     </div>
+    <nav class="post-nav" aria-label="文章导航">
+      <a href="2026-11-29-srs-monologue.html"><span class="post-nav-label" data-i18n="post.prev">← 上一篇</span><span class="post-nav-title">自言自语</span></a>
+    </nav>
   </article>
 </main>
 <footer class="site-footer">
@@ -120,6 +125,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
 </body>
 </html>

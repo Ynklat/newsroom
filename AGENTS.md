@@ -22,7 +22,7 @@
 
 - 零依赖静态博客：文章在 `posts/*.md`，由 `site.py` 生成根目录的 `index.html`、`posts.html` 和文章页。
 - 不要手改自动生成的文件（`index.html`、`posts.html`、`20xx-xx-xx-*.html`）；改模板请改 `site.py`。
-- 样式在 `assets/style.css`，首页交互在 `assets/app.js`。
+- 样式按需拆分在 `assets/css/`（`base.css`、`articles.css`、`home-toys.css`、`theme-dark.css`），交互拆分在 `assets/js/`（`core.js`、`i18n.js`、`lang-morph.js` 懒加载、`posts-search.js`、`stickmen-fx.js`、`stickmen-game.js`）。
 - 不要在仓库里提交 `README.md`：GitHub 会把它渲染在仓库首页。README 只保留在本地，已加入 `.gitignore`；需要文档时写进 `AGENTS.md` 或单独命名的文件。
 - 线上地址：<https://ynklat.github.io/newsroom/>（GitHub Pages，`main` 分支根目录）。
 - 本机已配置 SSH 推送（`~/.ssh/id_ed25519`，走 `ssh.github.com:443`；remote 为 `git@github.com:Ynklat/newsroom.git`），直接 `git push` 即可，不需要浏览器上传。仍需遵守“先确认再提交”。
