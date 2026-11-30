@@ -87,9 +87,11 @@ html[data-theme="dark"] .nav-menu a:hover { background: rgba(255, 255, 255, .1);
 html[data-theme="dark"] .nav-menu a.on { background: rgba(184, 162, 242, .2); color: #efe9ff; }
 html[data-theme="dark"] .nav-menu a[href="about.html"]::before { background: rgba(255, 255, 255, .12); }
 
-html[data-theme="dark"] .nav-orb { color: #ece7f8; }
+html[data-theme="dark"] .nav-orb,
+html[data-theme="dark"] .nav-menu-pill a.nav-orb { color: #ece7f8; }
 html[data-theme="dark"] .nav-orb + .nav-orb::before { background: rgba(255, 255, 255, .12); }
-html[data-theme="dark"] .nav-orb:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+html[data-theme="dark"] .nav-orb:hover,
+html[data-theme="dark"] .nav-menu-pill a.nav-orb:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 html[data-theme="dark"] .nav-orb-svg.is-sun { opacity: 1; transform: rotate(0deg) scale(1); }
 html[data-theme="dark"] .nav-orb-svg.is-moon { opacity: 0; transform: rotate(90deg) scale(.35); }
 

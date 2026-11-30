@@ -151,6 +151,34 @@
     });
   });
 
+  /* 点击文章卡片前的标签直接跳转到对应分类栏目页 */
+  var TAG_ROUTE_MAP = {
+    srs: "srs.html",
+    "日记": "diary.html",
+    diary: "diary.html"
+  };
+  grid.querySelectorAll(".card-head .tag").forEach(function (tagEl) {
+    var tagText = (tagEl.textContent || "").trim();
+    if (!tagText) return;
+    tagEl.setAttribute("role", "link");
+    tagEl.setAttribute("tabindex", "0");
+    var goCategory = function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var target = TAG_ROUTE_MAP[tagText.toLowerCase()] || TAG_ROUTE_MAP[tagText];
+      if (target) {
+        window.location.href = target;
+      } else {
+        activeTag = tagText;
+        applyFilter();
+      }
+    };
+    tagEl.addEventListener("click", goCategory);
+    tagEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") goCategory(e);
+    });
+  });
+
   if (input) {
     input.addEventListener("input", applyFilter);
     input.addEventListener("search", applyFilter);

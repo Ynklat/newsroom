@@ -2,6 +2,13 @@
 (function () {
   "use strict";
 
+  try {
+    var interLink = document.createElement("link");
+    interLink.rel = "stylesheet";
+    interLink.href = "https://" + ["fonts", "googleapis", "com"].join(".") + "/css2?family=Inter:wght@400&display=swap";
+    document.head.appendChild(interLink);
+  } catch (e) {}
+
   var NS = window.Newsroom = window.Newsroom || {};
   var isAndroidOrMobile = (window.innerWidth <= 900) || /Android/i.test(navigator.userAgent || "");
 
@@ -209,6 +216,20 @@
       try { localStorage.removeItem(LAST_ROUTE_KEY); } catch (e) {}
     });
   });
+
+  var hubHomeLink = document.getElementById("hub-home");
+  if (hubHomeLink) {
+    var h = location.hostname;
+    var isLocal = h === "localhost"
+      || h === "127.0.0.1"
+      || /^192\.168\./.test(h)
+      || /^10\./.test(h)
+      || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+    hubHomeLink.href = isLocal ? "/ynklat.github.io/index.html" : "/";
+    hubHomeLink.addEventListener("click", function () {
+      try { localStorage.removeItem(LAST_ROUTE_KEY); } catch (e) {}
+    });
+  }
   try {
     var restoredY = sessionStorage.getItem(RESTORE_SCROLL_KEY);
     if (restoredY !== null) {

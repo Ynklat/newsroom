@@ -204,16 +204,22 @@
 .card .tag {
   display: inline-flex;
   align-items: center;
-  padding: 3px 12px;
+  justify-content: center;
+  padding: 4px 11px;
   border-radius: 999px;
   background: var(--pink);
   color: var(--pink-ink);
   font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease;
 }
+.card .tag:hover { filter: brightness(.95); transform: translateY(-1px); }
+.card .tag:active { transform: scale(.93); }
 .grid > .card:nth-child(3n+2) .tag { background: var(--lav); color: var(--lav-ink); }
 .grid > .card:nth-child(3n+3) .tag { background: var(--blue); color: var(--blue-ink); }
 
-.card-date { color: var(--subtle); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.card-date { color: var(--subtle); font-size: 12.5px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 
 .card h3 {
   margin: 0 0 10px;
@@ -224,6 +230,7 @@
   color: var(--ink);
   transition: color .2s ease;
 }
+.card .card-head h3 { margin: 0; line-height: 1.35; }
 .card.featured h3 { font-size: clamp(1.5rem, 2.8vw, 1.95rem); }
 .card:hover h3 { color: var(--accent); }
 

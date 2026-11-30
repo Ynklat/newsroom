@@ -397,11 +397,13 @@ nav {
   pointer-events: none;
 }
 
-.nav-orb {
+.nav-orb,
+.nav-menu-pill a.nav-orb {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0;
   width: 30px;
   height: 30px;
   padding: 0;
@@ -411,6 +413,12 @@ nav {
   color: var(--ink);
   cursor: pointer;
   transition: background .2s ease, color .2s ease, transform .34s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.nav-orb-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
 }
 
 .nav-orb + .nav-orb::before {
@@ -537,7 +545,10 @@ nav {
   max-width: 540px;
   margin: 0 auto;
   color: var(--subtle);
+  font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: .01em;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -617,9 +628,9 @@ html.lang-morph-mist .lang-mist-target {
   .nav-trigger { width: 68px; }
   .nav-trigger.nav-more-trigger { width: 36px; height: 36px; padding: 0; }
   .nav-menu-pill { width: 36px; padding: 3px; gap: 5px; right: 0; }
-  .nav-orb { width: 28px; height: 28px; }
+  .nav-orb, .nav-menu-pill a.nav-orb { width: 28px; height: 28px; }
   .nav-orb-lang { font-size: 11px; }
-  .nav-orb-svg { width: 15px; height: 15px; }
+  .nav-orb-icon, .nav-orb-svg { width: 15px; height: 15px; }
   .top nav > a { width: 58px; }
   .hero { padding: 44px 2px 32px; }
   .hero h1 { font-size: 1.9rem; }
