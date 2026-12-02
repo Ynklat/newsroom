@@ -137,6 +137,20 @@ html[data-theme="dark"] .post-body .post-intro {
   box-shadow: 0 10px 26px -18px rgba(0, 0, 0, .45);
 }
 html[data-theme="dark"] .post-body .post-intro-lead { color: #d6c8fb; }
+html[data-theme="dark"] .post-body .shout-callout {
+  border-color: rgba(184, 162, 242, .38);
+  background: linear-gradient(135deg, rgba(238, 152, 198, .18), rgba(176, 154, 238, .22));
+  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, .55);
+}
+html[data-theme="dark"] .post-body .shout-callout p { color: #e8dcff; }
+html[data-theme="dark"] .post-body .contact-card {
+  border-color: rgba(210, 196, 252, .16);
+  background: rgba(36, 30, 56, .62);
+}
+html[data-theme="dark"] .post-body .item-chips li {
+  border-color: rgba(210, 196, 252, .18);
+  background: rgba(184, 162, 242, .14);
+}
 html[data-theme="dark"] .post-body blockquote { border-left-color: #8f77d4; background: rgba(140, 118, 210, .14); }
 html[data-theme="dark"] .post-body code { background: rgba(184, 162, 242, .16); }
 html[data-theme="dark"] .post-body pre { background: rgba(18, 14, 30, .78); }

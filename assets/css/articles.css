@@ -412,6 +412,84 @@ a.tag:hover { background: rgba(214, 200, 248, .8); }
   color: var(--ink);
 }
 
+.post-subtitle-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--subtle);
+}
+
+.post-body .shout-callout {
+  margin: .9rem 0 1.25rem;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(130, 108, 194, .28);
+  background: linear-gradient(135deg, rgba(248, 214, 231, .45), rgba(226, 217, 252, .52));
+  box-shadow: 0 10px 24px -18px rgba(130, 108, 194, .35);
+  text-align: center;
+}
+.post-body .shout-callout p {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #5b459c;
+}
+
+.post-body .contact-card {
+  margin: 1rem 0 1.35rem;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(130, 108, 194, .18);
+  background: rgba(244, 240, 253, .55);
+  display: grid;
+  gap: 8px;
+}
+.post-body .contact-row {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.post-body .contact-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+.post-body .contact-val {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.post-body .item-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: .4rem 0 1.3rem;
+  padding: 0;
+  list-style: none;
+}
+.post-body .item-chips li {
+  margin: 0;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 108, 194, .2);
+  background: rgba(244, 240, 253, .62);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (min-width: 600px) {
+  .post-body .checklist-cols {
+    columns: 2;
+    column-gap: 2.2rem;
+  }
+  .post-body .checklist-cols li {
+    break-inside: avoid;
+  }
+}
+
 .post-body blockquote {
   margin: 1.5rem 0;
   padding: .95rem 1.25rem;
